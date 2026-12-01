@@ -80,8 +80,8 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-bold text-[var(--accent)]">Bulk Journal Batches (CSV)</h2>
-                <p className="text-slate-500 text-sm max-w-lg mx-auto">
+                <h2 className="text-2xl font-semibold text-[var(--accent)]">Bulk Journal Batches (CSV)</h2>
+                <p className="text-stone-500 text-sm max-w-lg mx-auto">
                     Import multiple transaction batches at once using a CSV manifest.
                 </p>
             </div>
@@ -92,15 +92,15 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
                         <Download className="w-6 h-6 text-[var(--accent)]" />
                     </div>
                     <div>
-                        <p className="text-sm font-bold text-slate-800 uppercase tracking-tighter">Batch Template</p>
-                        <p className="text-[11px] text-slate-500 font-medium italic">Standard CSV format for journals.</p>
+                        <p className="text-sm font-semibold text-stone-800 uppercase tracking-tighter">Batch Template</p>
+                        <p className="text-[11px] text-stone-500 font-medium italic">Standard CSV format for journals.</p>
                     </div>
                 </div>
                 <Button
                     variant="outline"
                     size="sm"
                     onClick={handleDownloadTemplate}
-                    className="border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white font-bold px-6 h-10 transition-all rounded transition-colors"
+                    className="border-[var(--accent)] text-[var(--accent)] transition-colors"
                 >
                     Get Template
                 </Button>
@@ -110,7 +110,7 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
                 <div
                     className={`border-2 border-dashed rounded-[2rem] p-16 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
                         ? "border-[var(--accent)] bg-rose-50/20"
-                        : "border-slate-200 bg-white hover:border-[var(--accent)] hover:bg-rose-50/5"
+                        : "border-stone-200 bg-white hover:border-[var(--accent)] hover:bg-rose-50/5"
                         }`}
                     onClick={() => !file && fileInputRef.current?.click()}
                 >
@@ -128,7 +128,7 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
                                 <FileCheck className="w-10 h-10" />
                             </div>
                             <div className="space-y-1">
-                                <p className="font-extrabold text-xl text-slate-900 tracking-tight">{file.name}</p>
+                                <p className="font-semibold text-xl text-stone-900 tracking-tight">{file.name}</p>
                                 <p className="text-[12px] text-[var(--accent)] font-semibold uppercase tracking-[0.2em]">
                                     {(file.size / 1024).toFixed(2)} KB • READY FOR PROCESSING
                                 </p>
@@ -140,21 +140,21 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
                                     e.stopPropagation();
                                     clearFile();
                                 }}
-                                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 font-bold h-9 mt-4 px-6 rounded"
+                                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 h-9 mt-4"
                             >
                                 <X className="w-4 h-4 mr-1" /> Reset
                             </Button>
                         </div>
                     ) : (
                         <div className="flex flex-col items-center space-y-5">
-                            <div className="p-6 bg-slate-50 rounded text-rose-300 border-2 border-white shadow-md">
+                            <div className="p-6 bg-stone-50 rounded text-rose-300 border-2 border-white shadow-sm">
                                 <FileUp className="w-12 h-12" />
                             </div>
                             <div className="space-y-2">
-                                <p className="font-semibold text-xl text-slate-800 tracking-tight font-bold">
+                                <p className="font-semibold text-xl text-stone-800 tracking-tight font-semibold">
                                     Drop Batch Manifest
                                 </p>
-                                <p className="text-sm text-slate-400 font-medium font-bold uppercase tracking-widest">
+                                <p className="text-sm text-stone-400 font-medium font-semibold uppercase tracking-widest">
                                     Click here to upload your CSV file
                                 </p>
                             </div>
@@ -163,9 +163,9 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
                 </div>
 
                 <div className="flex justify-center pt-2">
-                    <Button
+                    <Button variant="outline"
                         type="submit"
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-20 h-14 rounded font-bold text-lg shadow-xl shadow-rose-100 transition-all active:scale-95 disabled:opacity-30 uppercase tracking-tight"
+                        className="shadow-rose-100 active:scale-95 disabled:opacity-30"
                         disabled={loading || !file}
                     >
                         {loading ? "Processing Batch..." : "Execute Bulk Import"}

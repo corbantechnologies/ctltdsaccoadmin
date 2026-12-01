@@ -5,10 +5,10 @@ import { X } from "lucide-react";
 /** From / to date inputs for list filters. Values are "YYYY-MM-DD" strings ("" = open). */
 export default function DateRangeFilter({ from, to, onChange, label = "Date" }) {
     const input =
-        "h-8 rounded-md border border-slate-200 bg-white px-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]";
+        "h-8 rounded-md border border-stone-200 bg-white px-2 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]";
     return (
         <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-medium text-slate-500">{label}</span>
+            <span className="text-[11px] font-medium text-stone-500">{label}</span>
             <input
                 type="date"
                 aria-label={`${label} from`}
@@ -17,7 +17,7 @@ export default function DateRangeFilter({ from, to, onChange, label = "Date" }) 
                 onChange={(e) => onChange({ from: e.target.value, to })}
                 className={input}
             />
-            <span className="text-[11px] text-slate-400">to</span>
+            <span className="text-[11px] text-stone-400">to</span>
             <input
                 type="date"
                 aria-label={`${label} to`}
@@ -30,7 +30,7 @@ export default function DateRangeFilter({ from, to, onChange, label = "Date" }) 
                 <button
                     type="button"
                     onClick={() => onChange({ from: "", to: "" })}
-                    className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-slate-500 hover:bg-slate-100"
+                    className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-stone-500 hover:bg-stone-100"
                     title="Clear dates"
                 >
                     <X className="h-3 w-3" /> Clear

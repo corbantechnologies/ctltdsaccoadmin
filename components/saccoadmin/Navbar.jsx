@@ -1,300 +1,297 @@
 "use client";
 import { SACCO_CONFIG } from "@/lib/sacco-config";
 
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
-  Menu as MenuIcon,
-  X as XIcon,
+  ArrowDownToLine,
+  ArrowLeftRight,
+  BookOpen,
+  Building2,
+  CalendarCheck,
+  CalendarRange,
   ChevronDown,
-  ChevronRight,
+  Coins,
+  FileBarChart,
+  FileText,
+  Gauge,
+  HandCoins,
+  History,
+  Landmark,
+  LayoutDashboard,
+  LifeBuoy,
+  ListTree,
+  LogOut,
+  Menu as MenuIcon,
+  Package,
   PanelLeftClose,
   PanelLeftOpen,
-  Moon,
-  Sun,
+  PiggyBank,
+  Receipt,
+  Scale,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+  Tags,
+  UploadCloud,
+  UserPlus,
+  UserRound,
+  Users,
+  Wallet,
+  Wrench,
+  X as XIcon,
 } from "lucide-react";
-import Link from "next/link";
-import { signOut } from "next-auth/react";
 import SupportCount from "@/components/support/SupportCount";
-import React, { useState, useEffect, createContext, useContext } from "react";
 
-// ─── Sidebar Context ──────────────────────────────────────────────────────────
+// ─── Sidebar state (hidden on wide screens, remembered in this browser) ───────
 export const SidebarContext = createContext({ isCollapsed: false, toggle: () => {} });
 export const useSidebar = () => useContext(SidebarContext);
 
 export function SidebarProvider({ children }) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-
-  // Restore preference from localStorage on mount
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("sacco-admin-sidebar-collapsed");
-      if (stored !== null) setIsCollapsed(JSON.parse(stored));
-    } catch {}
-  }, []);
-
-  const toggle = () => {
+  const [isCollapsed, setIsCollapsed] = useState(() => {
+    try { return typeof window !== "undefined" && JSON.parse(localStorage.getItem("sacco-admin-sidebar-collapsed") || "false"); } catch { return false; }
+  });
+  const toggle = () =>
     setIsCollapsed((prev) => {
       const next = !prev;
       try { localStorage.setItem("sacco-admin-sidebar-collapsed", JSON.stringify(next)); } catch {}
       return next;
     });
-  };
-
-  return (
-    <SidebarContext.Provider value={{ isCollapsed, toggle }}>
-      {children}
-    </SidebarContext.Provider>
-  );
+  return <SidebarContext.Provider value={{ isCollapsed, toggle }}>{children}</SidebarContext.Provider>;
 }
 
-// ─── Menu Links ───────────────────────────────────────────────────────────────
+// ─── Menu ──────────────────────────────────────────────────────────────────────
 // Built when the menu renders, so it follows the SACCO Settings switches.
-const getMenuLinks = () => [
-  { label: "Dashboard", href: "/sacco-admin/dashboard" },
-  { label: "Support Desk", href: "/sacco-admin/support", count: true },
+const getSections = () => [
   {
-    label: "Members",
-    href: "/sacco-admin/members",
-  },
-  {
-    label: "Savings & Deposits",
-    href: "/sacco-admin/saving-accounts",
-    children: [
-      { label: "All Accounts", href: "/sacco-admin/saving-accounts" },
-      { label: "All Deposits", href: "/sacco-admin/saving-deposits" },
-      ...(SACCO_CONFIG.enableWithdrawals
-        ? [{ label: "Withdrawals", href: "/sacco-admin/withdrawals" }]
-        : []),
-      { label: "Savings Types", href: "/sacco-admin/setup/saving-types" },
+    section: null,
+    items: [
+      { label: "Dashboard", href: "/sacco-admin/dashboard", icon: LayoutDashboard },
+      { label: "Support Desk", href: "/sacco-admin/support", icon: LifeBuoy, count: true },
+      { label: "Members", href: "/sacco-admin/members", icon: Users },
     ],
   },
   {
-    label: "Fees",
-    href: "/sacco-admin/fee-payments",
-    children: [
-      { label: "All Accounts", href: "/sacco-admin/fee-payments" },
-      { label: "Fee Types", href: "/sacco-admin/setup/feetypes" },
+    section: "Savings",
+    items: [
+      { label: "Savings Accounts", href: "/sacco-admin/saving-accounts", icon: PiggyBank },
+      { label: "Deposits", href: "/sacco-admin/saving-deposits", icon: ArrowDownToLine },
+      ...(SACCO_CONFIG.enableWithdrawals ? [{ label: "Withdrawals", href: "/sacco-admin/withdrawals", icon: Wallet }] : []),
+      { label: "Savings Types", href: "/sacco-admin/setup/saving-types", icon: Tags },
     ],
   },
   {
-    label: "Loans",
-    href: "/sacco-admin/loans",
-    children: [
-      { label: "Active Loans", href: "/sacco-admin/loans" },
-      { label: "Loan Applications", href: "/sacco-admin/loan-applications" },
-      { label: "Loan Products", href: "/sacco-admin/setup/loan-products" },
-      { label: "Onboard Existing Loans", href: "/sacco-admin/onboarding/loans" },
+    section: "Fees",
+    items: [
+      { label: "Fee Accounts", href: "/sacco-admin/fee-payments", icon: Receipt },
+      { label: "Fee Types", href: "/sacco-admin/setup/feetypes", icon: Tags },
     ],
   },
   {
-    label: "Accounting & Financials",
-    href: "/sacco-admin/accounting",
-    children: [
-      { label: "Accounting Dashboard", href: "/sacco-admin/accounting" },
-      { label: "Reports", href: "/sacco-admin/reports" },
+    section: "Loans",
+    items: [
+      { label: "Loans", href: "/sacco-admin/loans", icon: Landmark },
+      { label: "Loan Applications", href: "/sacco-admin/loan-applications", icon: FileText },
+      { label: "Loan Products", href: "/sacco-admin/setup/loan-products", icon: Package },
+      { label: "Onboard Existing Loans", href: "/sacco-admin/onboarding/loans", icon: HandCoins },
+    ],
+  },
+  {
+    section: "Accounting",
+    items: [
+      { label: "Accounting", href: "/sacco-admin/accounting", icon: Gauge, exact: true },
+      { label: "Reports", href: "/sacco-admin/reports", icon: FileBarChart },
       ...(SACCO_CONFIG.enableAccounting
         ? [
-            { label: "Accounting Settings", href: "/sacco-admin/accounting/settings" },
-            { label: "Reconciliation", href: "/sacco-admin/accounting/reconciliation" },
-            { label: "Month-end & Provisions", href: "/sacco-admin/accounting/month-end" },
-            { label: "Suspense", href: "/sacco-admin/accounting/suspense" },
-            { label: "Periods & Year-end", href: "/sacco-admin/accounting/periods" },
-            { label: "Dividends", href: "/sacco-admin/accounting/dividends" },
-            { label: "Opening Balances", href: "/sacco-admin/accounting/opening-balances" },
+            { label: "Reconciliation", href: "/sacco-admin/accounting/reconciliation", icon: Scale },
+            { label: "Month-end & Provisions", href: "/sacco-admin/accounting/month-end", icon: CalendarCheck },
+            { label: "Suspense", href: "/sacco-admin/accounting/suspense", icon: ArrowLeftRight },
+            { label: "Periods & Year-end", href: "/sacco-admin/accounting/periods", icon: CalendarRange },
+            { label: "Dividends", href: "/sacco-admin/accounting/dividends", icon: Coins },
+            { label: "Opening Balances", href: "/sacco-admin/accounting/opening-balances", icon: BookOpen },
+            { label: "Accounting Settings", href: "/sacco-admin/accounting/settings", icon: SlidersHorizontal },
           ]
         : []),
-      { label: "GL Accounts", href: "/sacco-admin/setup/gl-accounts" },
-      { label: "Payment Accounts", href: "/sacco-admin/setup/payment-accounts" },
-      { label: "Accounts & Transactions", href: "/sacco-admin/transactions" },
-      { label: "Upload History", href: "/sacco-admin/uploads" },
+      { label: "GL Accounts", href: "/sacco-admin/setup/gl-accounts", icon: ListTree },
+      { label: "Payment Accounts", href: "/sacco-admin/setup/payment-accounts", icon: Wallet },
+      { label: "Transactions", href: "/sacco-admin/transactions", icon: ArrowLeftRight },
+      { label: "Upload History", href: "/sacco-admin/uploads", icon: History },
     ],
   },
   {
-    label: "Setup & Configuration",
-    href: "/sacco-admin/setup",
-    children: [
-      { label: "SACCO Profile & Settings", href: "/sacco-admin/sacco-profile" },
-      { label: "Onboarding", href: "/sacco-admin/onboarding" },
-      { label: "Platform Setup", href: "/sacco-admin/setup" },
+    section: "Setup",
+    items: [
+      { label: "SACCO Profile & Settings", href: "/sacco-admin/sacco-profile", icon: Building2 },
+      { label: "Onboarding", href: "/sacco-admin/onboarding", icon: UserPlus, exact: true },
+      { label: "Platform Setup", href: "/sacco-admin/setup", icon: Wrench, exact: true },
     ],
   },
   {
-    label: "Personal",
-    href: "/sacco-admin/personal",
-    children: [
-      { label: "Personal Profile", href: "/sacco-admin/personal" },
-      { label: "General Settings", href: "/sacco-admin/settings" },
-      { label: "Guarantor Profile", href: "/sacco-admin/personal/guarantorprofile" },
+    section: "Me",
+    items: [
+      { label: "My Profile", href: "/sacco-admin/personal", icon: UserRound, exact: true },
+      { label: "Guarantor Profile", href: "/sacco-admin/personal/guarantorprofile", icon: ShieldCheck },
+      { label: "Account Settings", href: "/sacco-admin/settings", icon: Settings },
+      { label: "Help & Guide", href: "/sacco-admin/guide", icon: BookOpen },
     ],
   },
-  { label: "Help & Guide", href: "/sacco-admin/guide" },
 ];
 
-// ─── Nav Item ─────────────────────────────────────────────────────────────────
-const NavItem = ({ link, setIsMenuOpen }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const FOLDED_KEY = "sacco-admin-folded-sections";
 
-  const handleClick = () => {
-    if (setIsMenuOpen) setIsMenuOpen(false);
-  };
+function Nav({ onNavigate }) {
+  const pathname = usePathname() || "";
+  const [folded, setFolded] = useState(() => {
+    try { return typeof window !== "undefined" ? JSON.parse(localStorage.getItem(FOLDED_KEY) || "[]") : []; } catch { return []; }
+  });
+  const fold = (name) =>
+    setFolded((prev) => {
+      const next = prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name];
+      try { localStorage.setItem(FOLDED_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
+  const sections = getSections();
+  const all = sections.flatMap((s) => s.items);
+  // The longest matching address wins, so "Loans" isn't lit up on "Loan Products".
+  const active = all
+    .filter((i) => (i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(i.href + "/")))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
-  if (link.children) {
-    return (
-      <div className="flex flex-col">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center justify-between w-full px-4 py-2.5 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 rounded transition-colors text-left group"
-        >
-          <span className="group-hover:text-[var(--accent)] dark:text-slate-200 dark:group-hover:text-[var(--accent)]">{link.label}</span>
-          {isOpen ? (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
-          ) : (
-            <ChevronRight className="w-4 h-4 text-slate-400" />
-          )}
-        </button>
-
-        {isOpen && (
-          <div className="ml-4 mt-1 mb-2 flex flex-col border-l border-slate-100 dark:border-slate-700 pl-3 space-y-1">
-            {link.children.map((child) => (
-              <Link
-                key={child.href}
-                href={child.href}
-                className="px-3 py-1.5 text-[13px] text-slate-600 dark:text-slate-400 hover:text-[var(--accent)] hover:bg-slate-50 dark:hover:bg-slate-800 rounded transition-colors"
-                onClick={handleClick}
-              >
-                {child.label}
+  return (
+    <nav className="space-y-3 p-3">
+      {sections.map(({ section, items }) => {
+        const isFolded = section && folded.includes(section) && !items.some((i) => i.href === active);
+        return (
+          <div key={section || "main"} className="space-y-0.5">
+            {section && (
+              <button type="button" onClick={() => fold(section)}
+                className="flex w-full items-center justify-between rounded py-0.5 pl-3 pr-1 text-xs font-medium uppercase tracking-wide text-stone-400 hover:text-stone-600">
+                {section}
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isFolded ? "-rotate-90" : ""}`} />
+              </button>
+            )}
+            {!isFolded && items.map(({ label, href, icon: Icon, count }) => (
+              <Link key={href} href={href} onClick={onNavigate}
+                className={`flex items-center gap-2.5 rounded-md py-2 pl-3 pr-2 text-sm ${
+                  href === active
+                    ? "bg-[color-mix(in_srgb,var(--primary)_10%,white)] font-medium text-[color-mix(in_srgb,var(--primary)_85%,black)]"
+                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                }`}>
+                <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                <span className="min-w-0 flex-1 truncate">{label}</span>
+                {count && <SupportCount />}
               </Link>
             ))}
           </div>
-        )}
-      </div>
-    );
-  }
-
-  return (
-    <Link
-      href={link.href}
-      className="flex items-center px-4 py-2.5 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[var(--accent)] rounded transition-colors dark:text-slate-200"
-      onClick={handleClick}
-    >
-      {link.label}
-      {link.count && <SupportCount />}
-    </Link>
+        );
+      })}
+    </nav>
   );
-};
+}
 
-// --- Removed Dark Mode Toggle ---
-
-// ─── Main Navbar ──────────────────────────────────────────────────────────────
-export default function SaccoAdminNavbar() {
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const { isCollapsed, toggle } = useSidebar();
-
-  const sidebarContent = (setIsMenuOpen) => (
-    <div className="h-full flex flex-col bg-white dark:bg-slate-900">
-      <div className="p-6 border-b dark:border-slate-700 flex items-center justify-between">
-        <Link
-          href="/sacco-admin/dashboard"
-          className="flex items-center gap-2"
-          onClick={() => setIsMenuOpen && setIsMenuOpen(false)}
-        >
-          <span className="text-xl font-semibold tracking-tight text-[var(--accent)]">
-            {SACCO_CONFIG.name}
-            <span className="text-[10px] font-normal uppercase tracking-[2px] opacity-75 ml-1.5 block">ADMIN</span>
-          </span>
-        </Link>
-        {/* Mobile close button */}
-        {setIsMenuOpen && (
-          <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)} className="md:hidden">
-            <XIcon className="h-5 w-5" />
-          </Button>
-        )}
-      </div>
-
-      <nav className="flex-1 overflow-y-auto p-4 space-y-1">
-        {getMenuLinks().map((link) => (
-          <NavItem key={link.href} link={link} setIsMenuOpen={setIsMenuOpen} />
-        ))}
-      </nav>
-
-      <div className="p-4 border-t dark:border-slate-700">
-        <Button
-          variant="outline"
-          className="w-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 rounded font-semibold dark:border-red-900 dark:text-red-400 dark:hover:bg-red-900/20"
-          onClick={() => {
-            if (setIsMenuOpen) setIsMenuOpen(false);
-            signOut({ callbackUrl: "/login" });
-          }}
-        >
-          Logout
-        </Button>
-      </div>
+function UserMenu() {
+  const { data } = useSession();
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", outside);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const user = data?.user || {};
+  const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.member_no || "";
+  const initials = name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  return (
+    <div className="relative" ref={box}>
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
+        className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-stone-700 hover:bg-stone-100">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--primary)_14%,white)] text-xs font-semibold text-[color-mix(in_srgb,var(--primary)_85%,black)]">
+          {initials || <UserRound className="h-4 w-4" />}
+        </span>
+        <span className="max-w-40 truncate max-sm:hidden">{name}</span>
+        <ChevronDown className="h-3.5 w-3.5 text-stone-400 max-sm:hidden" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute right-0 z-40 mt-1 w-56 rounded-md border border-stone-200 bg-white p-1 shadow-lg">
+          <div className="border-b border-stone-100 px-3 py-2">
+            <p className="truncate text-sm font-medium text-stone-900">{name}</p>
+            <p className="truncate text-xs text-stone-500">{user.member_no}{user.email ? ` · ${user.email}` : ""}</p>
+          </div>
+          <Link href="/sacco-admin/personal" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded px-3 py-2 text-sm text-stone-700 hover:bg-stone-100">
+            <UserRound className="h-4 w-4" /> My profile
+          </Link>
+          <Link href="/sacco-admin/settings" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded px-3 py-2 text-sm text-stone-700 hover:bg-stone-100">
+            <Settings className="h-4 w-4" /> Account settings
+          </Link>
+          <button type="button" onClick={() => signOut({ callbackUrl: "/login" })} className="flex w-full items-center gap-2 rounded px-3 py-2 text-sm text-red-600 hover:bg-red-50">
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
+        </div>
+      )}
     </div>
   );
+}
+
+function Brand() {
+  const logo = SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl;
+  return (
+    <Link href="/sacco-admin/dashboard" className="flex min-w-0 items-center gap-2">
+      {logo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={logo} alt="" className="h-7 w-7 shrink-0 rounded object-contain" />
+      )}
+      <span className="truncate text-[15px] font-semibold text-stone-900">{SACCO_CONFIG.shortName || SACCO_CONFIG.name}</span>
+      <span className="shrink-0 rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600 max-sm:hidden">Admin</span>
+    </Link>
+  );
+}
+
+// ─── The shell: a white top bar, and the menu down the left ───────────────────
+export default function SaccoAdminNavbar({ children }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { isCollapsed, toggle } = useSidebar();
 
   return (
     <>
-      {/* Top Navbar */}
-      <header
-        className={`bg-[var(--accent)] text-white sticky top-0 z-30 shadow h-16 flex items-center justify-between px-4 md:px-6 transition-all duration-300 ${
-          isCollapsed ? "md:pl-6" : "md:pl-[17rem]"
-        }`}
-      >
-        <div className="flex items-center gap-2">
-          {/* Mobile hamburger */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-white hover:bg-white/10 mr-1 md:hidden"
-            onClick={() => setIsMobileOpen(true)}
-            aria-label="Open navigation menu"
-          >
-            <MenuIcon className="h-6 w-6" />
-          </Button>
-          {/* Desktop sidebar toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-white hover:bg-white/10 mr-1 hidden md:flex"
-            onClick={toggle}
-            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-stone-200 bg-white px-3 sm:px-4 print:hidden">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <button className="rounded p-1.5 text-stone-600 hover:bg-stone-100 md:hidden" onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Menu"} aria-expanded={menuOpen}>
+            {menuOpen ? <XIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+          </button>
+          <button className="hidden rounded p-1.5 text-stone-600 hover:bg-stone-100 md:inline-flex" onClick={toggle}
+            aria-label={isCollapsed ? "Show the menu" : "Hide the menu"} title={isCollapsed ? "Show the menu" : "Hide the menu"}>
             {isCollapsed ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
-          </Button>
-          <Link href="/sacco-admin/dashboard" className="flex items-center gap-2">
-            <span className="text-xl font-semibold tracking-tight">
-              {SACCO_CONFIG.name}
-              <span className="text-[10px] font-normal uppercase tracking-[2px] opacity-75 ml-1.5 hidden sm:inline-block">ADMIN</span>
-            </span>
-          </Link>
+          </button>
+          <Brand />
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          <Link href="/sacco-admin/guide" className="rounded-md px-2.5 py-1.5 text-sm text-stone-600 hover:bg-stone-100 max-md:hidden">Guide</Link>
+          <UserMenu />
         </div>
       </header>
 
-      {/* Mobile Sidebar (Slides in from Left) */}
-      <div
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-slate-900 border-r dark:border-slate-700 shadow-2xl flex flex-col transition-transform duration-300 md:hidden ${
-          isMobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        {sidebarContent(setIsMobileOpen)}
+      <div className="flex">
+        {!isCollapsed && (
+          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto border-r border-stone-200 bg-white md:block print:hidden">
+            <Nav />
+          </aside>
+        )}
+        {menuOpen && (
+          <div className="fixed inset-0 top-14 z-40 md:hidden">
+            <button type="button" aria-label="Close menu" className="absolute inset-0 bg-stone-900/30" onClick={() => setMenuOpen(false)} />
+            <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col overflow-y-auto border-r border-stone-200 bg-white shadow-xl">
+              <Nav onNavigate={() => setMenuOpen(false)} />
+            </aside>
+          </div>
+        )}
+        <main className="min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 print:p-0">{children}</main>
       </div>
-
-      {/* Desktop Sidebar */}
-      <aside
-        className={`hidden md:flex flex-col fixed inset-y-0 left-0 z-40 bg-white dark:bg-slate-900 border-r dark:border-slate-700 shadow-sm transition-all duration-300 overflow-hidden ${
-          isCollapsed ? "w-0 border-r-0" : "w-64"
-        }`}
-      >
-        {sidebarContent(null)}
-      </aside>
-
-      {/* Overlay for mobile drawer */}
-      {isMobileOpen && (
-        <div
-          className="fixed inset-0 bg-black/60 z-40 md:hidden"
-          onClick={() => setIsMobileOpen(false)}
-        />
-      )}
     </>
   );
 }

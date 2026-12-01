@@ -46,7 +46,7 @@ export default function CashBook() {
             <CardContent>
                 <div className="text-right mb-4">
                     <p className="text-sm text-muted-foreground">Total Cash & Bank</p>
-                    <p className="text-lg sm:text-xl xl:text-2xl font-bold text-primary break-words">{formatCurrency(total_cash)}</p>
+                    <p className="text-lg sm:text-xl xl:text-2xl font-semibold text-primary break-words">{formatCurrency(total_cash)}</p>
                 </div>
 
                 <Table>

@@ -514,7 +514,7 @@ const AccountsListTable = ({ accountsList }) => {
               size="sm"
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white border-none"
+              className="border-none"
             >
               Previous
             </Button>
@@ -552,7 +552,7 @@ const AccountsListTable = ({ accountsList }) => {
               size="sm"
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white border-none"
+              className="border-none"
             >
               Next
             </Button>

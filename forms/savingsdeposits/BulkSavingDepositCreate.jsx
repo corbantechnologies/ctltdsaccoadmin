@@ -38,7 +38,7 @@ function AccountSelect({ value, onChange, accounts, disabled }) {
           aria-expanded={open}
           disabled={disabled}
           className={cn(
-            "w-full justify-between font-normal h-10 text-sm border-slate-200 hover:bg-white focus:ring-1 focus:ring-emerald-600",
+            "w-full justify-between font-normal h-10 text-sm border-stone-200 hover:bg-white focus:ring-1 focus:ring-emerald-600",
             !value && "text-muted-foreground"
           )}
         >
@@ -150,8 +150,8 @@ function BulkSavingDepositCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-xl font-bold text-[var(--accent)]">Batch Savings Deposit</h2>
-                    <p className="text-sm text-gray-500 font-medium">Record multiple member savings deposits manually (max 15).</p>
+                    <h2 className="text-xl font-semibold text-[var(--accent)]">Batch Savings Deposit</h2>
+                    <p className="text-sm text-stone-500 font-medium">Record multiple member savings deposits manually (max 15).</p>
                 </div>
                 <Button variant="outline" onClick={() => setDeposits([{ ...emptyDeposit }])} className="text-xs h-8">Clear All</Button>
             </div>
@@ -159,7 +159,7 @@ function BulkSavingDepositCreate({ onBatchSuccess }) {
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-4">
                     {deposits.map((dep, index) => (
-                        <div key={index} className="p-4 border border-slate-100 rounded bg-white shadow-sm hover:shadow-md transition-all relative group border-l-4 border-l-emerald-600">
+                        <div key={index} className="p-4 border border-stone-100 rounded bg-white shadow-sm hover:shadow-sm transition-all relative group border-l-4 border-l-emerald-600">
                             <div className="flex justify-between items-center mb-4">
                                 <span className="text-[10px] font-semibold px-2 py-0.5 bg-emerald-50 rounded text-emerald-600 uppercase tracking-widest">Deposit #{index + 1}</span>
                                 {deposits.length > 1 && (
@@ -171,7 +171,7 @@ function BulkSavingDepositCreate({ onBatchSuccess }) {
 
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                                 <div className="md:col-span-4 space-y-1">
-                                    <Label className="text-[10px] uppercase font-bold text-slate-400">Target Savings Account</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400">Target Savings Account</Label>
                                     <AccountSelect
                                         value={dep.savings_account}
                                         onChange={(val) => handleInputChange(index, "savings_account", val)}
@@ -180,30 +180,30 @@ function BulkSavingDepositCreate({ onBatchSuccess }) {
                                     />
                                 </div>
                                 <div className="md:col-span-2 space-y-1">
-                                    <Label className="text-[10px] uppercase font-bold text-slate-400">Amount</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400">Amount</Label>
                                     <Input
                                         type="number"
                                         placeholder="0.00"
                                         value={dep.amount}
                                         onChange={(e) => handleInputChange(index, "amount", e.target.value)}
-                                        className="h-10 text-sm font-bold border-slate-200 focus:border-emerald-600"
+                                        className="text-sm font-semibold"
                                     />
                                 </div>
                                 <div className="md:col-span-3 space-y-1">
-                                    <Label className="text-[10px] uppercase font-bold text-slate-400">Transaction Date</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400">Transaction Date</Label>
                                     <Input
                                         type="date"
                                         value={dep.transaction_date}
                                         onChange={(e) => handleInputChange(index, "transaction_date", e.target.value)}
-                                        className="h-10 text-sm font-bold border-slate-200 focus:border-emerald-600"
+                                        className="text-sm font-semibold"
                                     />
                                 </div>
                                 <div className="md:col-span-3 space-y-1">
-                                    <Label className="text-[10px] uppercase font-bold text-slate-400">Payment Account</Label>
+                                    <Label className="text-[10px] uppercase text-stone-400">Payment Account</Label>
                                     <select
                                         value={dep.payment_method}
                                         onChange={(e) => handleInputChange(index, "payment_method", e.target.value)}
-                                        className="w-full border border-slate-200 rounded px-3 h-10 text-sm focus:ring-1 focus:ring-emerald-600 outline-none"
+                                        className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingPayments}
                                     >
                                         <option value="">-- Received To --</option>
@@ -217,14 +217,14 @@ function BulkSavingDepositCreate({ onBatchSuccess }) {
                     ))}
 
                     {deposits.length < 15 && (
-                        <Button type="button" variant="outline" onClick={addDeposit} className="w-full border-dashed border-2 border-slate-200 py-4 text-slate-400 hover:text-emerald-600 hover:border-emerald-600 text-xs font-bold transition-all">
+                        <Button type="button" variant="outline" onClick={addDeposit} className="w-full border-dashed border-2 text-stone-400 hover:text-emerald-600 hover:border-emerald-600 text-xs">
                             <Plus className="w-4 h-4 mr-2" /> Add Another Row
                         </Button>
                     )}
                 </div>
 
                 <div className="flex justify-end pt-2">
-                    <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-12 px-12 rounded shadow-lg shadow-emerald-50" disabled={loading}>
+                    <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-50" disabled={loading}>
                         {loading ? "Processing..." : "Commit Deposits"}
                     </Button>
                 </div>

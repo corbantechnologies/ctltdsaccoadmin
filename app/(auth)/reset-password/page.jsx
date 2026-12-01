@@ -88,31 +88,31 @@ export default function ResetPassword() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
+        <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-stone-50 via-white to-stone-100 relative overflow-hidden">
             <Card className="w-full max-w-md mx-auto shadow-2xl border-white/20 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60 relative z-10">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-accent"></div>
                 <CardHeader className="space-y-1 items-center text-center pb-2">
                     <div className="w-16 h-16 bg-primary/10 rounded flex items-center justify-center mb-4 text-primary mx-auto">
                         <KeyRound className="w-8 h-8" />
                     </div>
-                    <CardTitle className="text-2xl font-bold tracking-tight text-slate-900">
+                    <CardTitle className="text-2xl font-semibold tracking-tight text-stone-900">
                         Reset Password
                     </CardTitle>
-                    <CardDescription className="text-gray-500 text-base max-w-[85%] mx-auto">
+                    <CardDescription className="text-stone-500 text-base max-w-[85%] mx-auto">
                         Enter the code sent to your email and your new password
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="email" className="text-sm font-medium text-gray-700">Email Address</Label>
+                            <Label htmlFor="email" className="text-sm font-medium text-stone-700">Email Address</Label>
                             <div className="relative group">
-                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
+                                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
                                 <Input
                                     type="email"
                                     id="email"
                                     placeholder="Enter your email"
-                                    className="h-11 pl-10 border-gray-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50"
+                                    className="pl-10 transition-all bg-white/50"
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
@@ -121,14 +121,14 @@ export default function ResetPassword() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="code" className="text-sm font-medium text-gray-700">Reset Code (OTP)</Label>
+                            <Label htmlFor="code" className="text-sm font-medium text-stone-700">Reset Code (OTP)</Label>
                             <div className="relative group">
-                                <Hash className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
+                                <Hash className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
                                 <Input
                                     type="text"
                                     id="code"
                                     placeholder="Enter the 6-digit code"
-                                    className="h-11 pl-10 tracking-widest border-gray-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50"
+                                    className="pl-10 tracking-widest transition-all bg-white/50"
                                     value={formData.code}
                                     onChange={handleChange}
                                     required
@@ -137,21 +137,21 @@ export default function ResetPassword() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="new_password" className="text-sm font-medium text-gray-700">New Password</Label>
+                            <Label htmlFor="new_password" className="text-sm font-medium text-stone-700">New Password</Label>
                             <div className="relative group">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
+                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
                                 <Input
                                     type={showPassword ? "text" : "password"}
                                     id="new_password"
                                     placeholder="Enter new password"
-                                    className={`h-11 pl-10 pr-10 border-gray-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50 ${errors.new_password ? "border-red-500" : ""}`}
+                                    className={`h-11 pl-10 pr-10 border-stone-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50 ${errors.new_password ? "border-red-500" : ""}`}
                                     value={formData.new_password}
                                     onChange={handleChange}
                                     required
                                 />
                                 <button
                                     type="button"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:bg-transparent"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 focus:bg-transparent"
                                     onClick={() => setShowPassword(!showPassword)}
                                 >
                                     {showPassword ? (
@@ -167,21 +167,21 @@ export default function ResetPassword() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="confirm_password" className="text-sm font-medium text-gray-700">Confirm New Password</Label>
+                            <Label htmlFor="confirm_password" className="text-sm font-medium text-stone-700">Confirm New Password</Label>
                             <div className="relative group">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
+                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
                                 <Input
                                     type={showConfirmPassword ? "text" : "password"}
                                     id="confirm_password"
                                     placeholder="Confirm new password"
-                                    className={`h-11 pl-10 pr-10 border-gray-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50 ${errors.confirm_password ? "border-red-500" : ""}`}
+                                    className={`h-11 pl-10 pr-10 border-stone-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50 ${errors.confirm_password ? "border-red-500" : ""}`}
                                     value={formData.confirm_password}
                                     onChange={handleChange}
                                     required
                                 />
                                 <button
                                     type="button"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:bg-transparent"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 focus:bg-transparent"
                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                                 >
                                     {showConfirmPassword ? (
@@ -198,7 +198,7 @@ export default function ResetPassword() {
 
                         <Button
                             type="submit"
-                            className="w-full h-11 text-base font-bold bg-primary hover:bg-[var(--primary)] shadow-lg shadow-primary/20 transition-all mt-2"
+                            className="w-full mt-2"
                             disabled={loading}
                         >
                             {loading ? "Resetting..." : "Reset Password"}
@@ -208,7 +208,7 @@ export default function ResetPassword() {
                     <div className="text-center pt-2">
                         <Link
                             href="/login"
-                            className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-primary transition-colors"
+                            className="inline-flex items-center text-sm font-medium text-stone-500 hover:text-primary transition-colors"
                         >
                             <ArrowLeft className="w-4 h-4 mr-2" />
                             Back to Login

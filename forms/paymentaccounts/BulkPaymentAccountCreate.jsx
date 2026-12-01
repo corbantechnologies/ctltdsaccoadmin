@@ -71,8 +71,8 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-xl font-bold text-gray-900">Bulk Create Payment Accounts</h2>
-                    <p className="text-sm text-gray-500">Configure bank/cash accounts in bulk linking them to GL categories.</p>
+                    <h2 className="text-xl font-semibold text-stone-900">Bulk Create Payment Accounts</h2>
+                    <p className="text-sm text-stone-500">Configure bank/cash accounts in bulk linking them to GL categories.</p>
                 </div>
                 <Button
                     type="button"
@@ -89,10 +89,10 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
                     {accounts.map((account, index) => (
                         <div
                             key={index}
-                            className="p-4 border border-gray-100 rounded bg-white shadow-sm hover:shadow-md transition-shadow relative group"
+                            className="p-4 border border-stone-100 rounded bg-white shadow-sm hover:shadow-sm transition-shadow relative group"
                         >
                             <div className="flex justify-between items-center mb-4">
-                                <span className="text-xs font-bold px-2 py-0.5 bg-slate-100 rounded text-slate-500 uppercase tracking-wider">
+                                <span className="text-xs font-semibold px-2 py-0.5 bg-stone-100 rounded text-stone-500 uppercase tracking-wider">
                                     Account #{index + 1}
                                 </span>
                                 {accounts.length > 1 && (
@@ -109,21 +109,21 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div className="space-y-1.5 md:col-span-1">
-                                    <Label className="text-[11px] font-bold uppercase text-slate-500">Account Name</Label>
+                                    <Label className="text-[11px] uppercase text-stone-500">Account Name</Label>
                                     <Input
                                         placeholder="e.g. M-Pesa Till 45678"
                                         value={account.name}
                                         onChange={(e) => handleInputChange(index, "name", e.target.value)}
-                                        className="h-10 text-sm border-slate-200 focus:border-[var(--accent)]"
+                                        className="text-sm"
                                     />
                                 </div>
 
                                 <div className="space-y-1.5 md:col-span-1">
-                                    <Label className="text-[11px] font-bold uppercase text-slate-500">Link to GL Account</Label>
+                                    <Label className="text-[11px] uppercase text-stone-500">Link to GL Account</Label>
                                     <select
                                         value={account.gl_account}
                                         onChange={(e) => handleInputChange(index, "gl_account", e.target.value)}
-                                        className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm transition-colors bg-white h-10 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                        className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Select GL Account --</option>
@@ -133,7 +133,7 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
                                             </option>
                                         ))}
                                     </select>
-                                    {isLoadingGL && <p className="text-[10px] text-slate-400 animate-pulse">Loading ledgers...</p>}
+                                    {isLoadingGL && <p className="text-[10px] text-stone-400 animate-pulse">Loading ledgers...</p>}
                                 </div>
 
                                 <div className="flex items-center gap-2 pt-6">
@@ -144,7 +144,7 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
                                         onChange={(e) => handleInputChange(index, "is_active", e.target.checked)}
                                         className="w-4 h-4 accent-[var(--accent)]"
                                     />
-                                    <Label htmlFor={`active-p-${index}`} className="text-xs cursor-pointer font-medium text-slate-700">Account is Active</Label>
+                                    <Label htmlFor={`active-p-${index}`} className="text-xs cursor-pointer font-medium text-stone-700">Account is Active</Label>
                                 </div>
                             </div>
                         </div>
@@ -155,7 +155,7 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
                             type="button"
                             variant="outline"
                             onClick={addAccount}
-                            className="w-full border-dashed border-2 border-slate-200 text-slate-400 hover:text-[var(--accent)] hover:border-[var(--accent)] hover:bg-slate-50 flex items-center justify-center gap-2 py-4 text-xs font-bold"
+                            className="w-full border-dashed border-2 text-stone-400 hover:text-[var(--accent)] hover:border-[var(--accent)] flex items-center justify-center gap-2 text-xs"
                         >
                             <Plus className="w-4 h-4" /> Add Another Row
                         </Button>
@@ -163,9 +163,9 @@ function BulkPaymentAccountCreate({ onBatchSuccess }) {
                 </div>
 
                 <div className="flex justify-end pt-4">
-                    <Button
+                    <Button variant="outline"
                         type="submit"
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-10 h-10 flex items-center gap-2 font-bold shadow-md shadow-slate-200"
+                        className="flex items-center gap-2 shadow-stone-200"
                         disabled={loading || isLoadingGL}
                     >
                         {loading ? "Processing..." : <><Save className="w-4 h-4" /> Save Batch</>}

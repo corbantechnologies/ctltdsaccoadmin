@@ -72,7 +72,7 @@ function ChangePassword({ onClose, isOpen }) {
                     name="old_password"
                     id="old_password"
                     placeholder="Enter old password"
-                    className="w-full border border-gray-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors pr-10 placeholder-gray-400 focus:outline-none"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors pr-10 placeholder-stone-400 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -80,9 +80,9 @@ function ChangePassword({ onClose, isOpen }) {
                     onClick={() => setShowOldPassword(!showOldPassword)}
                   >
                     {showOldPassword ? (
-                      <EyeOff className="w-4 h-4 text-gray-500" />
+                      <EyeOff className="w-4 h-4 text-stone-500" />
                     ) : (
-                      <Eye className="w-4 h-4 text-gray-500" />
+                      <Eye className="w-4 h-4 text-stone-500" />
                     )}
                     <span className="sr-only">
                       {showOldPassword ? "Hide password" : "Show password"}
@@ -99,7 +99,7 @@ function ChangePassword({ onClose, isOpen }) {
               <div className="space-y-2">
                 <Label
                   htmlFor="password"
-                  className="text-sm font-medium text-gray-700"
+                  className="text-sm font-medium text-stone-700"
                 >
                   Password *
                 </Label>
@@ -110,7 +110,7 @@ function ChangePassword({ onClose, isOpen }) {
                     name="password"
                     id="password"
                     placeholder="Enter password"
-                    className="w-full border border-gray-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors pr-10 placeholder-gray-400 focus:outline-none"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors pr-10 placeholder-stone-400 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -118,9 +118,9 @@ function ChangePassword({ onClose, isOpen }) {
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (
-                      <EyeOff className="w-4 h-4 text-gray-500" />
+                      <EyeOff className="w-4 h-4 text-stone-500" />
                     ) : (
-                      <Eye className="w-4 h-4 text-gray-500" />
+                      <Eye className="w-4 h-4 text-stone-500" />
                     )}
                     <span className="sr-only">
                       {showPassword ? "Hide password" : "Show password"}
@@ -137,7 +137,7 @@ function ChangePassword({ onClose, isOpen }) {
               <div className="space-y-2">
                 <Label
                   htmlFor="confirmPassword"
-                  className="text-sm font-medium text-gray-700"
+                  className="text-sm font-medium text-stone-700"
                 >
                   Confirm Password *
                 </Label>
@@ -148,7 +148,7 @@ function ChangePassword({ onClose, isOpen }) {
                     name="confirmPassword"
                     id="confirmPassword"
                     placeholder="Confirm password"
-                    className="w-full border border-gray-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors pr-10 placeholder-gray-400 focus:outline-none"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors pr-10 placeholder-stone-400 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -156,9 +156,9 @@ function ChangePassword({ onClose, isOpen }) {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   >
                     {showConfirmPassword ? (
-                      <EyeOff className="w-4 h-4 text-gray-500" />
+                      <EyeOff className="w-4 h-4 text-stone-500" />
                     ) : (
-                      <Eye className="w-4 h-4 text-gray-500" />
+                      <Eye className="w-4 h-4 text-stone-500" />
                     )}
                     <span className="sr-only">
                       {showConfirmPassword ? "Hide password" : "Show password"}
@@ -176,7 +176,7 @@ function ChangePassword({ onClose, isOpen }) {
             <DialogFooter>
               <Button
                 type="submit"
-                className="bg-primary hover:bg-[var(--primary-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                className="w-full sm:w-auto"
                 disabled={loading}
               >
                 Change Password

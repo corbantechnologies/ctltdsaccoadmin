@@ -122,7 +122,7 @@ function Periods() {
         </CardContent>
       </Card>
 
-      <Card className="shadow-md">
+      <Card className="shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <Loading />
@@ -151,7 +151,7 @@ function Periods() {
                     <TableCell>
                       <StatusBadge status={p.status} />
                     </TableCell>
-                    <TableCell className="text-xs text-slate-500">
+                    <TableCell className="text-xs text-stone-500">
                       {p.closed_at ? new Date(p.closed_at).toLocaleString() : "—"}
                       {p.closed_by && ` by ${p.closed_by}`}
                     </TableCell>

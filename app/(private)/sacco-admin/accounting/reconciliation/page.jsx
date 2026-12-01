@@ -34,7 +34,7 @@ function Reconciliation() {
           {data.all_reconciled ? "Every control account agrees with its member ledger." : "Some control accounts don't agree. Investigate the rows marked below."}
         </div>
       )}
-      <Card className="shadow-md">
+      <Card className="shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <Loading />
@@ -62,7 +62,7 @@ function Reconciliation() {
                     <TableCell className={`text-right font-semibold ${r.reconciled ? "text-emerald-700" : "text-amber-800"}`}>
                       {r.difference !== null ? money(r.difference) : "—"}
                     </TableCell>
-                    <TableCell className="text-xs text-slate-500">{r.note}</TableCell>
+                    <TableCell className="text-xs text-stone-500">{r.note}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

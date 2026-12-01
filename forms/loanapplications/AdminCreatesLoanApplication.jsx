@@ -82,7 +82,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Loan Product Selection */}
                         <div className="space-y-2 md:col-span-2">
-                            <Label htmlFor="product" className="text-sm font-semibold">
+                            <Label htmlFor="product" className="text-sm">
                                 Loan Product
                             </Label>
                             <Field name="product">
@@ -90,7 +90,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                                     <select
                                         {...field}
                                         id="product"
-                                        className="flex h-11 w-full items-center justify-between rounded border border-input bg-background px-3 py-2 text-sm ring-offset-background transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         onChange={(e) => {
                                             field.onChange(e);
                                             const selectedProd = availableProducts.find(
@@ -119,7 +119,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                         <div className="space-y-2">
                             <Label
                                 htmlFor="requested_amount"
-                                className="text-sm font-semibold"
+                                className="text-sm"
                             >
                                 Amount (KES)
                             </Label>
@@ -135,7 +135,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
 
                         {/* Start Date */}
                         <div className="space-y-2">
-                            <Label htmlFor="start_date" className="text-sm font-semibold">
+                            <Label htmlFor="start_date" className="text-sm">
                                 Start Date
                             </Label>
                             <Field
@@ -151,7 +151,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                         <div className="space-y-2 md:col-span-2">
                             <Label
                                 htmlFor="calculation_mode"
-                                className="text-sm font-semibold"
+                                className="text-sm"
                             >
                                 Calculation Mode
                             </Label>
@@ -177,7 +177,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                                                         setFieldValue("term_months", "");
                                                     }
                                                 }}
-                                                className="flex h-11 w-full rounded border border-input bg-background px-3 py-2 text-sm ring-offset-background transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                             >
                                                 <option value="">Select mode</option>
                                                 <option value="fixed_term">Fixed Term</option>
@@ -206,7 +206,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="term_months"
-                                    className="text-sm font-semibold"
+                                    className="text-sm"
                                 >
                                     Term (Months)
                                 </Label>
@@ -226,7 +226,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="monthly_payment"
-                                    className="text-sm font-semibold"
+                                    className="text-sm"
                                 >
                                     Monthly Payment (KES)
                                 </Label>
@@ -243,7 +243,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
 
                         {/* Member Selection */}
                         <div className="space-y-2 md:col-span-2">
-                            <Label htmlFor="member" className="text-sm font-semibold">
+                            <Label htmlFor="member" className="text-sm">
                                 Member
                             </Label>
                             <Field
@@ -268,7 +268,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                         <Button
                             type="submit"
                             disabled={isSubmitting}
-                            className="bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-white h-11 px-6 rounded-lg font-semibold transition-all duration-200"
+                            className="bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-white duration-200"
                         >
                             {isSubmitting ? (
                                 <>

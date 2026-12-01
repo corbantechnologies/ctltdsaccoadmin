@@ -88,7 +88,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                 <div className="space-y-3">
                   <Label
                     htmlFor="salutation"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Salutation
                   </Label>
@@ -96,7 +96,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     as="select"
                     name="salutation"
                     id="salutation"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   >
                     <option value="">Select Salutation</option>
                     <option value="Mr">Mr</option>
@@ -112,7 +112,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                 <div className="space-y-3">
                   <Label
                     htmlFor="first_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     First Name
                   </Label>
@@ -122,14 +122,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="first_name"
                     id="first_name"
                     value={values.first_name}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="middle_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Middle Name
                   </Label>
@@ -139,14 +139,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="middle_name"
                     id="middle_name"
                     value={values.middle_name}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="last_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Last Name
                   </Label>
@@ -156,14 +156,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="last_name"
                     id="last_name"
                     value={values.last_name}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="email"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Email
                   </Label>
@@ -173,14 +173,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="email"
                     id="email"
                     value={values.email}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="dob"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Date of Birth
                   </Label>
@@ -190,14 +190,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="dob"
                     id="dob"
                     value={values.dob}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="phone"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Phone
                   </Label>
@@ -207,14 +207,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="phone"
                     id="phone"
                     value={values.phone}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="gender"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Gender
                   </Label>
@@ -222,7 +222,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     as="select"
                     name="gender"
                     id="gender"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   >
                     <option value="">Select Gender</option>
                     <option value="Male">Male</option>
@@ -233,7 +233,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                 <div className="space-y-3">
                   <Label
                     htmlFor="id_type"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     ID Type
                   </Label>
@@ -241,7 +241,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     as="select"
                     name="id_type"
                     id="id_type"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   >
                     <option value="">Select ID Type</option>
                     <option value="National ID">National ID</option>
@@ -252,7 +252,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                 <div className="space-y-3">
                   <Label
                     htmlFor="id_number"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     ID Number
                   </Label>
@@ -262,14 +262,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="id_number"
                     id="id_number"
                     value={values.id_number}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="tax_pin"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Tax/KRA Pin
                   </Label>
@@ -279,14 +279,14 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="tax_pin"
                     id="tax_pin"
                     value={values.tax_pin}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div className="space-y-3">
                   <Label
                     htmlFor="county"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     County
                   </Label>
@@ -294,7 +294,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     as="select"
                     name="county"
                     id="county"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   >
                     <option value="">Select County</option>
                     {counties.map((county) => (
@@ -308,7 +308,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                 <div className="space-y-3">
                   <Label
                     htmlFor="employment_type"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Employment Type
                   </Label>
@@ -316,7 +316,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     as="select"
                     name="employment_type"
                     id="employment_type"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   >
                     <option value="">Select Employment Type</option>
                     <option value="Permanent">Permanent</option>
@@ -332,7 +332,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     <div className="space-y-3">
                       <Label
                         htmlFor="employer"
-                        className="text-base text-black font-medium"
+                        className="font-medium"
                       >
                         Employer Name
                       </Label>
@@ -342,7 +342,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                         name="employer"
                         id="employer"
                         value={values.employer}
-                        className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                        className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                       />
                     </div>
                   )}
@@ -350,7 +350,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                 <div className="space-y-3">
                   <Label
                     htmlFor="job_title"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Job Title
                   </Label>
@@ -360,7 +360,7 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                     name="job_title"
                     id="job_title"
                     value={values.job_title}
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
                   />
                 </div>
               </div>
@@ -369,13 +369,13 @@ function UpdateAccount({ member, isOpen, onClose, refetchMember }) {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100 text-base py-2 px-6 w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white text-base py-2 px-6 w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                   disabled={loading}
                 >
                   {loading ? "Updating..." : "Update"}

@@ -66,7 +66,7 @@ export function MemberUpdateLoanApplication({
             <div className="space-y-2">
               <Label
                 htmlFor="requested_amount"
-                className="text-sm font-semibold"
+                className="text-sm"
               >
                 Requested Amount (KES)
               </Label>
@@ -82,7 +82,7 @@ export function MemberUpdateLoanApplication({
 
             {/* Start Date */}
             <div className="space-y-2">
-              <Label htmlFor="start_date" className="text-sm font-semibold">
+              <Label htmlFor="start_date" className="text-sm">
                 Start Date
               </Label>
               <Field
@@ -98,7 +98,7 @@ export function MemberUpdateLoanApplication({
             <div className="space-y-2 md:col-span-2">
               <Label
                 htmlFor="calculation_mode"
-                className="text-sm font-semibold"
+                className="text-sm"
               >
                 Calculation Mode
               </Label>
@@ -125,7 +125,7 @@ export function MemberUpdateLoanApplication({
                             setFieldValue("term_months", "");
                           }
                         }}
-                        className="flex h-11 w-full rounded border border-input bg-background px-3 py-2 text-sm ring-offset-background transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                       >
                         <option value="">Select mode</option>
                         <option value="fixed_term">Fixed Term</option>
@@ -152,7 +152,7 @@ export function MemberUpdateLoanApplication({
             {/* Conditional: Term Months */}
             {values.calculation_mode === "fixed_term" && (
               <div className="space-y-2 md:col-span-2">
-                <Label htmlFor="term_months" className="text-sm font-semibold">
+                <Label htmlFor="term_months" className="text-sm">
                   Term (Months)
                 </Label>
                 <Field
@@ -171,7 +171,7 @@ export function MemberUpdateLoanApplication({
               <div className="space-y-2 md:col-span-2">
                 <Label
                   htmlFor="monthly_payment"
-                  className="text-sm font-semibold"
+                  className="text-sm"
                 >
                   Monthly Payment
                 </Label>
@@ -193,14 +193,13 @@ export function MemberUpdateLoanApplication({
               variant="outline"
               onClick={closeModal}
               disabled={isSubmitting}
-              className="h-11 px-6 font-medium"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] h-11 px-8 text-white font-medium transition-all flex items-center gap-2"
+              className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white flex items-center gap-2"
             >
               {isSubmitting ? (
                 <>

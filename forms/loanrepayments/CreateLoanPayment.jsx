@@ -162,14 +162,14 @@ function CreateLoanPayment({
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="loan_account" className="text-black">
+                <Label htmlFor="loan_account">
                   Loan Account
                 </Label>
                 <Field
                   as={Input}
                   id="loan_account"
                   name="loan_account"
-                  className="border-black bg-gray-50"
+                  className="border-stone-300 bg-stone-50"
                   readOnly
                   required
                 />
@@ -177,7 +177,7 @@ function CreateLoanPayment({
 
               {/* Very important as it determines the amount */}
               <div className="space-y-2">
-                <Label htmlFor="repayment_type" className="text-black">
+                <Label htmlFor="repayment_type">
                   Repayment Type
                 </Label>
                 <Select
@@ -207,7 +207,7 @@ function CreateLoanPayment({
                   }}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select repayment type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -221,7 +221,7 @@ function CreateLoanPayment({
               </div>
 
               <div className="space-y-1">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount
                 </Label>
                 <Field
@@ -229,7 +229,7 @@ function CreateLoanPayment({
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black"
+                  className="border-stone-300"
                   placeholder="Enter repayment amount"
                   autoComplete="off"
                   required
@@ -250,7 +250,7 @@ function CreateLoanPayment({
               </div>
 
               <div className="space-y-1">
-                <Label htmlFor="transaction_date" className="text-black">
+                <Label htmlFor="transaction_date">
                   Transaction Date
                 </Label>
                 <Field
@@ -258,13 +258,13 @@ function CreateLoanPayment({
                   type="date"
                   id="transaction_date"
                   name="transaction_date"
-                  className="border-black"
+                  className="border-stone-300"
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="payment_method" className="text-black">
+                <Label htmlFor="payment_method">
                   Payment Method
                 </Label>
                 <Select
@@ -273,7 +273,7 @@ function CreateLoanPayment({
                   disabled={isLoadingPayment}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingPayment ? "Loading..." : "Select payment method"
@@ -297,7 +297,6 @@ function CreateLoanPayment({
                   type="submit"
                   size="sm"
                   disabled={loading}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white"
                 >
                   {loading ? "Logging..." : "Log Repayment"}
                 </Button>

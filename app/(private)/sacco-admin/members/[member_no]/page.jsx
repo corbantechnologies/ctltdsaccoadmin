@@ -64,14 +64,14 @@ import { formatCurrency } from "@/lib/utils";
 
 const MemberDetailSkeleton = () => (
   <div className="mx-auto space-y-8 animate-pulse p-4 md:p-6">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
-    <div className="h-40 bg-slate-200 rounded-lg" />
+    <div className="h-4 w-48 bg-stone-200 rounded" />
+    <div className="h-40 bg-stone-200 rounded-lg" />
     <div className="grid lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-8">
-        <div className="h-64 bg-slate-200 rounded-lg" />
-        <div className="h-48 bg-slate-200 rounded-lg" />
+        <div className="h-64 bg-stone-200 rounded-lg" />
+        <div className="h-48 bg-stone-200 rounded-lg" />
       </div>
-      <div className="h-64 bg-slate-200 rounded-lg" />
+      <div className="h-64 bg-stone-200 rounded-lg" />
     </div>
   </div>
 );
@@ -288,14 +288,14 @@ function MemberDetail() {
 
   if (isLoadingMember) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="w-full">
         <MemberDetailSkeleton />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-6">
+    <div className="w-full">
       <div className="mx-auto space-y-8">
         {/* Breadcrumbs */}
         <Breadcrumb>
@@ -379,7 +379,6 @@ function MemberDetail() {
                   <Button
                     onClick={handleApprove}
                     disabled={isApproving}
-                    className="bg-primary hover:bg-primary/90 text-white px-8"
                   >
                     {isApproving ? "Approving..." : "Approve Member"}
                   </Button>
@@ -387,7 +386,7 @@ function MemberDetail() {
 
                 <Popover>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" className="flex items-center gap-2 border-primary/20 text-primary hover:bg-primary/5 w-full sm:w-auto">
+                    <Button variant="outline" className="flex items-center gap-2 border-primary/20 text-primary w-full sm:w-auto">
                       Actions
                       <MoreVertical className="h-4 w-4" />
                     </Button>
@@ -463,10 +462,10 @@ function MemberDetail() {
         {/* Quick Action Cards */}
         <section className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
           {/* Savings Accounts */}
-          <Card className="shadow-sm border border-slate-200 bg-white">
+          <Card className="shadow-sm border border-stone-200 bg-white">
             <CardHeader className="pb-3">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <CardTitle className="flex items-center gap-2 text-base font-bold text-slate-800">
+                <CardTitle className="flex items-center gap-2 text-base font-semibold text-stone-800">
                   <Wallet className="h-5 w-5 text-primary" />
                   Savings Accounts ({member?.savings?.length || 0})
                 </CardTitle>
@@ -474,7 +473,7 @@ function MemberDetail() {
                   <Button
                     onClick={() => setDepositModal(true)}
                     size="sm"
-                    className="h-8 bg-primary hover:bg-primary/90 text-white text-xs"
+                    className="h-8 text-xs"
                   >
                     Deposit
                   </Button>
@@ -490,12 +489,12 @@ function MemberDetail() {
                       href={`/sacco-admin/saving-accounts/${account.reference}`}
                       className="block transition-transform hover:scale-[1.01]"
                     >
-                      <div className="p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-100 transition-colors flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <div className="p-3 rounded-lg bg-stone-50 hover:bg-stone-100 border border-stone-100 transition-colors flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                         <div>
-                          <p className="font-semibold text-xs text-slate-800">{account.account_type}</p>
+                          <p className="font-semibold text-xs text-stone-800">{account.account_type}</p>
                           <p className="font-mono text-[11px] text-muted-foreground">{account.account_number}</p>
                         </div>
-                        <p className="text-sm font-bold text-slate-900 font-mono">
+                        <p className="text-sm font-semibold text-stone-900 font-mono">
                           {formatCurrency(account.balance)}
                         </p>
                       </div>
@@ -521,10 +520,10 @@ function MemberDetail() {
           </Card>
 
           {/* Fee Accounts */}
-          <Card className="shadow-sm border border-slate-200 bg-white">
+          <Card className="shadow-sm border border-stone-200 bg-white">
             <CardHeader className="pb-3">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <CardTitle className="flex items-center gap-2 text-base font-bold text-slate-800">
+                <CardTitle className="flex items-center gap-2 text-base font-semibold text-stone-800">
                   <Shield className="h-5 w-5 text-amber-600" />
                   Fee Accounts ({member?.fee_accounts?.length || 0})
                 </CardTitle>
@@ -545,17 +544,17 @@ function MemberDetail() {
                   {paginate(member.fee_accounts, feesPage).map((account) => (
                     <div
                       key={account.reference}
-                      className="p-3 rounded-lg bg-slate-50 border border-slate-100 space-y-1.5"
+                      className="p-3 rounded-lg bg-stone-50 border border-stone-100 space-y-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-xs text-slate-800">
+                        <span className="font-semibold text-xs text-stone-800">
                           {account.fee_type}
                         </span>
                         <span className="font-mono text-[11px] text-muted-foreground">
                           {account.account_number}
                         </span>
                       </div>
-                      <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs pt-1 border-t border-slate-200/50">
+                      <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs pt-1 border-t border-stone-200/50">
                         <span className="text-muted-foreground">
                           Due: <strong className="text-red-600 font-semibold">{formatCurrency(account.outstanding_balance)}</strong>
                         </span>
@@ -585,10 +584,10 @@ function MemberDetail() {
           </Card>
 
           {/* Loan Accounts */}
-          <Card className="shadow-sm border border-slate-200 bg-white">
+          <Card className="shadow-sm border border-stone-200 bg-white">
             <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
-                <CardTitle className="flex items-center gap-2 text-base font-bold text-slate-800">
+                <CardTitle className="flex items-center gap-2 text-base font-semibold text-stone-800">
                   <CreditCard className="h-5 w-5 text-primary" />
                   Loan Accounts ({member?.loan_accounts?.length || 0})
                 </CardTitle>
@@ -603,18 +602,18 @@ function MemberDetail() {
                       href={`/sacco-admin/members/${member_no}/${account.reference}`}
                       className="block transition-transform hover:scale-[1.01]"
                     >
-                      <div className="p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-100 transition-colors space-y-1">
+                      <div className="p-3 rounded-lg bg-stone-50 hover:bg-stone-100 border border-stone-100 transition-colors space-y-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-xs text-slate-800">
+                          <span className="font-semibold text-xs text-stone-800">
                             {account.product}
                           </span>
                           <Badge variant="outline" className="text-[10px] py-0">
                             {account.status || "Active"}
                           </Badge>
                         </div>
-                        <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs pt-1 border-t border-slate-200/50">
+                        <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-xs pt-1 border-t border-stone-200/50">
                           <span className="font-mono text-[11px] text-muted-foreground">{account.account_number}</span>
-                          <span className="font-bold text-slate-900 font-mono">{formatCurrency(account.outstanding_balance)}</span>
+                          <span className="font-semibold text-stone-900 font-mono">{formatCurrency(account.outstanding_balance)}</span>
                         </div>
                       </div>
                     </Link>
@@ -642,7 +641,7 @@ function MemberDetail() {
         {/* Main Content */}
         <div className="grid xl:grid-cols-3 gap-8">
           <div className="xl:col-span-2 space-y-8">
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <User className="h-6 w-6 text-primary" />
@@ -679,7 +678,7 @@ function MemberDetail() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Receipt className="h-6 w-6 text-primary" />
@@ -690,7 +689,7 @@ function MemberDetail() {
                 <div className="overflow-x-auto w-full">
                   <Table className="min-w-[600px]">
                     <TableHeader>
-                      <TableRow className="bg-gray-50/50">
+                      <TableRow className="bg-stone-50/50">
                         <TableHead>Transaction Date</TableHead>
                         <TableHead>Fee Type</TableHead>
                         <TableHead>Reference</TableHead>
@@ -734,7 +733,7 @@ function MemberDetail() {
                                           setSelectedFeePaymentForReversal(payment.reference);
                                           setIsReverseModalOpen(true);
                                         }}
-                                        className="h-6 text-[10px] py-0.5 px-2 w-fit text-red-600 hover:text-red-700 hover:bg-red-50 mt-1"
+                                        className="h-6 text-[10px] w-fit text-red-600 hover:text-red-700 hover:bg-red-50 mt-1"
                                       >
                                         Reverse
                                       </Button>
@@ -762,7 +761,7 @@ function MemberDetail() {
             </Card>
 
             {member?.custom_attributes && Object.keys(member.custom_attributes).length > 0 && (
-              <Card className="shadow-md">
+              <Card className="shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-xl">
                     <Settings className="h-6 w-6 text-primary" />
@@ -783,7 +782,7 @@ function MemberDetail() {
             )}
 
             {hasEmploymentData && (
-              <Card className="shadow-md">
+              <Card className="shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-xl">
                     <Building className="h-6 w-6 text-primary" />
@@ -811,7 +810,7 @@ function MemberDetail() {
             )}
 
             {member?.guarantor_profile && (
-              <Card className="shadow-md border-l-4 border-l-indigo-500">
+              <Card className="shadow-sm border-l-4 border-l-indigo-500">
                 <CardHeader>
                   <div className="flex flex-wrap justify-between items-center gap-3">
                     <CardTitle className="flex items-center gap-2 text-xl">
@@ -855,7 +854,7 @@ function MemberDetail() {
 
                   {member.guarantor_profile.guarantees?.length > 0 && (
                     <div className="mt-6">
-                      <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3 ml-1">
+                      <h4 className="text-sm font-semibold uppercase tracking-wider text-stone-500 mb-3 ml-1">
                         Active Guarantees
                       </h4>
                       <div className="overflow-x-auto">
@@ -901,7 +900,7 @@ function MemberDetail() {
           </div>
 
           <div className="space-y-8">
-            <Card className="shadow-md border-l-4 border-l-slate-400">
+            <Card className="shadow-sm border-l-4 border-l-stone-400">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Shield className="h-5 w-5 text-primary" />
@@ -927,7 +926,7 @@ function MemberDetail() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <div className="flex flex-wrap justify-between items-center gap-3">
                   <CardTitle className="flex items-center gap-2 text-xl">
@@ -938,7 +937,7 @@ function MemberDetail() {
                     onClick={() => setRoleModal(true)}
                     size="sm"
                     variant="outline"
-                    className="h-8 border-primary text-primary hover:bg-primary/5"
+                    className="h-8 border-primary text-primary"
                   >
                     Edit Roles
                   </Button>
@@ -955,7 +954,6 @@ function MemberDetail() {
                         <span className="font-medium">{role}</span>
                         <Badge
                           variant="default"
-                          className="bg-primary text-white"
                         >
                           Active
                         </Badge>
@@ -975,7 +973,7 @@ function MemberDetail() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Clock className="h-5 w-5 text-primary" />

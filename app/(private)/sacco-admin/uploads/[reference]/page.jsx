@@ -13,7 +13,7 @@ import { downloadUploadFile, formatDateTime, formatSize } from "@/services/uploa
 const STATUS_STYLES = {
   Success: "bg-emerald-50 text-emerald-700 border-emerald-200",
   Error: "bg-red-50 text-red-700 border-red-200",
-  Skipped: "bg-slate-50 text-slate-600 border-slate-200",
+  Skipped: "bg-stone-50 text-stone-600 border-stone-200",
 };
 
 export default function UploadDetailPage() {
@@ -22,7 +22,7 @@ export default function UploadDetailPage() {
   const { data: upload, isLoading, error } = useFetchUpload(reference);
   const [filter, setFilter] = useState("");
 
-  if (isLoading) return <p className="p-8 text-sm text-slate-500">Loading upload...</p>;
+  if (isLoading) return <p className="p-8 text-sm text-stone-500">Loading upload...</p>;
   if (error || !upload) return <p className="p-8 text-sm text-red-600">Could not load this upload.</p>;
 
   const rows = upload.rows || [];
@@ -39,19 +39,19 @@ export default function UploadDetailPage() {
 
   return (
     <div className="p-4 md:p-8 space-y-6">
-      <Link href="/sacco-admin/uploads" className="text-sm text-slate-500 flex items-center gap-1">
+      <Link href="/sacco-admin/uploads" className="text-sm text-stone-500 flex items-center gap-1">
         <ArrowLeft className="h-4 w-4" /> Upload history
       </Link>
 
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="space-y-1 min-w-0">
           <h1 className="text-xl font-semibold break-words">{upload.file_name || upload.reference_prefix}</h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-stone-500">
             {upload.transaction_type} · {formatDateTime(upload.created_at)} · by {upload.uploaded_by}
           </p>
-          <p className="text-xs text-slate-500">Reference: {upload.reference_prefix}</p>
+          <p className="text-xs text-stone-500">Reference: {upload.reference_prefix}</p>
           {upload.has_file && (
-            <p className="text-xs text-slate-500 break-all">
+            <p className="text-xs text-stone-500 break-all">
               {formatSize(upload.file_size)} · SHA-256 {upload.file_sha256}
             </p>
           )}
@@ -76,13 +76,13 @@ export default function UploadDetailPage() {
       </div>
 
       {rows.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-stone-500">
           No row details were kept for this upload (uploads before row tracking was added). Saved: {upload.success_count}, failed: {upload.error_count}.
         </p>
       ) : (
         <div className="border rounded bg-white overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+            <thead className="bg-stone-50 text-left text-xs uppercase text-stone-500">
               <tr>
                 <th className="px-3 py-2">Row</th>
                 <th className="px-3 py-2">Result</th>
@@ -94,7 +94,7 @@ export default function UploadDetailPage() {
               {shown.map((r, i) => (
                 <tr key={`${r.row_number}-${i}`} className="border-t align-top">
                   {/* +1: row 1 of the data is line 2 of the spreadsheet, under the headings */}
-                  <td className="px-3 py-2 whitespace-nowrap">{r.row_number}<div className="text-xs text-slate-400">line {r.row_number + 1}</div></td>
+                  <td className="px-3 py-2 whitespace-nowrap">{r.row_number}<div className="text-xs text-stone-400">line {r.row_number + 1}</div></td>
                   <td className="px-3 py-2">
                     <span className={`inline-block border rounded px-2 py-0.5 text-xs ${STATUS_STYLES[r.status] || ""}`}>
                       {r.status === "Success" ? "Saved" : r.status === "Error" ? "Failed" : "Skipped"}
@@ -103,10 +103,10 @@ export default function UploadDetailPage() {
                   <td className="px-3 py-2 max-w-sm break-words">
                     {r.message}
                     {r.references?.length > 0 && (
-                      <div className="text-xs text-slate-500 break-all">Created: {r.references.join(", ")}</div>
+                      <div className="text-xs text-stone-500 break-all">Created: {r.references.join(", ")}</div>
                     )}
                   </td>
-                  <td className="px-3 py-2 text-xs text-slate-600 max-w-md break-words">
+                  <td className="px-3 py-2 text-xs text-stone-600 max-w-md break-words">
                     {Object.entries(r.data || {})
                       .filter(([, v]) => v !== "" && v != null)
                       .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`)

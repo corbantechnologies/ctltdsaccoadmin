@@ -80,7 +80,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
             return (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="fee_account" className="text-black">
+                <Label htmlFor="fee_account">
                   Select Fee Account
                 </Label>
                 <Select
@@ -94,7 +94,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
                   }}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select fee account" />
                   </SelectTrigger>
                   <SelectContent>
@@ -111,7 +111,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount to Pay
                 </Label>
                 <Field
@@ -119,7 +119,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black "
+                  className="border-stone-300 "
                   placeholder="Enter amount"
                   required
                   min="0"
@@ -128,7 +128,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="payment_method" className="text-black">
+                <Label htmlFor="payment_method">
                   Payment Method
                 </Label>
                 <Select
@@ -137,7 +137,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
                   disabled={isLoadingPayment}
                   required
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingPayment ? "Loading..." : "Select payment method"
@@ -155,7 +155,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="transaction_date" className="text-black">
+                <Label htmlFor="transaction_date">
                   Transaction Date
                 </Label>
                 <Field
@@ -163,21 +163,21 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
                   type="date"
                   id="transaction_date"
                   name="transaction_date"
-                  className="border-black "
+                  className="border-stone-300 "
                   placeholder="Enter transaction date"
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="notes" className="text-black">
+                <Label htmlFor="notes">
                   Notes {isFullyPaid && <span className="text-red-500">*</span>}
                 </Label>
                 <Field
                   as={Textarea}
                   id="notes"
                   name="notes"
-                  className="border-black min-h-[80px]"
+                  className="border-stone-300 min-h-[80px]"
                   placeholder="Enter notes (Required when exceeding fully paid amount)"
                   required={isFullyPaid}
                 />
@@ -188,7 +188,7 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
                   type="submit"
                   size={"sm"}
                   disabled={loading}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white text-sm sm:text-base py-2 px-3 sm:px-4 flex-1 sm:flex-none"
+                  className="text-sm flex-1 sm:flex-none"
                 >
                   {loading ? "Logging Payment..." : "Log Payment"}
                 </Button>

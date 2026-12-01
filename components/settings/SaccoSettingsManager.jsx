@@ -98,13 +98,13 @@ function SourceBadge({ item }) {
   if (item.source === "database") return null;
   if (item.source === "env") {
     return (
-      <Badge variant="outline" className="text-[10px] font-normal text-slate-500" title="Not saved yet, read from the server's env var">
+      <Badge variant="outline" className="text-[10px] font-normal text-stone-500" title="Not saved yet, read from the server's env var">
         from env
       </Badge>
     );
   }
   return (
-    <Badge variant="outline" className="text-[10px] font-normal text-slate-400">
+    <Badge variant="outline" className="text-[10px] font-normal text-stone-400">
       not set
     </Badge>
   );
@@ -123,7 +123,7 @@ function FieldInput({ item, value, onChange, disabled }) {
           disabled={disabled}
           onChange={(e) => onChange(e.target.checked)}
         />
-        <span className="text-sm text-slate-700">
+        <span className="text-sm text-stone-700">
           {value === null
             ? item.key === "accounting_enabled"
               ? "Not set (counts as on until saved)"
@@ -139,7 +139,7 @@ function FieldInput({ item, value, onChange, disabled }) {
     return (
       <select
         id={id}
-        className="h-9 w-full rounded border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-50"
+        className="h-9 w-full px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
@@ -160,7 +160,7 @@ function FieldInput({ item, value, onChange, disabled }) {
         <input
           type="color"
           aria-label={`${item.label} picker`}
-          className="h-9 w-12 cursor-pointer rounded border border-slate-300 bg-white p-1 disabled:cursor-not-allowed"
+          className="h-9 w-12 cursor-pointer rounded border border-stone-300 bg-white p-1 disabled:cursor-not-allowed"
           value={valid ? value : "#ffffff"}
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
@@ -172,7 +172,7 @@ function FieldInput({ item, value, onChange, disabled }) {
   if (item.kind === "secret") {
     return (
       <div className="space-y-1">
-        <div className="text-sm font-mono text-slate-600">{item.is_set ? item.masked || "••••" : "Not set"}</div>
+        <div className="text-sm font-mono text-stone-600">{item.is_set ? item.masked || "••••" : "Not set"}</div>
         {!disabled && (
           <Input
             id={id}
@@ -241,20 +241,20 @@ function SettingsGroup({ group, items, token, onSaved, mode, extra }) {
 
   const meta = GROUPS[group] || { title: group };
   return (
-    <section className="rounded border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 px-5 py-4">
-        <h2 className="text-base font-semibold text-slate-900">{meta.title}</h2>
-        {meta.description && <p className="mt-0.5 text-sm text-slate-500">{meta.description}</p>}
+    <section className="rounded border border-stone-200 bg-white shadow-sm">
+      <div className="border-b border-stone-100 px-5 py-4">
+        <h2 className="text-base font-semibold text-stone-900">{meta.title}</h2>
+        {meta.description && <p className="mt-0.5 text-sm text-stone-500">{meta.description}</p>}
       </div>
       <div className="grid grid-cols-1 gap-x-6 gap-y-5 px-5 py-5 md:grid-cols-2">
         {items.map((item) => (
           <div key={item.key} className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <Label htmlFor={`setting-${item.key}`} className="text-sm font-medium text-slate-800">
+              <Label htmlFor={`setting-${item.key}`} className="text-sm font-medium text-stone-800">
                 {item.label}
               </Label>
               {!item.editable && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-slate-500" title="Only the Corban account lead can change this">
+                <span className="inline-flex items-center gap-1 text-[11px] text-stone-500" title="Only the Corban account lead can change this">
                   <Lock className="h-3 w-3" /> {mode === "admin" ? "Set by Corban" : "Read only"}
                 </span>
               )}
@@ -266,23 +266,23 @@ function SettingsGroup({ group, items, token, onSaved, mode, extra }) {
               disabled={!item.editable}
               onChange={(value) => setDrafts((d) => ({ ...d, [item.key]: value }))}
             />
-            {item.help && <p className="text-xs text-slate-500">{item.help}</p>}
+            {item.help && <p className="text-xs text-stone-500">{item.help}</p>}
             {errors[item.key] && <p className="text-xs text-red-600">{errors[item.key]}</p>}
           </div>
         ))}
       </div>
-      {extra && <div className="border-t border-slate-100 px-5 py-4">{extra({ drafts })}</div>}
+      {extra && <div className="border-t border-stone-100 px-5 py-4">{extra({ drafts })}</div>}
       {anyEditable && (
-        <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-stone-100 bg-stone-50 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <Input
-            className="sm:max-w-sm bg-white"
+            className="sm:max-w-sm"
             placeholder="Reason for the change (optional, kept in the history)"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
           />
           <div className="flex items-center gap-3">
             {errors.detail && <span className="text-xs text-red-600">{errors.detail}</span>}
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-stone-500">
               {changedCount ? `${changedCount} change${changedCount > 1 ? "s" : ""}` : "No changes"}
             </span>
             <Button onClick={save} disabled={!changedCount || saving}>
@@ -336,29 +336,29 @@ function LogoPanel({ data, token, onSaved, canEdit }) {
     { id: "small", label: "Small logo / icon", hint: "Square works best. Used as the browser icon. Falls back to the logo." },
   ];
   return (
-    <section className="rounded border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 px-5 py-4">
-        <h2 className="text-base font-semibold text-slate-900">Logo</h2>
-        <p className="mt-0.5 text-sm text-slate-500">PNG, JPEG or WebP, up to 500 KB. Stored in the SACCO’s own database.</p>
+    <section className="rounded border border-stone-200 bg-white shadow-sm">
+      <div className="border-b border-stone-100 px-5 py-4">
+        <h2 className="text-base font-semibold text-stone-900">Logo</h2>
+        <p className="mt-0.5 text-sm text-stone-500">PNG, JPEG or WebP, up to 500 KB. Stored in the SACCO’s own database.</p>
       </div>
       <div className="grid grid-cols-1 gap-6 px-5 py-5 md:grid-cols-2">
         {variants.map((v) => {
           const url = data?.public?.[`logo_${v.id}_url`];
           return (
             <div key={v.id} className="space-y-3">
-              <div className="text-sm font-medium text-slate-800">{v.label}</div>
-              <div className="flex h-28 items-center justify-center rounded border border-dashed border-slate-300 bg-slate-50">
+              <div className="text-sm font-medium text-stone-800">{v.label}</div>
+              <div className="flex h-28 items-center justify-center rounded border border-dashed border-stone-300 bg-stone-50">
                 {url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={url} alt={v.label} className="max-h-24 max-w-[90%] object-contain" />
                 ) : (
-                  <span className="text-xs text-slate-400">No logo uploaded. The portal’s default is used.</span>
+                  <span className="text-xs text-stone-400">No logo uploaded. The portal’s default is used.</span>
                 )}
               </div>
-              <p className="text-xs text-slate-500">{v.hint}</p>
+              <p className="text-xs text-stone-500">{v.hint}</p>
               {canEdit && (
                 <div className="flex gap-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-stone-300 bg-white px-3 py-1.5 text-sm hover:bg-stone-50">
                     {busy === v.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                     Upload
                     <input
@@ -412,7 +412,7 @@ function MpesaTools({ data, drafts, token, onSaved }) {
 
   return (
     <div className="space-y-3">
-      <div className="text-sm text-slate-600">
+      <div className="text-sm text-stone-600">
         The test asks Safaricom for an access token, which checks the consumer key and secret. The shortcode and passkey
         are checked by the first real STK push. Daraja can be switched to <b>Live</b> only after a live test passes
         {data.mpesa_live_verified_at
@@ -454,7 +454,7 @@ function EmailTools({ token }) {
   };
   return (
     <div className="space-y-2">
-      <p className="text-sm text-slate-600">Send a test email to yourself from a saved sender to check its domain is verified.</p>
+      <p className="text-sm text-stone-600">Send a test email to yourself from a saved sender to check its domain is verified.</p>
       <div className="flex flex-wrap gap-2">
         {SENDERS.map((sender) => (
           <Button key={sender} variant="outline" size="sm" disabled={!!busy} onClick={() => send(sender)}>
@@ -470,9 +470,9 @@ function EmailTools({ token }) {
 function LicenceUsage({ usage }) {
   if (!usage) return null;
   const colour =
-    usage.status === "over" ? "text-red-700" : usage.status === "near" ? "text-amber-700" : "text-slate-800";
+    usage.status === "over" ? "text-red-700" : usage.status === "near" ? "text-amber-700" : "text-stone-800";
   return (
-    <div className="text-sm text-slate-600">
+    <div className="text-sm text-stone-600">
       <span className={`font-semibold ${colour}`}>
         {usage.members.toLocaleString()} active members
         {usage.limit ? ` of ${usage.limit.toLocaleString()} covered (${usage.percent}%)` : ""}
@@ -492,9 +492,9 @@ function ChangeHistory({ token }) {
     enabled: tokenReady(token),
   });
   const totalPages = Math.max(1, Math.ceil((data?.count || 0) / 50));
-  if (isLoading) return <Loader2 className="h-6 w-6 animate-spin text-slate-400" />;
+  if (isLoading) return <Loader2 className="h-6 w-6 animate-spin text-stone-400" />;
   return (
-    <section className="rounded border border-slate-200 bg-white shadow-sm">
+    <section className="rounded border border-stone-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
@@ -514,19 +514,19 @@ function ChangeHistory({ token }) {
                 <TableCell className="font-medium">
                   {row.key === "import_from_env" ? "Copied from env vars" : row.label}
                 </TableCell>
-                <TableCell className="max-w-[220px] truncate text-xs text-slate-500" title={row.old_value || ""}>
+                <TableCell className="max-w-[220px] truncate text-xs text-stone-500" title={row.old_value || ""}>
                   {row.old_value ?? "—"}
                 </TableCell>
                 <TableCell className="max-w-[220px] truncate text-xs" title={row.new_value || ""}>
                   {row.new_value ?? "—"}
                 </TableCell>
                 <TableCell className="text-xs">{row.changed_by}</TableCell>
-                <TableCell className="text-xs text-slate-500">{row.reason}</TableCell>
+                <TableCell className="text-xs text-stone-500">{row.reason}</TableCell>
               </TableRow>
             ))}
             {!data?.results?.length && (
               <TableRow>
-                <TableCell colSpan={6} className="py-8 text-center text-slate-500">
+                <TableCell colSpan={6} className="py-8 text-center text-stone-500">
                   No changes yet.
                 </TableCell>
               </TableRow>
@@ -535,7 +535,7 @@ function ChangeHistory({ token }) {
         </Table>
       </div>
       {totalPages > 1 && (
-        <div className="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3 text-sm">
+        <div className="flex items-center justify-end gap-2 border-t border-stone-100 px-5 py-3 text-sm">
           <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
             Previous
           </Button>
@@ -576,7 +576,7 @@ export default function SaccoSettingsManager({ mode = "admin" }) {
   if (isLoading || !tokenReady(token)) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-stone-400" />
       </div>
     );
   }
@@ -600,8 +600,8 @@ export default function SaccoSettingsManager({ mode = "admin" }) {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">SACCO settings</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-xl font-semibold text-stone-900">SACCO settings</h1>
+        <p className="text-sm text-stone-500">
           {mode === "superuser"
             ? "Everything a SACCO needs, saved in its own database. Every change is recorded with who made it."
             : "Your SACCO's profile. Settings marked “Set by Corban” are changed by your Corban account lead."}
@@ -666,7 +666,7 @@ export default function SaccoSettingsManager({ mode = "admin" }) {
         ))}
       </Tabs>
 
-      <p className="flex items-center gap-1.5 text-xs text-slate-500">
+      <p className="flex items-center gap-1.5 text-xs text-stone-500">
         <CheckCircle2 className="h-3.5 w-3.5" /> A value marked “from env” isn’t saved here yet and is read from the
         server’s settings until it is.
       </p>

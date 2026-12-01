@@ -52,23 +52,23 @@ const UpdatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts, pa
                     {({ values, setFieldValue }) => (
                         <Form className="space-y-4">
                             <div className="space-y-2">
-                                <Label htmlFor="name" className="text-black">
+                                <Label htmlFor="name">
                                     Name
                                 </Label>
                                 <Field
                                     as={Input}
                                     id="name"
                                     name="name"
-                                    className="border-black"
+                                    className="border-stone-300"
                                     required
                                 />
                             </div>
                             
                             <div className="space-y-2">
-                                <Label className="text-black">GL Account (Read-only)</Label>
+                                <Label>GL Account (Read-only)</Label>
                                 <Input
                                     value={paymentAccount?.gl_account}
-                                    className="border-black bg-gray-50"
+                                    className="bg-stone-50"
                                     disabled
                                 />
                             </div>
@@ -79,7 +79,7 @@ const UpdatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts, pa
                                     checked={values.is_active}
                                     onCheckedChange={(checked) => setFieldValue("is_active", checked)}
                                 />
-                                <Label htmlFor="is_active" className="text-black">
+                                <Label htmlFor="is_active">
                                     Is Active?
                                 </Label>
                             </div>
@@ -89,13 +89,11 @@ const UpdatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts, pa
                                     type="button"
                                     variant="outline"
                                     onClick={onClose}
-                                    className="border-black text-black hover:bg-gray-100"
                                 >
                                     Cancel
                                 </Button>
-                                <Button
+                                <Button variant="outline"
                                     type="submit"
-                                    className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                                     disabled={loading}
                                 >
                                     {loading ? "Updating..." : "Update"}

@@ -147,7 +147,7 @@ export default function MemberFieldsSetupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+    <div className="w-full space-y-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
@@ -155,26 +155,26 @@ export default function MemberFieldsSetupPage() {
             variant="ghost"
             size="sm"
             onClick={() => router.push("/sacco-admin/setup")}
-            className="mb-2 text-slate-600 hover:text-slate-900"
+            className="mb-2 text-stone-600 hover:text-stone-900"
           >
             <ArrowLeft className="w-4 h-4 mr-1" /> Back to Setup Hub
           </Button>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight text-stone-900 flex items-center gap-2">
             <Layers className="w-5 h-5 text-primary" /> Dynamic Member Profile Fields
           </h1>
-          <p className="text-slate-600 text-sm">
+          <p className="text-stone-600 text-sm">
             Configure dynamic fields collected during member onboarding for {saccoName || "your SACCO"}.
           </p>
         </div>
 
-        <Button onClick={handleOpenAdd} className="bg-primary hover:opacity-90 text-white font-semibold gap-2">
+        <Button onClick={handleOpenAdd} className="gap-2">
           <Plus className="w-4 h-4" /> Add Dynamic Field
         </Button>
       </div>
 
       {/* Main Content Card */}
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader className="border-b bg-slate-50/50">
+      <Card className="border-stone-200 shadow-sm">
+        <CardHeader className="border-b bg-stone-50/50">
           <CardTitle className="text-base font-semibold">Configured Member Attributes ({schema.length})</CardTitle>
           <CardDescription>
             These fields automatically appear on Member Registration forms and Profile pages across the system.
@@ -182,12 +182,12 @@ export default function MemberFieldsSetupPage() {
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
-            <div className="p-8 text-center text-slate-500">Loading dynamic fields...</div>
+            <div className="p-8 text-center text-stone-500">Loading dynamic fields...</div>
           ) : schema.length === 0 ? (
             <div className="p-12 text-center space-y-3">
-              <UserCheck className="w-10 h-10 mx-auto text-slate-300" />
-              <h3 className="text-sm font-semibold text-slate-700">No Custom Fields Configured</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <UserCheck className="w-10 h-10 mx-auto text-stone-300" />
+              <h3 className="text-sm font-semibold text-stone-700">No Custom Fields Configured</h3>
+              <p className="text-xs text-stone-500 max-w-sm mx-auto">
                 Add custom attributes (e.g. Payroll Number, Route Code, Vehicle Registration) to collect unique tenant data.
               </p>
               <Button onClick={handleOpenAdd} size="sm" variant="outline">
@@ -198,28 +198,28 @@ export default function MemberFieldsSetupPage() {
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-slate-50">
-                    <TableHead className="font-bold text-slate-700">Display Label</TableHead>
-                    <TableHead className="font-bold text-slate-700">Field Key</TableHead>
-                    <TableHead className="font-bold text-slate-700">Input Type</TableHead>
-                    <TableHead className="font-bold text-slate-700">Required</TableHead>
-                    <TableHead className="font-bold text-slate-700">Member Editable</TableHead>
-                    <TableHead className="text-right font-bold text-slate-700">Actions</TableHead>
+                  <TableRow className="bg-stone-50">
+                    <TableHead>Display Label</TableHead>
+                    <TableHead>Field Key</TableHead>
+                    <TableHead>Input Type</TableHead>
+                    <TableHead>Required</TableHead>
+                    <TableHead>Member Editable</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {schema.map((field, idx) => (
                     <TableRow key={field.name || idx}>
-                      <TableCell className="font-medium text-slate-900">{field.label}</TableCell>
-                      <TableCell className="font-mono text-xs text-slate-500">{field.name}</TableCell>
-                      <TableCell className="capitalize text-slate-700">{field.type}</TableCell>
+                      <TableCell className="font-medium text-stone-900">{field.label}</TableCell>
+                      <TableCell className="font-mono text-xs text-stone-500">{field.name}</TableCell>
+                      <TableCell className="capitalize text-stone-700">{field.type}</TableCell>
                       <TableCell>
                         {field.required ? (
                           <span className="px-2 py-0.5 text-[11px] font-semibold bg-red-50 text-red-700 rounded border border-red-200">
                             Required
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 text-[11px] text-slate-500 bg-slate-100 rounded">
+                          <span className="px-2 py-0.5 text-[11px] text-stone-500 bg-stone-100 rounded">
                             Optional
                           </span>
                         )}
@@ -240,7 +240,7 @@ export default function MemberFieldsSetupPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleOpenEdit(idx)}
-                          className="h-8 w-8 text-slate-600 hover:text-primary"
+                          className="h-8 w-8 text-stone-600 hover:text-primary"
                         >
                           <Edit className="w-4 h-4" />
                         </Button>
@@ -266,14 +266,14 @@ export default function MemberFieldsSetupPage() {
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="w-[95vw] sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold">
+            <DialogTitle className="text-lg font-semibold">
               {editIndex !== null ? "Edit Dynamic Member Field" : "Add Dynamic Member Field"}
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             <div className="space-y-1">
-              <Label htmlFor="field_label" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="field_label" className="text-xs text-stone-700">
                 Display Label <span className="text-red-500">*</span>
               </Label>
               <Input
@@ -292,7 +292,7 @@ export default function MemberFieldsSetupPage() {
             </div>
 
             <div className="space-y-1">
-              <Label htmlFor="field_name" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="field_name" className="text-xs text-stone-700">
                 Field Identifier Key <span className="text-red-500">*</span>
               </Label>
               <Input
@@ -300,19 +300,19 @@ export default function MemberFieldsSetupPage() {
                 placeholder="e.g. payroll_no"
                 value={fieldData.name}
                 onChange={(e) => setFieldData((prev) => ({ ...prev, name: e.target.value }))}
-                className="font-mono text-sm bg-slate-50"
+                className="font-mono text-sm bg-stone-50"
               />
             </div>
 
             <div className="space-y-1">
-              <Label htmlFor="field_type" className="text-xs font-semibold text-slate-700">
+              <Label htmlFor="field_type" className="text-xs text-stone-700">
                 Input Type
               </Label>
               <select
                 id="field_type"
                 value={fieldData.type}
                 onChange={(e) => setFieldData((prev) => ({ ...prev, type: e.target.value }))}
-                className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               >
                 <option value="text">Text Input</option>
                 <option value="number">Number Input</option>
@@ -323,7 +323,7 @@ export default function MemberFieldsSetupPage() {
 
             {fieldData.type === "select" && (
               <div className="space-y-1">
-                <Label htmlFor="field_options" className="text-xs font-semibold text-slate-700">
+                <Label htmlFor="field_options" className="text-xs text-stone-700">
                   Select Options (Comma separated)
                 </Label>
                 <Input
@@ -368,7 +368,7 @@ export default function MemberFieldsSetupPage() {
             <Button variant="outline" onClick={() => setIsModalOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={handleSaveField} disabled={saving} className="bg-primary text-white">
+            <Button onClick={handleSaveField} disabled={saving}>
               {saving ? "Saving..." : "Save Field"}
             </Button>
           </DialogFooter>

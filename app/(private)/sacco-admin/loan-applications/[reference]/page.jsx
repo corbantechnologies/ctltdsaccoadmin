@@ -152,7 +152,7 @@ export default function AdminLoanApplicationDetail({ params }) {
     toast(
       (t) => (
         <div className="flex flex-col gap-3">
-          <div className="font-medium text-gray-900">
+          <div className="font-medium text-stone-900">
             Submit application for approval?
           </div>
           <div className="flex gap-3 justify-end">
@@ -160,7 +160,7 @@ export default function AdminLoanApplicationDetail({ params }) {
               size="sm"
               variant="outline"
               onClick={() => toast.dismiss(t.id)}
-              className="h-8 border-gray-300"
+              className="h-8"
             >
               Cancel
             </Button>
@@ -195,7 +195,7 @@ export default function AdminLoanApplicationDetail({ params }) {
     toast(
       (t) => (
         <div className="flex flex-col gap-3">
-          <div className="font-medium text-gray-900">
+          <div className="font-medium text-stone-900">
             Approve this loan application?
           </div>
           <div className="flex gap-3 justify-end">
@@ -203,7 +203,7 @@ export default function AdminLoanApplicationDetail({ params }) {
               size="sm"
               variant="outline"
               onClick={() => toast.dismiss(t.id)}
-              className="h-8 border-gray-300"
+              className="h-8"
             >
               Cancel
             </Button>
@@ -238,7 +238,7 @@ export default function AdminLoanApplicationDetail({ params }) {
     toast(
       (t) => (
         <div className="flex flex-col gap-3">
-          <div className="font-medium text-gray-900">
+          <div className="font-medium text-stone-900">
             Decline this loan application?
           </div>
           <div className="flex gap-3 justify-end">
@@ -246,7 +246,7 @@ export default function AdminLoanApplicationDetail({ params }) {
               size="sm"
               variant="outline"
               onClick={() => toast.dismiss(t.id)}
-              className="h-8 border-gray-300"
+              className="h-8"
             >
               Cancel
             </Button>
@@ -282,12 +282,12 @@ export default function AdminLoanApplicationDetail({ params }) {
     toast(
       (t) => (
         <div className="flex flex-col gap-3 p-1">
-          <div className="font-semibold text-gray-900 text-sm">
+          <div className="font-semibold text-stone-900 text-sm">
             Delete Loan Application?
           </div>
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-stone-600">
             Are you sure you want to permanently delete application{" "}
-            <span className="font-mono font-bold text-gray-900">{reference}</span>?
+            <span className="font-mono font-semibold text-stone-900">{reference}</span>?
             This will also remove any attached guarantee requests. This action cannot be undone.
           </p>
           <div className="flex gap-2 justify-end mt-1">
@@ -302,7 +302,7 @@ export default function AdminLoanApplicationDetail({ params }) {
             <Button
               size="sm"
               variant="destructive"
-              className="h-8 text-xs bg-red-600 hover:bg-red-700"
+              className="h-8 text-xs"
               disabled={isSubmitting}
               onClick={async () => {
                 toast.dismiss(t.id);
@@ -334,32 +334,32 @@ export default function AdminLoanApplicationDetail({ params }) {
   }, [application]);
 
 const LoanApplicationDetailSkeleton = () => (
-  <div className="mx-auto p-4 sm:p-6 space-y-6 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
+  <div className="w-full space-y-6 animate-pulse">
+    <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-64 bg-slate-200 rounded" />
-        <div className="h-4 w-40 bg-slate-200 rounded" />
+        <div className="h-6 w-64 bg-stone-200 rounded" />
+        <div className="h-4 w-40 bg-stone-200 rounded" />
       </div>
-      <div className="h-10 w-32 bg-slate-200 rounded" />
+      <div className="h-10 w-32 bg-stone-200 rounded" />
     </div>
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
       <div className="lg:col-span-3 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-          <div className="h-24 bg-slate-200 rounded-lg" />
-          <div className="h-24 bg-slate-200 rounded-lg" />
-          <div className="h-24 bg-slate-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
         </div>
-        <div className="h-96 bg-slate-200 rounded-lg" />
+        <div className="h-96 bg-stone-200 rounded-lg" />
       </div>
-      <div className="h-96 bg-slate-200 rounded-lg" />
+      <div className="h-96 bg-stone-200 rounded-lg" />
     </div>
   </div>
 );
 
   if (isPending) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="w-full">
         <LoanApplicationDetailSkeleton />
       </div>
     );
@@ -395,13 +395,13 @@ const LoanApplicationDetailSkeleton = () => (
       case "Submitted":
         return "bg-purple-100 text-purple-700 hover:bg-purple-200 border-purple-200";
       default:
-        return "bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200";
+        return "bg-stone-100 text-stone-700 hover:bg-stone-200 border-stone-200";
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <div className="mx-auto p-4 sm:p-6 space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         {/* Breadcrumb */}
         <Breadcrumb>
           <BreadcrumbList>
@@ -425,7 +425,7 @@ const LoanApplicationDetailSkeleton = () => (
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold text-gray-900">
+              <h1 className="text-xl font-semibold text-stone-900">
                 {application.product} Application
               </h1>
               {application.product_details?.is_onboarding_only && (
@@ -453,7 +453,7 @@ const LoanApplicationDetailSkeleton = () => (
               className={
                 application.admin_created
                   ? "bg-blue-50 text-blue-700 border-blue-200 font-normal"
-                  : "bg-gray-50 text-gray-700 border-gray-200 font-normal"
+                  : "bg-stone-50 text-stone-700 border-stone-200 font-normal"
               }
               variant="outline"
             >
@@ -469,7 +469,7 @@ const LoanApplicationDetailSkeleton = () => (
                       variant="outline"
                       size="sm"
                       onClick={() => setIsUpdateModalOpen(true)}
-                      className="border-slate-200 text-slate-700 hover:bg-slate-50 h-9"
+                      className="h-9"
                     >
                       <Pencil className="mr-1.5 h-3.5 w-3.5" />
                       Update
@@ -547,7 +547,7 @@ const LoanApplicationDetailSkeleton = () => (
                     size="sm"
                     onClick={handleApprove}
                     disabled={isSubmitting}
-                    className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white h-9 px-4 font-medium flex items-center gap-1.5"
+                    className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white h-9 flex items-center gap-1.5"
                   >
                     <ThumbsUp className="h-4 w-4" />
                     Approve Application
@@ -558,7 +558,7 @@ const LoanApplicationDetailSkeleton = () => (
                   <Button
                     size="sm"
                     onClick={() => setIsDisburseModalOpen(true)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white h-9 px-4 font-medium flex items-center gap-1.5"
+                    className="bg-blue-600 hover:bg-blue-700 text-white h-9 flex items-center gap-1.5"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     Disburse Loan
@@ -569,7 +569,7 @@ const LoanApplicationDetailSkeleton = () => (
                   <Button
                     size="sm"
                     onClick={() => setIsAmendModalOpen(true)}
-                    className="bg-amber-600 hover:bg-amber-700 text-white h-9 px-4 font-medium flex items-center gap-1.5"
+                    className="bg-amber-600 hover:bg-amber-700 text-white h-9 flex items-center gap-1.5"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     Finalize Amendment
@@ -582,7 +582,7 @@ const LoanApplicationDetailSkeleton = () => (
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-slate-200 text-slate-700 hover:bg-slate-50 h-9 px-2.5 flex items-center gap-1.5"
+                      className="h-9 flex items-center gap-1.5"
                       aria-label="Application Actions"
                     >
                       <MoreVertical className="h-4 w-4" />
@@ -596,9 +596,9 @@ const LoanApplicationDetailSkeleton = () => (
                         variant="ghost"
                         size="sm"
                         onClick={() => setIsUpdateModalOpen(true)}
-                        className="w-full justify-start text-xs font-medium h-9 text-slate-700"
+                        className="w-full justify-start text-xs h-9"
                       >
-                        <Pencil className="mr-2 h-3.5 w-3.5 text-slate-500" />
+                        <Pencil className="mr-2 h-3.5 w-3.5 text-stone-500" />
                         Edit Application
                       </Button>
                     )}
@@ -608,9 +608,9 @@ const LoanApplicationDetailSkeleton = () => (
                         variant="ghost"
                         size="sm"
                         onClick={() => setIsAdminEditApprovedModalOpen(true)}
-                        className="w-full justify-start text-xs font-medium h-9 text-slate-700"
+                        className="w-full justify-start text-xs h-9"
                       >
-                        <Pencil className="mr-2 h-3.5 w-3.5 text-slate-500" />
+                        <Pencil className="mr-2 h-3.5 w-3.5 text-stone-500" />
                         Edit Application
                       </Button>
                     )}
@@ -620,7 +620,7 @@ const LoanApplicationDetailSkeleton = () => (
                         variant="ghost"
                         size="sm"
                         onClick={() => setIsUpdateAdminModalOpen(true)}
-                        className="w-full justify-start text-xs font-medium h-9 text-amber-700 hover:bg-amber-50"
+                        className="w-full justify-start text-xs h-9 text-amber-700 hover:bg-amber-50"
                       >
                         <Pencil className="mr-2 h-3.5 w-3.5 text-amber-600" />
                         Update Application
@@ -632,9 +632,9 @@ const LoanApplicationDetailSkeleton = () => (
                         variant="ghost"
                         size="sm"
                         onClick={() => setIsGuarantorModalOpen(true)}
-                        className="w-full justify-start text-xs font-medium h-9 text-slate-700"
+                        className="w-full justify-start text-xs h-9"
                       >
-                        <Users className="mr-2 h-3.5 w-3.5 text-slate-500" />
+                        <Users className="mr-2 h-3.5 w-3.5 text-stone-500" />
                         Request Guarantors
                       </Button>
                     )}
@@ -645,7 +645,7 @@ const LoanApplicationDetailSkeleton = () => (
                         size="sm"
                         onClick={handleReject}
                         disabled={isSubmitting}
-                        className="w-full justify-start text-xs font-medium h-9 text-red-600 hover:bg-red-50"
+                        className="w-full justify-start text-xs h-9 text-red-600 hover:bg-red-50"
                       >
                         <ThumbsDown className="mr-2 h-3.5 w-3.5 text-red-500" />
                         Decline Application
@@ -659,7 +659,7 @@ const LoanApplicationDetailSkeleton = () => (
                         size="sm"
                         onClick={handleDeleteApplication}
                         disabled={isSubmitting}
-                        className="w-full justify-start text-xs font-medium h-9 text-red-600 hover:bg-red-50 hover:text-red-700"
+                        className="w-full justify-start text-xs h-9 text-red-600 hover:bg-red-50 hover:text-red-700"
                       >
                         <Trash2 className="mr-2 h-3.5 w-3.5 text-red-500" />
                         Delete Application
@@ -687,7 +687,7 @@ const LoanApplicationDetailSkeleton = () => (
                   <p className="text-sm text-muted-foreground">
                     Requested Amount
                   </p>
-                  <p className="text-xl font-semibold text-gray-900">
+                  <p className="text-xl font-semibold text-stone-900">
                     {formatCurrency(application.requested_amount)}
                   </p>
                 </div>
@@ -724,12 +724,12 @@ const LoanApplicationDetailSkeleton = () => (
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="bg-gray-50/50 border-t p-4 flex flex-col gap-2">
+              <CardFooter className="bg-stone-50/50 border-t p-4 flex flex-col gap-2">
                 <div className="w-full flex justify-between items-center text-sm">
                   <span className="text-muted-foreground">
                     Projected Total Interest:
                   </span>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-stone-900">
                     {formatCurrency(application.total_interest)}
                   </span>
                 </div>
@@ -738,7 +738,7 @@ const LoanApplicationDetailSkeleton = () => (
                   <span className="text-muted-foreground">
                     Processing Fee:
                   </span>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-stone-900">
                     {formatCurrency(application.processing_fee)}
                   </span>
                 </div>
@@ -761,7 +761,7 @@ const LoanApplicationDetailSkeleton = () => (
                 <div className="overflow-x-auto w-full">
                   <Table className="min-w-[600px]">
                     <TableHeader>
-                      <TableRow className="bg-gray-50/50">
+                      <TableRow className="bg-stone-50/50">
                         <TableHead>Due Date</TableHead>
                         <TableHead>Principal</TableHead>
                         <TableHead>{application.product_details?.interest_method === "Flat" ? "Interest (Flat)" : "Interest (Reducing)"}</TableHead>
@@ -791,7 +791,7 @@ const LoanApplicationDetailSkeleton = () => (
                               className={
                                 row.is_paid
                                   ? "bg-green-100 text-green-700 border-green-200"
-                                  : "bg-gray-100 text-gray-700 border-gray-200"
+                                  : "bg-stone-100 text-stone-700 border-stone-200"
                               }
                             >
                               {row.is_paid ? "Paid" : "Not Paid"}
@@ -862,7 +862,7 @@ const LoanApplicationDetailSkeleton = () => (
                   </div>
 
                   {/* Visual Coverage Progress Bar */}
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden my-1">
+                  <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden my-1">
                     <div
                       className={`h-2 rounded-full transition-all duration-500 ${
                         application.is_fully_covered ? "bg-green-600" : "bg-amber-500"
@@ -930,7 +930,7 @@ const LoanApplicationDetailSkeleton = () => (
                             : g.status === "Declined" ||
                               g.status === "Cancelled"
                               ? "bg-red-50 text-red-700 border-red-200"
-                              : "bg-gray-100 text-gray-700"
+                              : "bg-stone-100 text-stone-700"
                             }`}
                         >
                           {g.status}
@@ -950,12 +950,12 @@ const LoanApplicationDetailSkeleton = () => (
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-gray-500" />
+                  <FileText className="h-5 w-5 text-stone-500" />
                   Notes
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 italic">
+                <p className="text-sm text-stone-600 italic">
                   {application.amendment_note || "No additional notes."}
                 </p>
               </CardContent>
@@ -968,14 +968,14 @@ const LoanApplicationDetailSkeleton = () => (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white rounded shadow-xl w-full max-w-md">
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-stone-900">
                   Update Application
                 </h2>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsUpdateModalOpen(false)}
-                  className="h-8 w-8 rounded"
+                  className="h-8 w-8"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -997,14 +997,14 @@ const LoanApplicationDetailSkeleton = () => (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white rounded shadow-xl w-full max-w-md">
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-stone-900">
                   Update Draft
                 </h2>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsUpdateAdminModalOpen(false)}
-                  className="h-8 w-8 rounded"
+                  className="h-8 w-8"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -1026,14 +1026,14 @@ const LoanApplicationDetailSkeleton = () => (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white rounded shadow-xl w-full max-w-md">
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-stone-900">
                   Edit Approved Application
                 </h2>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsAdminEditApprovedModalOpen(false)}
-                  className="h-8 w-8 rounded"
+                  className="h-8 w-8"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -1055,14 +1055,14 @@ const LoanApplicationDetailSkeleton = () => (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
             <div className="bg-white rounded shadow-xl w-full max-w-md">
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-stone-900">
                   Finalize Amendment
                 </h2>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsAmendModalOpen(false)}
-                  className="h-8 w-8 rounded"
+                  className="h-8 w-8"
                 >
                   <X className="h-4 w-4" />
                 </Button>

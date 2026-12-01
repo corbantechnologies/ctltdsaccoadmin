@@ -7,7 +7,7 @@ function MemberLoadingSpinner() {
         <Loader2 className="h-10 w-10 animate-spin text-primary opacity-20" />
         <Loader2 className="h-10 w-10 animate-spin text-primary absolute border-t-transparent" />
       </div>
-      <p className="text-sm font-medium text-slate-500 animate-pulse">
+      <p className="text-sm font-medium text-stone-500 animate-pulse">
         Loading secure data...
       </p>
     </div>

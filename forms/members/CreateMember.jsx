@@ -55,36 +55,36 @@ function CreateMember({ closeModal, openModal }) {
             <div className="h-12 w-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
               <CheckCircle className="h-6 w-6" />
             </div>
-            <DialogTitle className="text-xl font-bold text-slate-900">Member Onboarded!</DialogTitle>
+            <DialogTitle className="text-xl font-semibold text-stone-900">Member Onboarded!</DialogTitle>
           </DialogHeader>
           
           <div className="space-y-4 my-4">
-            <p className="text-sm text-slate-500 text-center">
+            <p className="text-sm text-stone-500 text-center">
               Please copy these login credentials for the member. They will not be displayed again.
             </p>
             
-            <div className="bg-slate-50 border rounded-lg p-4 font-mono text-sm space-y-2 relative">
+            <div className="bg-stone-50 border rounded-lg p-4 font-mono text-sm space-y-2 relative">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="absolute top-2 right-2 p-1.5 hover:bg-slate-200 rounded text-slate-500 transition-colors"
+                className="absolute top-2 right-2 p-1.5 hover:bg-stone-200 rounded text-stone-500 transition-colors"
                 title="Copy Credentials"
               >
                 {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
               </button>
               <div>
-                <span className="text-slate-400">Member No: </span>
-                <span className="text-slate-900 font-semibold">{createdCredentials.member_no}</span>
+                <span className="text-stone-400">Member No: </span>
+                <span className="text-stone-900 font-semibold">{createdCredentials.member_no}</span>
               </div>
               <div>
-                <span className="text-slate-400">Password: </span>
-                <span className="text-slate-900 font-semibold">{createdCredentials.password}</span>
+                <span className="text-stone-400">Password: </span>
+                <span className="text-stone-900 font-semibold">{createdCredentials.password}</span>
               </div>
             </div>
           </div>
           
           <DialogFooter>
-            <Button onClick={handleDone} className="w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white">
+            <Button variant="outline" onClick={handleDone} className="w-full">
               Done & View Member
             </Button>
           </DialogFooter>
@@ -97,7 +97,7 @@ function CreateMember({ closeModal, openModal }) {
     <Dialog open={openModal} onOpenChange={closeModal}>
       <DialogContent className="w-full h-auto sm:h-auto p-4 sm:p-6 bg-white overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold ">
+          <DialogTitle className="text-2xl font-semibold ">
             Create New Member
           </DialogTitle>
         </DialogHeader>
@@ -146,7 +146,7 @@ function CreateMember({ closeModal, openModal }) {
                 <div className="space-y-2">
                   <Label
                     htmlFor="member_no"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Member No (Optional)
                   </Label>
@@ -156,14 +156,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="member_no"
                     id="member_no"
                     placeholder="e.g. SCS-001"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="first_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     First Name
                   </Label>
@@ -173,14 +173,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="first_name"
                     id="first_name"
                     placeholder="John"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="middle_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Middle Name (Optional)
                   </Label>
@@ -190,14 +190,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="middle_name"
                     id="middle_name"
                     placeholder="Paul"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="last_name"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Last Name
                   </Label>
@@ -207,14 +207,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="last_name"
                     id="last_name"
                     placeholder="Doe"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="gender"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Gender
                   </Label>
@@ -222,7 +222,7 @@ function CreateMember({ closeModal, openModal }) {
                     as="select"
                     name="gender"
                     id="gender"
-                    className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 transition-colors"
+                    className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2 transition-colors"
                   >
                     <option value="">Select Gender</option>
                     <option value="Male">Male</option>
@@ -233,7 +233,7 @@ function CreateMember({ closeModal, openModal }) {
                 <div className="space-y-2">
                   <Label
                     htmlFor="payroll_number"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Payroll Number (Optional)
                   </Label>
@@ -243,14 +243,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="payroll_number"
                     id="payroll_number"
                     placeholder="e.g. 12345"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="phone"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Phone
                   </Label>
@@ -260,14 +260,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="phone"
                     id="phone"
                     placeholder="254700000000"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="email"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Email
                   </Label>
@@ -277,14 +277,14 @@ function CreateMember({ closeModal, openModal }) {
                     name="email"
                     id="email"
                     placeholder="jdoe@example.com"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label
                     htmlFor="password"
-                    className="text-base text-black font-medium"
+                    className="font-medium"
                   >
                     Password (Optional)
                   </Label>
@@ -294,7 +294,7 @@ function CreateMember({ closeModal, openModal }) {
                     name="password"
                     id="password"
                     placeholder="Set login password immediately"
-                    className="border-black rounded text-base py-2"
+                    className="border-stone-300 rounded text-base py-2"
                   />
                   <p className="text-xs text-muted-foreground">
                     If empty, an activation email will be sent to the member to set their password.
@@ -307,13 +307,13 @@ function CreateMember({ closeModal, openModal }) {
                   type="button"
                   variant="outline"
                   onClick={closeModal}
-                  className="border-black text-black hover:bg-gray-100 text-base py-2 px-4 w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                 >
                   Cancel
                 </Button>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                   disabled={loading}
                 >
                   {loading ? "Creating..." : "Create Member"}

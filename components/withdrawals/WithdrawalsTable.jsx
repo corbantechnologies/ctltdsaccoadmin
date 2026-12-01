@@ -175,7 +175,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
             <div className="space-y-2">
               <Label
                 htmlFor="specificDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Specific Date
               </Label>
@@ -189,13 +189,13 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                   setEndDate("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2   transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="startDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Start Date
               </Label>
@@ -208,13 +208,13 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                   setSpecificDate("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2   transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="endDate"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 End Date
               </Label>
@@ -227,13 +227,13 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                   setSpecificDate("");
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2   transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               />
             </div>
             <div className="space-y-2">
               <Label
                 htmlFor="status"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Status
               </Label>
@@ -244,7 +244,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                   setStatus(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2   transition-colors"
+                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
               >
                 <option value="">All Statuses</option>
                 <option value="Pending">Pending</option>
@@ -258,7 +258,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
             <div className="flex items-end">
               <Button
                 onClick={resetFilters}
-                className="w-full bg-gray-200 text-gray-700 hover:bg-gray-300"
+                className="w-full bg-stone-200 hover:bg-stone-300"
               >
                 Reset Filters
               </Button>
@@ -280,21 +280,21 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
           <Table>
             <TableHeader>
               <TableRow className="bg-[var(--accent)] hover:bg-[var(--accent-hover)]">
-                <TableHead className="text-white font-semibold">Transaction Date</TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">Transaction Date</TableHead>
+                <TableHead className="text-white">
                   Amount
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Savings Account
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Member
                 </TableHead>
 
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Status
                 </TableHead>
-                <TableHead className="text-white font-semibold">
+                <TableHead className="text-white">
                   Action
                 </TableHead>
               </TableRow>
@@ -302,23 +302,23 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
             <TableBody>
               {paginatedWithdrawals.map((withdrawal) => (
                 <TableRow key={withdrawal.reference} className="border-b">
-                  <TableCell className="text-gray-700">
+                  <TableCell className="text-stone-700">
                     {formatDate(withdrawal.transaction_date || withdrawal.created_at)}
                   </TableCell>
-                  <TableCell className="text-gray-700">
+                  <TableCell className="text-stone-700">
                     KES {parseFloat(withdrawal.amount).toFixed(2)}
                   </TableCell>
-                  <TableCell className="text-gray-700">
+                  <TableCell className="text-stone-700">
                     {withdrawal.savings_account_detail?.account_number} (
                     {withdrawal.savings_account_detail?.account_type})
                   </TableCell>
-                  <TableCell className="text-gray-700">
+                  <TableCell className="text-stone-700">
                     {withdrawal.savings_account_detail?.member}
                   </TableCell>
 
                   <TableCell className="">
                     <span
-                      className={`px-2 py-0.5 font-bold uppercase tracking-wider text-[10px] rounded border ${withdrawal.transaction_status === "Completed"
+                      className={`px-2 py-0.5 font-semibold uppercase tracking-wider text-[10px] rounded border ${withdrawal.transaction_status === "Completed"
                           ? "bg-emerald-50 text-emerald-700 border-emerald-100/50"
                           : withdrawal.transaction_status === "Processing" ||
                             withdrawal.transaction_status === "Pending"
@@ -326,17 +326,17 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                             : withdrawal.transaction_status === "Approved"
                               ? "bg-emerald-100 text-emerald-800 border-emerald-200"
                               : withdrawal.transaction_status === "Rejected"
-                                ? "bg-slate-50 text-slate-700 border-slate-200"
-                                : "bg-slate-50 text-slate-600 border-slate-100"
+                                ? "bg-stone-50 text-stone-700 border-stone-200"
+                                : "bg-stone-50 text-stone-600 border-stone-100"
                         }`}
                     >
                       {withdrawal.transaction_status}
                     </span>
                   </TableCell>
                   <TableCell className="text-center">
-                    <Button
+                    <Button variant="outline"
                       size="sm"
-                      className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded text-[12px] font-bold h-8"
+                      className="text-[12px] h-8"
                       onClick={() => handleView(withdrawal)}
                     >
                       View
@@ -360,69 +360,69 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Identity
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {selectedWithdrawal.identity}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Reference
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {selectedWithdrawal.reference}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Date
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {formatDate(selectedWithdrawal.created_at)}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Amount
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   KES {parseFloat(selectedWithdrawal.amount).toFixed(2)}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Savings Account
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {selectedWithdrawal.savings_account_detail?.account_number} (
                   {selectedWithdrawal.savings_account_detail?.account_type})
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Member
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {selectedWithdrawal.savings_account_detail?.member}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Payment Method
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {selectedWithdrawal.payment_method}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Status
                 </Label>
                 <p className="text-sm">
                   <span
-                    className={`px-2 py-0.5 font-bold uppercase tracking-wider text-[10px] rounded border ${selectedWithdrawal.transaction_status === "Completed"
+                    className={`px-2 py-0.5 font-semibold uppercase tracking-wider text-[10px] rounded border ${selectedWithdrawal.transaction_status === "Completed"
                         ? "bg-emerald-50 text-emerald-700 border-emerald-100/50"
                         : selectedWithdrawal.transaction_status ===
                           "Processing" ||
@@ -432,8 +432,8 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                             ? "bg-emerald-100 text-emerald-800 border-emerald-200"
                             : selectedWithdrawal.transaction_status ===
                               "Rejected"
-                              ? "bg-slate-50 text-slate-700 border-slate-200"
-                              : "bg-slate-50 text-slate-600 border-slate-100"
+                              ? "bg-stone-50 text-stone-700 border-stone-200"
+                              : "bg-stone-50 text-stone-600 border-stone-100"
                       }`}
                   >
                     {selectedWithdrawal.transaction_status}
@@ -441,18 +441,18 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Receipt Number
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {selectedWithdrawal.receipt_number || "N/A"}
                 </p>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-700">
+                <Label className="text-sm font-medium text-stone-700">
                   Updated At
                 </Label>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-stone-900">
                   {formatDate(selectedWithdrawal.updated_at)}
                 </p>
               </div>
@@ -460,8 +460,7 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
             {(selectedWithdrawal.transaction_status === "Pending" ||
               selectedWithdrawal.transaction_status === "Processing") && (
                 <DialogFooter>
-                  <Button
-                    className="bg-red-600 hover:bg-red-700 text-white"
+                  <Button variant="destructive"
                     onClick={() => handleReject(selectedWithdrawal.identity)}
                   >
                     Reject
@@ -481,20 +480,20 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between p-4 border-t">
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-stone-500">
             Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
             {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems}{" "}
             entries
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button
+            <Button variant="outline"
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm disabled:opacity-50"
+              className="text-sm disabled:opacity-50"
             >
               Previous
             </Button>
-            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-slate-400 text-sm select-none">...</span> : (((page) => (
+            {getPageNumbers(currentPage, totalPages).map((page, index) => page === "..." ? <span key={`ellipsis-${index}`} className="px-2 py-1 text-stone-400 text-sm select-none">...</span> : (((page) => (
               <Button
                 key={page}
                 onClick={() => handlePageChange(page)}
@@ -507,10 +506,10 @@ function WithdrawalsTable({ withdrawals, refetchWithdrawals }) {
                 {page}
               </Button>
             ))(page)))}
-            <Button
+            <Button variant="outline"
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm disabled:opacity-50"
+              className="text-sm disabled:opacity-50"
             >
               Next
             </Button>

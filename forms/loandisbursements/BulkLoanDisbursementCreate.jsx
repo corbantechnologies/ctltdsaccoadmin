@@ -98,14 +98,14 @@ function BulkLoanDisbursementCreate({ onBatchSuccess }) {
         <Card>
             <CardHeader className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-lg font-semibold text-gray-900">Manual Batch Disbursement</h2>
-                    <p className="text-sm text-slate-500">Fund up to 15 approved loans in a single batch.</p>
+                    <h2 className="text-lg font-semibold text-stone-900">Manual Batch Disbursement</h2>
+                    <p className="text-sm text-stone-500">Fund up to 15 approved loans in a single batch.</p>
                 </div>
                 <Button
                     type="button"
                     variant="ghost"
                     onClick={() => setDisbursements([{ ...emptyDisbursement }])}
-                    className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 font-medium"
+                    className="text-rose-600 hover:text-rose-700 hover:bg-rose-50"
                 >
                     Clear All
                 </Button>
@@ -117,10 +117,10 @@ function BulkLoanDisbursementCreate({ onBatchSuccess }) {
                         {disbursements.map((disb, index) => (
                             <div
                                 key={index}
-                                className="p-4 border border-gray-200 rounded bg-white shadow-sm relative group transition-all hover:border-gray-300"
+                                className="p-4 border border-stone-200 rounded bg-white shadow-sm relative group transition-all hover:border-stone-300"
                             >
                                 <div className="flex justify-between items-center mb-6">
-                                    <h4 className="font-semibold text-lg text-gray-800">
+                                    <h4 className="font-semibold text-lg text-stone-800">
                                         Disbursement #{index + 1}
                                     </h4>
                                     {disbursements.length > 1 && (
@@ -138,11 +138,11 @@ function BulkLoanDisbursementCreate({ onBatchSuccess }) {
                                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                                     {/* Loan Account Selector */}
                                     <div className="md:col-span-4 space-y-2">
-                                        <Label className="text-base text-black">Target Loan Account</Label>
+                                        <Label>Target Loan Account</Label>
                                         <select
                                             value={disb.loan_account}
                                             onChange={(e) => handleInputChange(index, "loan_account", e.target.value)}
-                                            className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 transition-colors bg-white h-12 focus:outline-none"
+                                            className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                             disabled={isLoadingLoans}
                                         >
                                             <option value="">Select Approved Loan</option>
@@ -159,34 +159,34 @@ function BulkLoanDisbursementCreate({ onBatchSuccess }) {
 
                                     {/* Amount */}
                                     <div className="md:col-span-2 space-y-2">
-                                        <Label className="text-base text-black font-medium">Amount (KES)</Label>
+                                        <Label className="font-medium">Amount (KES)</Label>
                                         <Input
                                             type="number"
                                             placeholder="0.00"
                                             value={disb.amount}
                                             onChange={(e) => handleInputChange(index, "amount", e.target.value)}
-                                            className="h-12 border-black rounded text-base py-2 focus:ring-2 font-semibold"
+                                            className="font-semibold"
                                         />
                                     </div>
 
                                     {/* Transaction Date */}
                                     <div className="md:col-span-3 space-y-2">
-                                        <Label className="text-base text-black font-medium">Transaction Date</Label>
+                                        <Label className="font-medium">Transaction Date</Label>
                                         <Input
                                             type="date"
                                             value={disb.transaction_date}
                                             onChange={(e) => handleInputChange(index, "transaction_date", e.target.value)}
-                                            className="h-12 border-black rounded text-base py-2 focus:ring-2 font-semibold"
+                                            className="font-semibold"
                                         />
                                     </div>
 
                                     {/* Payment Account Selector */}
                                     <div className="md:col-span-3 space-y-2">
-                                        <Label className="text-base text-black font-medium">Payment Source</Label>
+                                        <Label className="font-medium">Payment Source</Label>
                                         <select
                                             value={disb.payment_method}
                                             onChange={(e) => handleInputChange(index, "payment_method", e.target.value)}
-                                            className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2 transition-colors bg-white h-12 focus:outline-none"
+                                            className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                             disabled={isLoadingPayments}
                                         >
                                             <option value="">Select Source Account</option>
@@ -206,7 +206,7 @@ function BulkLoanDisbursementCreate({ onBatchSuccess }) {
                                 type="button"
                                 variant="outline"
                                 onClick={addDisbursement}
-                                className="w-full border-dashed border-2 border-gray-300 text-gray-500 hover:text-black hover:border-black hover:bg-gray-50 flex items-center justify-center gap-3 text-base transition-all rounded"
+                                className="w-full border-dashed border-2 text-stone-500 hover:text-stone-900 hover:border-stone-300 flex items-center justify-center gap-3"
                             >
                                 <Plus className="w-5 h-5" /> Add Another Disbursement
                             </Button>
@@ -214,9 +214,9 @@ function BulkLoanDisbursementCreate({ onBatchSuccess }) {
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <Button
+                        <Button variant="outline"
                             type="submit"
-                            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-base p-4 w-full sm:w-auto font-bold shadow-xl shadow-rose-100 transition-all rounded"
+                            className="p-4 w-full sm:w-auto shadow-rose-100"
                             disabled={loading || isLoadingLoans || isLoadingPayments}
                         >
                             {loading ? "Processing..." : "Execute Batch Disbursement"}

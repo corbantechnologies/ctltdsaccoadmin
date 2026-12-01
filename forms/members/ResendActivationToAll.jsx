@@ -60,7 +60,7 @@ function ResendActivationToAll({ token }) {
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
-        className="border-slate-300 text-slate-700 hover:bg-slate-50 text-sm sm:text-base py-2 px-3 sm:px-4 flex-1 sm:flex-none"
+        className="text-sm flex-1 sm:flex-none"
       >
         <Mail className="h-4 w-4 mr-2" /> Resend Link to All
       </Button>
@@ -68,10 +68,10 @@ function ResendActivationToAll({ token }) {
       <Dialog open={open} onOpenChange={(v) => !sending && setOpen(v)}>
         <DialogContent className="sm:max-w-[460px] p-6 bg-white">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-slate-900">
+            <DialogTitle className="text-lg font-semibold text-stone-900">
               Resend activation link to all members?
             </DialogTitle>
-            <DialogDescription className="text-sm text-slate-600 pt-2 space-y-2">
+            <DialogDescription className="text-sm text-stone-600 pt-2 space-y-2">
               {recipients === null ? (
                 <span>Counting members...</span>
               ) : (
@@ -93,7 +93,6 @@ function ResendActivationToAll({ token }) {
             <Button
               onClick={send}
               disabled={sending || !recipients}
-              className="bg-primary hover:bg-[var(--primary-hover)] text-white"
             >
               {sending ? (
                 <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Sending...</>

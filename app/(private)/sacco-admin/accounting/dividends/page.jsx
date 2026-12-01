@@ -118,7 +118,7 @@ function Dividends() {
         </CardContent>
       </Card>
 
-      <Card className="shadow-md">
+      <Card className="shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <Loading />

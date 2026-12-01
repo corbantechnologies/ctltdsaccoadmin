@@ -69,27 +69,27 @@ function BulkPaymentAccountUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-bold text-[var(--accent)]">Bulk Upload Payment Accounts</h2>
-                <p className="text-slate-500 text-sm">
+                <h2 className="text-2xl font-semibold text-[var(--accent)]">Bulk Upload Payment Accounts</h2>
+                <p className="text-stone-500 text-sm">
                     Import multiple Bank/Cash accounts linking them to GL categories via CSV.
                 </p>
             </div>
 
-            <div className="bg-slate-50 rounded p-6 border border-slate-100 flex items-center justify-between">
+            <div className="bg-stone-50 rounded p-6 border border-stone-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                    <div className="bg-white p-2 rounded shadow-sm border border-slate-100">
+                    <div className="bg-white p-2 rounded shadow-sm border border-stone-100">
                         <Download className="w-5 h-5 text-[var(--accent)]" />
                     </div>
                     <div>
-                        <p className="text-sm font-bold text-slate-800">CSV Template</p>
-                        <p className="text-xs text-slate-500 font-medium">Download the structure before filling your data.</p>
+                        <p className="text-sm font-semibold text-stone-800">CSV Template</p>
+                        <p className="text-xs text-stone-500 font-medium">Download the structure before filling your data.</p>
                     </div>
                 </div>
                 <Button
                     variant="outline"
                     size="sm"
                     onClick={handleDownloadTemplate}
-                    className="border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all font-bold"
+                    className="border-[var(--accent)] text-[var(--accent)]"
                 >
                     Download Template
                 </Button>
@@ -99,7 +99,7 @@ function BulkPaymentAccountUpload({ onBatchSuccess }) {
                 <div
                     className={`border-2 border-dashed rounded p-12 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
                         ? "border-green-500 bg-green-50/50"
-                        : "border-slate-200 bg-white hover:border-[var(--accent)] hover:bg-slate-50 shadow-sm"
+                        : "border-stone-200 bg-white hover:border-[var(--accent)] hover:bg-stone-50 shadow-sm"
                         }`}
                     onClick={() => !file && fileInputRef.current?.click()}
                 >
@@ -117,8 +117,8 @@ function BulkPaymentAccountUpload({ onBatchSuccess }) {
                                 <FileCheck className="w-10 h-10" />
                             </div>
                             <div>
-                                <p className="font-bold text-lg text-slate-900">{file.name}</p>
-                                <p className="text-[11px] text-slate-500 font-bold uppercase tracking-widest">
+                                <p className="font-semibold text-lg text-stone-900">{file.name}</p>
+                                <p className="text-[11px] text-stone-500 font-semibold uppercase tracking-widest">
                                     {(file.size / 1024).toFixed(2)} KB • VALID CSV FILE
                                 </p>
                             </div>
@@ -129,30 +129,30 @@ function BulkPaymentAccountUpload({ onBatchSuccess }) {
                                     e.stopPropagation();
                                     clearFile();
                                 }}
-                                className="text-red-500 hover:text-red-700 hover:bg-red-50 text-xs font-bold"
+                                className="text-red-500 hover:text-red-700 hover:bg-red-50 text-xs"
                             >
                                 <X className="w-4 h-4 mr-1" /> REMOVE & RESET
                             </Button>
                         </div>
                     ) : (
                         <div className="flex flex-col items-center space-y-4">
-                            <div className="p-4 bg-slate-100 rounded text-slate-400">
+                            <div className="p-4 bg-stone-100 rounded text-stone-400">
                                 <FileUp className="w-10 h-10" />
                             </div>
                             <div className="space-y-1">
-                                <p className="font-bold text-lg text-slate-800">
+                                <p className="font-semibold text-lg text-stone-800">
                                     Browse Files
                                 </p>
-                                <p className="text-sm text-slate-500">Ensure columns match the template exactly</p>
+                                <p className="text-sm text-stone-500">Ensure columns match the template exactly</p>
                             </div>
                         </div>
                     )}
                 </div>
 
                 <div className="flex justify-center">
-                    <Button
+                    <Button variant="outline"
                         type="submit"
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-16 h-12 rounded font-bold shadow-lg shadow-[var(--accent)]/20 transition-all active:scale-95 disabled:opacity-50"
+                        className="shadow-[var(--accent)]/20 active:scale-95 disabled:opacity-50"
                         disabled={loading || !file}
                     >
                         {loading ? "Importing Accounts..." : "Process Upload"}

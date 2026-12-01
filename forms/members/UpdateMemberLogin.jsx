@@ -129,7 +129,7 @@ function UpdateMemberLogin({ member, isOpen, onClose, refetchMember }) {
               required
             />
           </div>
-          <label className="flex items-start gap-2 text-sm text-slate-700">
+          <label className="flex items-start gap-2 text-sm text-stone-700">
             <input
               type="checkbox"
               className="mt-0.5"
@@ -142,7 +142,7 @@ function UpdateMemberLogin({ member, isOpen, onClose, refetchMember }) {
             <Button type="button" variant="outline" onClick={onClose} disabled={saving}>
               Cancel
             </Button>
-            <Button type="submit" disabled={saving} className="bg-primary text-white">
+            <Button type="submit" disabled={saving}>
               {saving ? "Saving..." : "Save"}
             </Button>
           </DialogFooter>

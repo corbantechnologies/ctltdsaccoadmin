@@ -57,7 +57,7 @@ function CreateLoanAccountAdmin({
           {({ values }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="member" className="text-black">
+                <Label htmlFor="member">
                   Member
                 </Label>
                 <Field
@@ -67,17 +67,17 @@ function CreateLoanAccountAdmin({
                   placeholder={`${member?.member_no}`}
                   value={`${member?.member_no}`}
                   disabled
-                  className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2   transition-colors bg-gray-100"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors bg-stone-100"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="product" className="text-black">
+                <Label htmlFor="product">
                   Loan Type
                 </Label>
                 <Field
                   as="select"
                   name="product"
-                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-stone-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="" label="Select loan type" />
                   {loanProducts?.map((type) => (
@@ -89,20 +89,20 @@ function CreateLoanAccountAdmin({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="principal" className="text-black">
+                <Label htmlFor="principal">
                   Loan Amount
                 </Label>
                 <Field
                   as={Input}
                   type="number"
                   name="principal"
-                  className="w-full border border-black rounded px-3 py-2 text-base focus:ring-2   transition-colors"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base focus:ring-2   transition-colors"
                 />
               </div>
               <DialogFooter>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] text-white hover:bg-[var(--accent)] disabled:opacity-50"
+                  className="disabled:opacity-50"
                   disabled={loading}
                 >
                   {loading ? "Creating..." : "Create Loan"}

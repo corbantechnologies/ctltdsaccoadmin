@@ -60,19 +60,19 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-black">
+                <Label htmlFor="name">
                   Name
                 </Label>
                 <Field
                   as={Input}
                   id="name"
                   name="name"
-                  className="border-black "
+                  className="border-stone-300 "
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="interest_rate" className="text-black">
+                <Label htmlFor="interest_rate">
                   Interest Rate (%)
                 </Label>
                 <Field
@@ -80,11 +80,11 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
                   type="number"
                   id="interest_rate"
                   name="interest_rate"
-                  className="border-black "
+                  className="border-stone-300 "
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="gl_account" className="text-black">
+                <Label htmlFor="gl_account">
                   GL Account
                 </Label>
                 <Select
@@ -92,7 +92,7 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
                   onValueChange={(value) => setFieldValue("gl_account", value)}
                   disabled={isLoadingGL}
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingGL ? "Loading..." : "Select GL Account"
@@ -113,9 +113,9 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
                   type="checkbox"
                   id="can_guarantee"
                   name="can_guarantee"
-                  className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                  className="h-4 w-4 rounded border-stone-300 text-primary focus:ring-primary"
                 />
-                <Label htmlFor="can_guarantee" className="text-black">
+                <Label htmlFor="can_guarantee">
                   Can be used as guarantee?
                 </Label>
               </div>
@@ -124,13 +124,11 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100"
                 >
                   Cancel
                 </Button>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                   disabled={loading || isLoadingGL}
                 >
                   {loading ? "Creating..." : "Create"}

@@ -64,20 +64,20 @@ export default function SetupPage() {
     const [isCreateLoanModalOpen, setIsCreateLoanModalOpen] = useState(false);
 
 const SetupSkeleton = () => (
-  <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6 animate-pulse">
+  <div className="w-full space-y-6 animate-pulse">
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-48 bg-slate-200 rounded" />
-        <div className="h-4 w-64 bg-slate-200 rounded" />
+        <div className="h-6 w-48 bg-stone-200 rounded" />
+        <div className="h-4 w-64 bg-stone-200 rounded" />
       </div>
-      <div className="h-10 w-32 bg-slate-200 rounded" />
+      <div className="h-10 w-32 bg-stone-200 rounded" />
     </div>
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
       {[...Array(5)].map((_, i) => (
-        <div key={i} className="h-28 bg-slate-200 rounded-lg" />
+        <div key={i} className="h-28 bg-stone-200 rounded-lg" />
       ))}
     </div>
-    <div className="h-96 bg-slate-200 rounded-lg" />
+    <div className="h-96 bg-stone-200 rounded-lg" />
   </div>
 );
 
@@ -148,39 +148,39 @@ const SetupSkeleton = () => (
     ];
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+                    <h1 className="text-xl font-semibold tracking-tight text-stone-900">
                         SACCO Configuration Hub
                     </h1>
-                    <p className="text-black text-sm">
+                    <p className="text-stone-900 text-sm">
                         Centralize management of your financial foundation and products.
                     </p>
                 </div>
 
                 <Popover>
                     <PopoverTrigger asChild>
-                        <Button className="bg-[var(--accent)] hover:bg-slate-800 text-white gap-2 font-semibold shadow-sm rounded">
+                        <Button variant="outline" className="hover:bg-stone-800 gap-2">
                             <Plus className="w-4 h-4" /> Quick Create
                         </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-56 p-1 rounded shadow-xl border-slate-200" align="end">
+                    <PopoverContent className="w-56 p-1 rounded shadow-xl border-stone-200" align="end">
                         <div className="grid gap-0.5">
-                            <Button variant="ghost" className="justify-start text-xs h-9 font-semibold text-slate-700 hover:text-[var(--accent)] hover:bg-slate-50" onClick={() => setIsCreateGLModalOpen(true)}>
+                            <Button variant="ghost" className="justify-start text-xs h-9 hover:text-[var(--accent)]" onClick={() => setIsCreateGLModalOpen(true)}>
                                 <Building2 className="w-4 h-4 mr-2 opacity-70" /> GL Account
                             </Button>
-                            <Button variant="ghost" className="justify-start text-xs h-9 font-semibold text-slate-700 hover:text-[var(--accent)] hover:bg-slate-50" onClick={() => setIsCreatePaymentModalOpen(true)}>
+                            <Button variant="ghost" className="justify-start text-xs h-9 hover:text-[var(--accent)]" onClick={() => setIsCreatePaymentModalOpen(true)}>
                                 <Wallet className="w-4 h-4 mr-2 opacity-70" /> Payment Account
                             </Button>
-                            <Button variant="ghost" className="justify-start text-xs h-9 font-semibold text-slate-700 hover:text-[var(--accent)] hover:bg-slate-50" onClick={() => setIsCreateFeeModalOpen(true)} disabled={!mandatorySetupDone}>
+                            <Button variant="ghost" className="justify-start text-xs h-9 hover:text-[var(--accent)]" onClick={() => setIsCreateFeeModalOpen(true)} disabled={!mandatorySetupDone}>
                                 <BadgePercent className="w-4 h-4 mr-2 opacity-70" /> Fee Type
                             </Button>
-                            <Button variant="ghost" className="justify-start text-xs h-9 font-semibold text-slate-700 hover:text-[var(--accent)] hover:bg-slate-50" onClick={() => setIsCreateSavingModalOpen(true)} disabled={!mandatorySetupDone}>
+                            <Button variant="ghost" className="justify-start text-xs h-9 hover:text-[var(--accent)]" onClick={() => setIsCreateSavingModalOpen(true)} disabled={!mandatorySetupDone}>
                                 <PiggyBank className="w-4 h-4 mr-2 opacity-70" /> Saving Type
                             </Button>
-                            <Button variant="ghost" className="justify-start text-xs h-9 font-semibold text-slate-700 hover:text-[var(--accent)] hover:bg-slate-50" onClick={() => setIsCreateLoanModalOpen(true)} disabled={!mandatorySetupDone}>
+                            <Button variant="ghost" className="justify-start text-xs h-9 hover:text-[var(--accent)]" onClick={() => setIsCreateLoanModalOpen(true)} disabled={!mandatorySetupDone}>
                                 <HandCoins className="w-4 h-4 mr-2 opacity-70" /> Loan Product
                             </Button>
                         </div>
@@ -205,23 +205,23 @@ const SetupSkeleton = () => (
                 {setupSteps.map((step, idx) => (
                     <Card
                         key={idx}
-                        className={`${step.disabled ? "opacity-40 cursor-not-allowed" : "hover:border-[var(--accent)] cursor-pointer transition-all hover:shadow-md hover:-translate-y-0.5"} shadow-sm bg-white overflow-hidden group`}
+                        className={`${step.disabled ? "opacity-40 cursor-not-allowed" : "hover:border-[var(--accent)] cursor-pointer transition-all hover:shadow-sm hover:-translate-y-0.5"} shadow-sm bg-white overflow-hidden group`}
                         onClick={() => !step.disabled && router.push(step.href)}
                     >
                         <CardHeader className="p-4 space-y-3">
                             <div className="flex justify-between items-center">
-                                <div className={`p-2 rounded ${step.done ? "bg-green-50 text-green-600" : "bg-slate-50 text-black"}`}>
+                                <div className={`p-2 rounded ${step.done ? "bg-green-50 text-green-600" : "bg-stone-50 text-stone-900"}`}>
                                     <step.icon className="w-5 h-5" />
                                 </div>
                                 {step.done ? (
                                     <CheckCircle2 className="w-4 h-4 text-green-600" />
                                 ) : (
-                                    <Circle className="w-4 h-4 text-slate-200" />
+                                    <Circle className="w-4 h-4 text-stone-200" />
                                 )}
                             </div>
                             <div>
-                                <CardTitle className="text-base font-semibold text-black">{step.title}</CardTitle>
-                                <CardDescription className="text-[10px]  text-black truncate">{step.description}</CardDescription>
+                                <CardTitle className="text-base font-semibold text-stone-900">{step.title}</CardTitle>
+                                <CardDescription className="text-[10px]  text-stone-900 truncate">{step.description}</CardDescription>
                             </div>
                         </CardHeader>
                     </Card>
@@ -231,8 +231,8 @@ const SetupSkeleton = () => (
             {/* Unified Inventory Dashboard (RESTORED TABS & TABLES) */}
             <div className="space-y-4 pt-4">
                 <div className="flex items-center gap-2">
-                    <ListFilter className="w-4 h-4 text-black" />
-                    <h2 className="text-sm font-semibold text-black ">Configuration Inventory</h2>
+                    <ListFilter className="w-4 h-4 text-stone-900" />
+                    <h2 className="text-sm font-semibold text-stone-900 ">Configuration Inventory</h2>
                 </div>
 
                 <Tabs defaultValue="gl" className="w-full">
@@ -275,9 +275,9 @@ const SetupSkeleton = () => (
                         <Card className="shadow-sm border-none overflow-hidden rounded">
                             <CardHeader className="bg-white border-b px-6 pt-5 pb-3 flex flex-row items-center justify-between">
                                 <div>
-                                    <CardTitle className="text-sm font-semibold text-black uppercase tracking-tight">Active Chart of Accounts</CardTitle>
+                                    <CardTitle className="text-sm font-semibold text-stone-900 uppercase tracking-tight">Active Chart of Accounts</CardTitle>
                                     <CardDescription className="text-xs">Summary of your general ledger categories.</CardDescription>
-                                    <Button size="sm" variant="outline" className="text-[10px] h-8 font-semibold mt-3" onClick={() => router.push("/sacco-admin/setup/gl-accounts")}>
+                                    <Button size="sm" variant="outline" className="text-[10px] h-8 mt-3" onClick={() => router.push("/sacco-admin/setup/gl-accounts")}>
                                         FULL SETUP <ArrowRight className="ml-2 w-3 h-3" />
                                     </Button>
                                 </div>
@@ -314,10 +314,10 @@ const SetupSkeleton = () => (
                         <Card className="shadow-sm border-none overflow-hidden rounded">
                             <CardHeader className="bg-white border-b px-6 pt-5 pb-3 flex flex-row items-center justify-between">
                                 <div>
-                                    <CardTitle className="text-sm font-semibold text-black uppercase tracking-tight">Payment Wallets</CardTitle>
+                                    <CardTitle className="text-sm font-semibold text-stone-900 uppercase tracking-tight">Payment Wallets</CardTitle>
                                     <CardDescription className="text-xs">Cash and Bank accounts linked to the GL.</CardDescription>
                                 </div>
-                                <Button size="sm" variant="outline" className="text-[10px] h-8 font-semibold " onClick={() => router.push("/sacco-admin/setup/payment-accounts")}>
+                                <Button size="sm" variant="outline" className="text-[10px] h-8" onClick={() => router.push("/sacco-admin/setup/payment-accounts")}>
                                     FULL SETUP <ArrowRight className="ml-2 w-3 h-3" />
                                 </Button>
                             </CardHeader>
@@ -337,7 +337,7 @@ const SetupSkeleton = () => (
                                                     <TableCell>{acc.name}</TableCell>
                                                     <TableCell>{acc.gl_account}</TableCell>
                                                     <TableCell>
-                                                        <span className={acc.is_active ? "text-green-600" : "text-black"}>
+                                                        <span className={acc.is_active ? "text-green-600" : "text-stone-900"}>
                                                             {acc.is_active ? "ACTIVE" : "INACTIVE"}
                                                         </span>
                                                     </TableCell>
@@ -355,10 +355,10 @@ const SetupSkeleton = () => (
                         <Card className="shadow-sm border-none overflow-hidden rounded">
                             <CardHeader className="bg-white border-b px-6 pt-5 pb-3 flex flex-row items-center justify-between">
                                 <div>
-                                    <CardTitle className="text-sm font-semibold text-black uppercase tracking-tight">Active Charges & Fees</CardTitle>
+                                    <CardTitle className="text-sm font-semibold text-stone-900 uppercase tracking-tight">Active Charges & Fees</CardTitle>
                                     <CardDescription className="text-xs">Registration, Service, and Insurance fees.</CardDescription>
                                 </div>
-                                <Button size="sm" variant="outline" className="text-[10px] h-8 font-semibold " onClick={() => router.push("/sacco-admin/setup/feetypes")}>
+                                <Button size="sm" variant="outline" className="text-[10px] h-8" onClick={() => router.push("/sacco-admin/setup/feetypes")}>
                                     FULL SETUP <ArrowRight className="ml-2 w-3 h-3" />
                                 </Button>
                             </CardHeader>
@@ -394,10 +394,10 @@ const SetupSkeleton = () => (
                         <Card className="shadow-sm border-none overflow-hidden rounded">
                             <CardHeader className="bg-white border-b px-6 pt-5 pb-3 flex flex-row items-center justify-between">
                                 <div>
-                                    <CardTitle className="text-sm font-semibold text-black uppercase tracking-tight">Deposit Schemes</CardTitle>
+                                    <CardTitle className="text-sm font-semibold text-stone-900 uppercase tracking-tight">Deposit Schemes</CardTitle>
                                     <CardDescription className="text-xs">Configure interest-bearing savings types.</CardDescription>
                                 </div>
-                                <Button size="sm" variant="outline" className="text-[10px] h-8 font-semibold " onClick={() => router.push("/sacco-admin/setup/saving-types")}>
+                                <Button size="sm" variant="outline" className="text-[10px] h-8" onClick={() => router.push("/sacco-admin/setup/saving-types")}>
                                     FULL SETUP <ArrowRight className="ml-2 w-3 h-3" />
                                 </Button>
                             </CardHeader>
@@ -433,10 +433,10 @@ const SetupSkeleton = () => (
                         <Card className="shadow-sm border-none overflow-hidden rounded">
                             <CardHeader className="bg-white border-b px-6 pt-5 pb-3 flex flex-row items-center justify-between">
                                 <div>
-                                    <CardTitle className="text-sm font-semibold text-black uppercase tracking-tight">Loan Facilities</CardTitle>
+                                    <CardTitle className="text-sm font-semibold text-stone-900 uppercase tracking-tight">Loan Facilities</CardTitle>
                                     <CardDescription className="text-xs">Manage lending terms and rates.</CardDescription>
                                 </div>
-                                <Button size="sm" variant="outline" className="text-[10px] h-8 font-semibold " onClick={() => router.push("/sacco-admin/setup/loan-products")}>
+                                <Button size="sm" variant="outline" className="text-[10px] h-8" onClick={() => router.push("/sacco-admin/setup/loan-products")}>
                                     FULL SETUP <ArrowRight className="ml-2 w-3 h-3" />
                                 </Button>
                             </CardHeader>

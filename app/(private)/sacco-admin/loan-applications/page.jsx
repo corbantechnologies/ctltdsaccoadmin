@@ -59,9 +59,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
   return (
     <div className="space-y-4 w-full animate-pulse p-4">
       {[...Array(rows)].map((_, i) => (
-        <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+        <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
           {[...Array(cols)].map((_, j) => (
-            <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+            <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
           ))}
         </div>
       ))}
@@ -138,7 +138,7 @@ export default function AdminLoanApplications() {
       case "Submitted":
         return "bg-purple-100 text-purple-700 hover:bg-purple-200 border-purple-200";
       default:
-        return "bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200";
+        return "bg-stone-100 text-stone-700 hover:bg-stone-200 border-stone-200";
     }
   };
 
@@ -154,8 +154,8 @@ export default function AdminLoanApplications() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <div className="mx-auto p-4 sm:p-6 space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -170,7 +170,7 @@ export default function AdminLoanApplications() {
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">
+            <h1 className="text-xl font-semibold text-stone-900">
               Loan Applications
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -180,13 +180,13 @@ export default function AdminLoanApplications() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
           <Link href="/sacco-admin/onboarding/loans" className="w-full sm:w-auto">
-            <Button variant="outline" className="w-full sm:w-auto shadow-sm">
+            <Button variant="outline" className="w-full sm:w-auto">
               Onboard Existing Loans
             </Button>
           </Link>
           <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
             <PopoverTrigger asChild>
-              <Button className="w-full sm:w-auto bg-[var(--primary)] hover:bg-[var(--primary-hover)] shadow-sm">
+              <Button className="w-full sm:w-auto bg-[var(--primary)] hover:bg-[var(--primary-hover)]">
                 <Plus className="mr-2 h-4 w-4" />
                 New Application
               </Button>
@@ -252,15 +252,15 @@ export default function AdminLoanApplications() {
             {/* Controls Section */}
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-end sm:items-center bg-white p-4 rounded border shadow-sm">
               {/* Tabs */}
-              <div className="flex bg-gray-100 p-1 rounded w-full sm:w-auto">
+              <div className="flex bg-stone-100 p-1 rounded w-full sm:w-auto">
                 <button
                   onClick={() => {
                     setActiveTab("all");
                     setCurrentPage(1);
                   }}
                   className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded transition-all ${activeTab === "all"
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500 hover:text-gray-900"
+                    ? "bg-white text-stone-900 shadow-sm"
+                    : "text-stone-500 hover:text-stone-900"
                     }`}
                 >
                   All Applications
@@ -271,8 +271,8 @@ export default function AdminLoanApplications() {
                     setCurrentPage(1);
                   }}
                   className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded transition-all ${activeTab === "mine"
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500 hover:text-gray-900"
+                    ? "bg-white text-stone-900 shadow-sm"
+                    : "text-stone-500 hover:text-stone-900"
                     }`}
                 >
                   My Applications
@@ -339,10 +339,10 @@ export default function AdminLoanApplications() {
                   </div>
                 ) : !paginatedApps || paginatedApps.length === 0 ? (
                   <div className="text-center py-12 px-4">
-                    <div className="inline-flex items-center justify-center w-12 h-12 rounded bg-gray-100 mb-4">
-                      <FileText className="h-6 w-6 text-gray-400" />
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded bg-stone-100 mb-4">
+                      <FileText className="h-6 w-6 text-stone-400" />
                     </div>
-                    <h3 className="text-lg font-medium text-gray-900">
+                    <h3 className="text-lg font-medium text-stone-900">
                       No applications found
                     </h3>
                     <p className="text-muted-foreground mt-1 max-w-sm mx-auto">
@@ -366,7 +366,7 @@ export default function AdminLoanApplications() {
                   <div className="border-t">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-gray-50/50 hover:bg-gray-50/50 block sm:table-row">
+                        <TableRow className="bg-stone-50/50 hover:bg-stone-50/50 block sm:table-row">
                           <TableHead className="hidden sm:table-cell">
                             Applicant
                           </TableHead>
@@ -394,7 +394,7 @@ export default function AdminLoanApplications() {
                         {paginatedApps.map((app) => (
                           <TableRow
                             key={app.reference}
-                            className="block sm:table-row p-4 sm:p-0 border-b last:border-0 hover:bg-gray-50/50"
+                            className="block sm:table-row p-4 sm:p-0 border-b last:border-0 hover:bg-stone-50/50"
                           >
                             {/* Mobile View: Flexible Layout */}
                             <TableCell className="sm:hidden w-full block border-none p-0 pb-2">
@@ -413,7 +413,7 @@ export default function AdminLoanApplications() {
                               </div>
                               <div className="flex justify-between items-start mb-2">
                                 <div>
-                                  <div className="font-medium text-gray-900">
+                                  <div className="font-medium text-stone-900">
                                     {app.product}
                                     {app.product_details?.is_onboarding_only && (
                                 <Badge className="ml-2 bg-amber-50 text-amber-800 border-amber-200 font-normal">
@@ -441,7 +441,7 @@ export default function AdminLoanApplications() {
                                     {app.member_name || app.member}
                                   </div>
                                 </div>
-                                <div className="font-semibold text-gray-900">
+                                <div className="font-semibold text-stone-900">
                                   {formatCurrency(app.requested_amount)}
                                 </div>
                               </div>
@@ -467,10 +467,10 @@ export default function AdminLoanApplications() {
                             {/* Desktop View */}
                             <TableCell className="hidden sm:table-cell">
                               <div className="flex flex-col">
-                                <span className="font-semibold text-slate-800 text-sm">
+                                <span className="font-semibold text-stone-800 text-sm">
                                   {app.member_name}
                                 </span>
-                                <span className="text-xs text-slate-500 font-mono">
+                                <span className="text-xs text-stone-500 font-mono">
                                   {app.member}
                                 </span>
                               </div>
@@ -489,7 +489,7 @@ export default function AdminLoanApplications() {
                                   Admin
                                 </Badge>
                               ) : (
-                                <span className="text-gray-400 text-sm">Member</span>
+                                <span className="text-stone-400 text-sm">Member</span>
                               )}
                             </TableCell>
                             <TableCell className="hidden sm:table-cell font-medium">
@@ -519,7 +519,7 @@ export default function AdminLoanApplications() {
                                   href={`/sacco-admin/loan-applications/${app.reference}`}
                                   className="flex items-center justify-center"
                                 >
-                                  <ChevronRight className="h-4 w-4 text-gray-400 hover:text-[var(--primary)]" />
+                                  <ChevronRight className="h-4 w-4 text-stone-400 hover:text-[var(--primary)]" />
                                 </Link>
                               </Button>
                             </TableCell>
@@ -580,14 +580,14 @@ export default function AdminLoanApplications() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b sticky top-0 bg-white z-10">
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-stone-900">
                 New Loan Application (For Myself)
               </h2>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsCreateForMeModalOpen(false)}
-                className="h-8 w-8 rounded"
+                className="h-8 w-8"
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -606,14 +606,14 @@ export default function AdminLoanApplications() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b sticky top-0 bg-white z-10">
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-stone-900">
                 New Loan Application (For Member)
               </h2>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsAdminCreateModalOpen(false)}
-                className="h-8 w-8 rounded"
+                className="h-8 w-8"
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -631,14 +631,14 @@ export default function AdminLoanApplications() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b sticky top-0 bg-white z-10">
-              <h2 className="text-xl font-semibold text-gray-900">
+              <h2 className="text-xl font-semibold text-stone-900">
                 Bulk Upload Process
               </h2>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsBulkUploadModalOpen(false)}
-                className="h-8 w-8 rounded"
+                className="h-8 w-8"
               >
                 <X className="h-4 w-4" />
               </Button>

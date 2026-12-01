@@ -28,7 +28,7 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="w-[95vw] sm:max-w-4xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-white">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-slate-900 border-b pb-2">
+          <DialogTitle className="text-xl font-semibold text-stone-900 border-b pb-2">
             Update Member Profile: {member?.first_name} {member?.last_name}
           </DialogTitle>
         </DialogHeader>
@@ -72,21 +72,21 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
             <Form className="space-y-6 pt-2">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Section 1: Personal Details */}
-                <div className="space-y-4 bg-slate-50/60 p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-sm font-bold text-slate-800 border-b pb-1.5">
+                <div className="space-y-4 bg-stone-50/60 p-4 border border-stone-200 rounded-lg">
+                  <h3 className="text-sm font-semibold text-stone-800 border-b pb-1.5">
                     1. Personal Information
                   </h3>
 
                   <div className="grid grid-cols-3 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="salutation" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="salutation" className="text-xs text-stone-700">
                         Salutation
                       </Label>
                       <Field
                         as="select"
                         name="salutation"
                         id="salutation"
-                        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
+                        className="w-full border border-stone-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
                       >
                         <option value="">Select</option>
                         <option value="Mr">Mr</option>
@@ -99,7 +99,7 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                     </div>
 
                     <div className="col-span-2 space-y-1">
-                      <Label htmlFor="first_name" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="first_name" className="text-xs text-stone-700">
                         First Name
                       </Label>
                       <Field
@@ -108,14 +108,14 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         name="first_name"
                         id="first_name"
                         required
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="middle_name" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="middle_name" className="text-xs text-stone-700">
                         Middle Name
                       </Label>
                       <Field
@@ -123,11 +123,11 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         type="text"
                         name="middle_name"
                         id="middle_name"
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label htmlFor="last_name" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="last_name" className="text-xs text-stone-700">
                         Last Name
                       </Label>
                       <Field
@@ -136,21 +136,21 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         name="last_name"
                         id="last_name"
                         required
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="gender" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="gender" className="text-xs text-stone-700">
                         Gender
                       </Label>
                       <Field
                         as="select"
                         name="gender"
                         id="gender"
-                        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
+                        className="w-full border border-stone-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
                       >
                         <option value="">Select Gender</option>
                         <option value="Male">Male</option>
@@ -158,7 +158,7 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                       </Field>
                     </div>
                     <div className="space-y-1">
-                      <Label htmlFor="dob" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="dob" className="text-xs text-stone-700">
                         Date of Birth
                       </Label>
                       <Field
@@ -166,14 +166,14 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         type="date"
                         name="dob"
                         id="dob"
-                        className="h-9 border-slate-300 bg-white text-sm"
+                        className="h-9 border-stone-300 bg-white text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="email" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="email" className="text-xs text-stone-700">
                         Email Address
                       </Label>
                       <Field
@@ -182,11 +182,11 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         name="email"
                         id="email"
                         required
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label htmlFor="phone" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="phone" className="text-xs text-stone-700">
                         Phone Number
                       </Label>
                       <Field
@@ -194,28 +194,28 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         type="tel"
                         name="phone"
                         id="phone"
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Section 2: Identification & Local Details */}
-                <div className="space-y-4 bg-slate-50/60 p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-sm font-bold text-slate-800 border-b pb-1.5">
+                <div className="space-y-4 bg-stone-50/60 p-4 border border-stone-200 rounded-lg">
+                  <h3 className="text-sm font-semibold text-stone-800 border-b pb-1.5">
                     2. Identification & Location
                   </h3>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="id_type" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="id_type" className="text-xs text-stone-700">
                         ID Type
                       </Label>
                       <Field
                         as="select"
                         name="id_type"
                         id="id_type"
-                        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
+                        className="w-full border border-stone-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
                       >
                         <option value="">Select ID Type</option>
                         <option value="National ID">National ID</option>
@@ -223,7 +223,7 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                       </Field>
                     </div>
                     <div className="space-y-1">
-                      <Label htmlFor="id_number" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="id_number" className="text-xs text-stone-700">
                         ID Number
                       </Label>
                       <Field
@@ -231,14 +231,14 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         type="text"
                         name="id_number"
                         id="id_number"
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="tax_pin" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="tax_pin" className="text-xs text-stone-700">
                         Tax/KRA PIN
                       </Label>
                       <Field
@@ -246,18 +246,18 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         type="text"
                         name="tax_pin"
                         id="tax_pin"
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label htmlFor="county" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="county" className="text-xs text-stone-700">
                         County
                       </Label>
                       <Field
                         as="select"
                         name="county"
                         id="county"
-                        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
+                        className="w-full border border-stone-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
                       >
                         <option value="">Select County</option>
                         {counties.map((c) => (
@@ -270,20 +270,20 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                   </div>
 
                   {/* Section 3: Employment Details */}
-                  <h3 className="text-sm font-bold text-slate-800 border-b pb-1.5 pt-2">
+                  <h3 className="text-sm font-semibold text-stone-800 border-b pb-1.5 pt-2">
                     3. Employment Details
                   </h3>
 
                   <div className="grid grid-cols-3 gap-3">
                     <div className="space-y-1">
-                      <Label htmlFor="employment_type" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="employment_type" className="text-xs text-stone-700">
                         Type
                       </Label>
                       <Field
                         as="select"
                         name="employment_type"
                         id="employment_type"
-                        className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
+                        className="w-full border border-stone-300 rounded px-2.5 py-1.5 text-sm bg-white focus:ring-1 focus:ring-primary focus:outline-none"
                       >
                         <option value="">Select</option>
                         <option value="Permanent">Permanent</option>
@@ -295,7 +295,7 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                     </div>
 
                     <div className="space-y-1 col-span-2">
-                      <Label htmlFor="employer" className="text-xs font-semibold text-slate-700">
+                      <Label htmlFor="employer" className="text-xs text-stone-700">
                         Employer Name
                       </Label>
                       <Field
@@ -303,13 +303,13 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                         type="text"
                         name="employer"
                         id="employer"
-                        className="h-9 border-slate-300 bg-white"
+                        className="h-9 border-stone-300 bg-white"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <Label htmlFor="job_title" className="text-xs font-semibold text-slate-700">
+                    <Label htmlFor="job_title" className="text-xs text-stone-700">
                       Job Title
                     </Label>
                     <Field
@@ -317,15 +317,15 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                       type="text"
                       name="job_title"
                       id="job_title"
-                      className="h-9 border-slate-300 bg-white"
+                      className="h-9 border-stone-300 bg-white"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Dynamic / Custom SACCO Fields */}
-              <div className="bg-slate-50/60 p-4 border border-slate-200 rounded-lg space-y-3">
-                <h3 className="text-sm font-bold text-slate-800 border-b pb-1.5">
+              <div className="bg-stone-50/60 p-4 border border-stone-200 rounded-lg space-y-3">
+                <h3 className="text-sm font-semibold text-stone-800 border-b pb-1.5">
                   4. Custom Attributes / SACCO Fields
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -338,13 +338,11 @@ function UpdateMemberDetails({ member, isOpen, onClose, refetchMember }) {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-slate-300 text-slate-700 hover:bg-slate-100 px-6"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-primary hover:opacity-90 text-white px-8"
                   disabled={loading}
                 >
                   {loading ? "Saving Details..." : "Update Profile"}

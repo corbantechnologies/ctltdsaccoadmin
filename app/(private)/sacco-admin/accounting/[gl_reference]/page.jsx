@@ -106,47 +106,47 @@ export default function GLAccountReferencePage() {
 
     if (error || !account) {
         return (
-            <div className="p-8 text-center text-slate-500 italic">
+            <div className="p-8 text-center text-stone-500 italic">
                 Account not found or an error occurred.
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-gray-50/50 dark:bg-slate-950 p-4 md:p-6 space-y-6">
+        <div className="w-full dark:bg-stone-950 space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div className="space-y-1">
                     <Link
                         href="/sacco-admin/accounting"
-                        className="p-0 hover:bg-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 flex items-center gap-1 mb-2 group transition-all"
+                        className="p-0 hover:bg-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 flex items-center gap-1 mb-2 group transition-all"
                     >
                         <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                         Back to Accounting
                     </Link>
                     <div className="flex flex-wrap items-center gap-3">
-                        <h1 className="text-xl text-slate-900 dark:text-slate-100">
+                        <h1 className="text-xl text-stone-900 dark:text-stone-100">
                             {account.name}
                         </h1>
-                        <Badge variant="outline" className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-600 text-slate-500 px-2 py-0 h-6">
+                        <Badge variant="outline" className="bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-600 text-stone-500 px-2 py-0 h-6">
                             {account.code}
                         </Badge>
                         <Badge
                             variant="outline"
                             className={`uppercase text-[10px] h-6 ${account.is_active
                                 ? "bg-green-50 text-green-700 border-green-200"
-                                : "bg-slate-100 text-slate-500 border-slate-200"
+                                : "bg-stone-100 text-stone-500 border-stone-200"
                             }`}
                         >
                             {account.is_active ? "Active" : "Inactive"}
                         </Badge>
                     </div>
-                    <p className="text-sm text-slate-500 font-medium">
-                        GL Ledger Reference: <span className="text-slate-900 dark:text-slate-100 font-mono">{account.reference}</span>
+                    <p className="text-sm text-stone-500 font-medium">
+                        GL Ledger Reference: <span className="text-stone-900 dark:text-stone-100 font-mono">{account.reference}</span>
                     </p>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 mt-3">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500 mt-3">
                         <div>
-                            Created: <span className="font-medium text-slate-700 dark:text-slate-300">
+                            Created: <span className="font-medium text-stone-700 dark:text-stone-300">
                                 {format(new Date(account.created_at), "MMM dd, yyyy")}
                             </span>
                         </div>
@@ -159,9 +159,9 @@ export default function GLAccountReferencePage() {
                 </div>
 
                 {/* Add Journal Entry Button */}
-                <Button
+                <Button variant="outline"
                     onClick={() => setIsAddEntryOpen(true)}
-                    className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white shrink-0"
+                    className="shrink-0"
                 >
                     <Plus className="w-4 h-4 mr-2" />
                     Add Journal Entry
@@ -170,43 +170,43 @@ export default function GLAccountReferencePage() {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden group hover:shadow-md transition-all">
+                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
-                                <p className="text-xs text-slate-400 uppercase tracking-wider">Current Balance</p>
-                                <h3 className="text-xl text-slate-900 dark:text-slate-100 font-mono">
+                                <p className="text-xs text-stone-400 uppercase tracking-wider">Current Balance</p>
+                                <h3 className="text-xl text-stone-900 dark:text-stone-100 font-mono">
                                     KES {Number(account.balance).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </h3>
                             </div>
-                            <div className="w-12 h-12 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-hover:bg-[var(--accent)]/10 transition-colors">
+                            <div className="w-12 h-12 rounded bg-stone-50 dark:bg-stone-800 flex items-center justify-center group-hover:bg-[var(--accent)]/10 transition-colors">
                                 <Wallet className="w-6 h-6 text-[var(--accent)]" />
                             </div>
                         </div>
                     </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden group hover:shadow-md transition-all">
+                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
-                                <p className="text-xs text-slate-400 uppercase tracking-wider">Account Type</p>
-                                <h3 className="text-xl text-slate-900 dark:text-slate-100 capitalize">
+                                <p className="text-xs text-stone-400 uppercase tracking-wider">Account Type</p>
+                                <h3 className="text-xl text-stone-900 dark:text-stone-100 capitalize">
                                     {account.category?.toLowerCase()}
                                 </h3>
                             </div>
-                            <div className="w-12 h-12 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
+                            <div className="w-12 h-12 rounded bg-stone-50 dark:bg-stone-800 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
                                 <Tag className="w-6 h-6 text-blue-600" />
                             </div>
                         </div>
                     </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden group hover:shadow-md transition-all">
+                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
-                                <p className="text-xs text-slate-400 uppercase tracking-wider">Total Debits</p>
+                                <p className="text-xs text-stone-400 uppercase tracking-wider">Total Debits</p>
                                 <h3 className="text-xl text-emerald-600 font-mono">
                                     KES {totals.debit.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </h3>
@@ -218,11 +218,11 @@ export default function GLAccountReferencePage() {
                     </CardContent>
                 </Card>
 
-                <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden group hover:shadow-md transition-all">
+                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
                     <CardContent className="p-6">
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
-                                <p className="text-xs text-slate-400 uppercase tracking-wider">Total Credits</p>
+                                <p className="text-xs text-stone-400 uppercase tracking-wider">Total Credits</p>
                                 <h3 className="text-xl text-rose-600 font-mono">
                                     KES {totals.credit.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </h3>
@@ -236,10 +236,10 @@ export default function GLAccountReferencePage() {
             </div>
 
             {/* Ledger Table */}
-            <Card className="border-none shadow-sm bg-white dark:bg-slate-900 rounded">
-                <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 border-b dark:border-slate-700">
+            <Card className="border-none shadow-sm bg-white dark:bg-stone-900 rounded">
+                <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 border-b dark:border-stone-700">
                     <div className="space-y-1">
-                        <CardTitle className="text-lg flex items-center gap-2 dark:text-slate-100">
+                        <CardTitle className="text-lg flex items-center gap-2 dark:text-stone-100">
                             <Activity className="w-5 h-5 text-[var(--accent)]" />
                             Transaction Ledger
                         </CardTitle>
@@ -249,12 +249,12 @@ export default function GLAccountReferencePage() {
                     </div>
                     <div className="w-full md:w-80">
                         <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
                             <Input
                                 placeholder="Search ledger..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="pl-10 h-10 bg-slate-50 dark:bg-slate-800 border-none rounded text-sm placeholder:text-slate-500 focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+                                className="pl-10 bg-stone-50 dark:bg-stone-800 border-none text-sm placeholder:text-stone-500"
                             />
                         </div>
                     </div>
@@ -264,22 +264,22 @@ export default function GLAccountReferencePage() {
                     <div className="overflow-x-auto w-full">
                         <Table className="min-w-[700px]">
                             <TableHeader>
-                                <TableRow className="bg-slate-50/50 dark:bg-slate-800/50 hover:bg-slate-50/50">
-                                    <TableHead className="text-[10px] text-slate-500 uppercase tracking-wider">
+                                <TableRow className="bg-stone-50/50 dark:bg-stone-800/50 hover:bg-stone-50/50">
+                                    <TableHead className="text-stone-500">
                                         <div className="flex items-center gap-1.5"><Calendar className="w-3 h-3" />POSTING DATE</div>
                                     </TableHead>
-                                    <TableHead className="text-[10px] text-slate-500 uppercase tracking-wider">
+                                    <TableHead className="text-stone-500">
                                         <div className="flex items-center gap-1.5"><Hash className="w-3 h-3" />CODES</div>
                                     </TableHead>
-                                    <TableHead className="text-[10px] text-slate-500 uppercase tracking-wider">DESCRIPTION</TableHead>
-                                    <TableHead className="text-[10px] text-slate-500 uppercase tracking-wider text-right">DEBIT</TableHead>
-                                    <TableHead className="text-[10px] text-slate-500 uppercase tracking-wider text-right">CREDIT</TableHead>
-                                    <TableHead className="text-[10px] text-slate-500 uppercase tracking-wider text-right">BALANCE</TableHead>
+                                    <TableHead className="text-stone-500">DESCRIPTION</TableHead>
+                                    <TableHead className="text-stone-500 text-right">DEBIT</TableHead>
+                                    <TableHead className="text-stone-500 text-right">CREDIT</TableHead>
+                                    <TableHead className="text-stone-500 text-right">BALANCE</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {filteredEntries.map((entry) => (
-                                    <TableRow key={entry.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors border-b-slate-100">
+                                    <TableRow key={entry.id} className="hover:bg-stone-50/50 dark:hover:bg-stone-800/30 transition-colors border-b-stone-100">
                                         <TableCell className="">
                                             {(() => {
                                                 const rawPostingDate = entry.posting_date || entry.batch_details?.posting_date;
@@ -288,10 +288,10 @@ export default function GLAccountReferencePage() {
                                                     : new Date(entry.created_at);
                                                 return (
                                                     <>
-                                                        <div className="text-xs text-slate-900 dark:text-slate-200 leading-none">
+                                                        <div className="text-xs text-stone-900 dark:text-stone-200 leading-none">
                                                             {format(displayDate, "MMM dd, yyyy")}
                                                         </div>
-                                                        <div className="text-[10px] text-slate-500 font-medium mt-1 uppercase">
+                                                        <div className="text-[10px] text-stone-500 font-medium mt-1 uppercase">
                                                             {rawPostingDate ? "Posting Date" : format(new Date(entry.created_at), "HH:mm:ss")}
                                                         </div>
                                                     </>
@@ -299,11 +299,11 @@ export default function GLAccountReferencePage() {
                                             })()}
                                         </TableCell>
                                         <TableCell className="font-mono">
-                                            <div className="text-[10px] text-slate-900 dark:text-slate-200">{entry.code}</div>
-                                            <div className="text-[10px] text-slate-500 mt-0.5">{entry.batch}</div>
+                                            <div className="text-[10px] text-stone-900 dark:text-stone-200">{entry.code}</div>
+                                            <div className="text-[10px] text-stone-500 mt-0.5">{entry.batch}</div>
                                         </TableCell>
                                         <TableCell className="">
-                                            <div className="text-sm text-slate-700 dark:text-slate-300 leading-tight">
+                                            <div className="text-sm text-stone-700 dark:text-stone-300 leading-tight">
                                                 {entry.batch_details?.description || "No description provided"}
                                             </div>
                                             <div className="text-[10px] text-[var(--accent)] mt-1 uppercase tracking-wider flex items-center gap-1">
@@ -317,7 +317,7 @@ export default function GLAccountReferencePage() {
                                                     {Number(entry.debit).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                 </span>
                                             ) : (
-                                                <span className="text-slate-300 font-mono text-xs">0.00</span>
+                                                <span className="text-stone-300 font-mono text-xs">0.00</span>
                                             )}
                                         </TableCell>
                                         <TableCell className="text-right">
@@ -326,11 +326,11 @@ export default function GLAccountReferencePage() {
                                                     {Number(entry.credit).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                 </span>
                                             ) : (
-                                                <span className="text-slate-300 font-mono text-xs">0.00</span>
+                                                <span className="text-stone-300 font-mono text-xs">0.00</span>
                                             )}
                                         </TableCell>
                                         <TableCell className="text-right font-mono">
-                                            <span className={`text-sm ${entry.runningBalance >= 0 ? "text-slate-900 dark:text-slate-100" : "text-rose-600"}`}>
+                                            <span className={`text-sm ${entry.runningBalance >= 0 ? "text-stone-900 dark:text-stone-100" : "text-rose-600"}`}>
                                                 KES {Number(entry.runningBalance).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                             </span>
                                         </TableCell>
@@ -338,7 +338,7 @@ export default function GLAccountReferencePage() {
                                 ))}
                                 {filteredEntries.length === 0 && (
                                     <TableRow>
-                                        <TableCell colSpan={6} className="py-12 text-center text-slate-400 italic">
+                                        <TableCell colSpan={6} className="py-12 text-center text-stone-400 italic">
                                             {searchTerm ? "No transactions found matching your search." : "No transactions recorded for this account."}
                                         </TableCell>
                                     </TableRow>

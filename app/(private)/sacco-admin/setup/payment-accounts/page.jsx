@@ -34,9 +34,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -58,7 +58,7 @@ export default function PaymentAccountsSetupPage() {
     const [selectedAccount, setSelectedAccount] = useState(null);
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -66,23 +66,23 @@ export default function PaymentAccountsSetupPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.push("/sacco-admin/setup")}
-                        className="rounded hover:bg-white"
+                        className="hover:bg-white"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </Button>
                     <div>
-                        <h1 className="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+                        <h1 className="text-xl font-semibold tracking-tight text-stone-900 flex items-center gap-2">
                             <Wallet className="w-6 h-6 text-[var(--accent)]" /> Payment Accounts Setup
                         </h1>
-                        <p className="text-slate-500 text-sm">
+                        <p className="text-stone-500 text-sm">
                             Configure bank, cash, and mobile money accounts for SACCO transactions.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button
+                    <Button variant="outline"
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold shadow-sm"
+                        className="text-xs"
                     >
                         <Plus className="w-4 h-4 mr-1" /> Add Payment Account
                     </Button>
@@ -119,18 +119,18 @@ export default function PaymentAccountsSetupPage() {
                 <TabsContent value="list" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                     <Card className="shadow-sm border-none overflow-hidden rounded">
                         <CardHeader className="bg-white border-b px-6 py-5">
-                            <CardTitle className="text-lg font-semibold text-slate-800">Payment Accounts Inventory</CardTitle>
+                            <CardTitle className="text-lg font-semibold text-stone-800">Payment Accounts Inventory</CardTitle>
                             <CardDescription className="text-xs">All configured bank and mobile wallets linked to the ledger.</CardDescription>
                         </CardHeader>
                         <CardContent className="p-0">
                             <div className="overflow-x-auto">
                                 <Table>
                                     <TableHeader>
-                                        <TableRow className="bg-slate-50/50">
-                                            <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-500">Account Name</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-500">Linked GL Account</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-500">Current Status</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-widest text-slate-500 text-right">Actions</TableHead>
+                                        <TableRow className="bg-stone-50/50">
+                                            <TableHead className="text-xs text-stone-500">Account Name</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Linked GL Account</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Current Status</TableHead>
+                                            <TableHead className="text-xs text-stone-500 text-right">Actions</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -142,16 +142,16 @@ export default function PaymentAccountsSetupPage() {
                                             </TableRow>
                                         ) : paymentaccounts?.length > 0 ? (
                                             paymentaccounts.map((acc) => (
-                                                <TableRow key={acc.reference} className="hover:bg-slate-50 transition-colors group border-b border-slate-50">
-                                                    <TableCell className="font-semibold text-slate-900">{acc.name}</TableCell>
+                                                <TableRow key={acc.reference} className="hover:bg-stone-50 transition-colors group border-b border-stone-50">
+                                                    <TableCell className="font-semibold text-stone-900">{acc.name}</TableCell>
                                                     <TableCell className="">
                                                         <div className="flex flex-col">
-                                                            <span className="font-medium text-slate-700">{acc.gl_account}</span>
-                                                            <span className="text-[10px] text-slate-400 font-mono tracking-tighter uppercase">Ledger Category</span>
+                                                            <span className="font-medium text-stone-700">{acc.gl_account}</span>
+                                                            <span className="text-[10px] text-stone-400 font-mono tracking-tighter uppercase">Ledger Category</span>
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>
-                                                        <span className={`px-2.5 py-1 rounded text-[10px] font-semibold tracking-tighter shadow-sm ${acc.is_active ? "bg-green-100 text-green-700 border border-green-200" : "bg-slate-100 text-slate-500 border border-slate-200"
+                                                        <span className={`px-2.5 py-1 rounded text-[10px] font-semibold tracking-tighter shadow-sm ${acc.is_active ? "bg-green-100 text-green-700 border border-green-200" : "bg-stone-100 text-stone-500 border border-stone-200"
                                                             }`}>
                                                             {acc.is_active ? "ACTIVE" : "INACTIVE"}
                                                         </span>
@@ -160,7 +160,7 @@ export default function PaymentAccountsSetupPage() {
                                                         <Button
                                                             variant="ghost"
                                                             size="icon"
-                                                            className="h-8 w-8 text-slate-400 hover:text-[var(--accent)] hover:bg-white border border-transparent hover:border-slate-200 rounded shadow-none"
+                                                            className="h-8 w-8 text-stone-400 hover:text-[var(--accent)] hover:bg-white border border-transparent hover:border-stone-200"
                                                             onClick={() => {
                                                                 setSelectedAccount(acc);
                                                                 setIsUpdateModalOpen(true);
@@ -173,7 +173,7 @@ export default function PaymentAccountsSetupPage() {
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={4} className="text-center h-48 text-slate-400 italic py-12">
+                                                <TableCell colSpan={4} className="text-center h-48 text-stone-400 italic py-12">
                                                     No payment accounts configured.
                                                 </TableCell>
                                             </TableRow>

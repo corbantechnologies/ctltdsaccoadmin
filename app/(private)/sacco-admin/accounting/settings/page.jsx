@@ -182,7 +182,7 @@ function AccountingSettings() {
             </Field>
             {SACCO_CONFIG.enableWithdrawals && (
             <div className="md:col-span-3">
-              <p className="text-sm font-medium text-slate-700 mb-2">Members cannot withdraw from:</p>
+              <p className="text-sm font-medium text-stone-700 mb-2">Members cannot withdraw from:</p>
               <div className="flex flex-wrap gap-4">
                 {(savingTypes || []).map((t) => (
                   <label key={t.reference} className="flex items-center gap-2 text-sm">

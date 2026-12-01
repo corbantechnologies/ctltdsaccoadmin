@@ -7,7 +7,7 @@ import BulkFeePaymentUploadCreate from "@/forms/feepayments/BulkFeePaymentUpload
 export default function Page() {
     return (
         <SubPage backHref="/sacco-admin/fee-payments" backLabel="Fee Accounts" title="CSV Import" description="Record fee payments in bulk from a CSV file." icon={FileUp}>
-            <div className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6"><BulkFeePaymentUploadCreate /></div>
+            <div className="rounded-lg border border-stone-200 bg-white p-4 sm:p-6"><BulkFeePaymentUploadCreate /></div>
         </SubPage>
     );
 }

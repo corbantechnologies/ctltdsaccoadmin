@@ -19,9 +19,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
   return (
     <div className="space-y-4 w-full animate-pulse p-4">
       {[...Array(rows)].map((_, i) => (
-        <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+        <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
           {[...Array(cols)].map((_, j) => (
-            <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+            <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
           ))}
         </div>
       ))}
@@ -32,12 +32,12 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
 function Withdrawals() {
   if (!SACCO_CONFIG.enableWithdrawals) {
     return (
-      <div className="min-h-screen bg-gray-100 p-6">
-        <Card className="shadow-md max-w-xl">
+      <div className="w-full">
+        <Card className="shadow-sm max-w-xl">
           <CardHeader>
             <CardTitle>Withdrawals are not enabled</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-gray-600">
+          <CardContent className="text-sm text-stone-600">
             This SACCO does not process savings withdrawals through the
             platform.
           </CardContent>
@@ -56,8 +56,8 @@ function WithdrawalRequests() {
   } = useFetchSavingsWithdrawals();
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="mx-auto p-4 sm:p-6 space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -76,12 +76,12 @@ function WithdrawalRequests() {
           <h1 className="text-xl  font-semibold">
             Withdrawal Requests
           </h1>
-          <p className="text-gray-500 mt-1">
+          <p className="text-stone-500 mt-1">
             Manage member withdrawal requests
           </p>
         </section>
 
-        <Card className="shadow-md">
+        <Card className="shadow-sm">
           <CardContent className="p-0">
             {isLoadingWithdrawals ? (
               <TableSkeleton rows={8} cols={5} />

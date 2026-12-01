@@ -69,26 +69,26 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-xl mx-auto space-y-6 py-4">
             <div className="text-center space-y-3">
-                <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Bulk Upload Loan Applications</h2>
-                <p className="text-slate-500 text-base max-w-2xl mx-auto">
+                <h2 className="text-2xl font-semibold text-stone-900 tracking-tight">Bulk Upload Loan Applications</h2>
+                <p className="text-stone-500 text-base max-w-2xl mx-auto">
                     Export the template, fill it with member loan application details, and upload here to onboard multiple loans at once.
                 </p>
             </div>
 
-            <div className="bg-slate-50 rounded p-2 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div className="bg-stone-50 rounded p-2 border border-stone-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
                 <div className="flex items-center gap-6">
-                    <div className="bg-white p-2 rounded shadow-sm border border-slate-100">
+                    <div className="bg-white p-2 rounded shadow-sm border border-stone-100">
                         <Download className="w-8 h-8 text-[var(--primary)]" />
                     </div>
                     <div>
-                        <p className="text-base text-slate-800 tracking-tight">Application Template</p>
-                        <p className="text-sm text-slate-500 font-medium">Download the standard CSV template with required columns.</p>
+                        <p className="text-base text-stone-800 tracking-tight">Application Template</p>
+                        <p className="text-sm text-stone-500 font-medium">Download the standard CSV template with required columns.</p>
                     </div>
                 </div>
                 <Button
                     variant="outline"
                     onClick={handleDownloadTemplate}
-                    className="border-black bg-[var(--primary)] text-black hover:bg-slate-100 px-6 h-10 transition-all rounded"
+                    className="bg-[var(--primary)]"
                 >
                     Get Template
                 </Button>
@@ -98,7 +98,7 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
                 <div
                     className={`border-4 border-dashed rounded p-6 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
                         ? "border-green-500 bg-green-50/30"
-                        : "border-slate-200 bg-white hover:border-[var(--primary)] hover:bg-slate-50/50"
+                        : "border-stone-200 bg-white hover:border-[var(--primary)] hover:bg-stone-50/50"
                         }`}
                     onClick={() => !file && fileInputRef.current?.click()}
                 >
@@ -116,8 +116,8 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
                                 <FileCheck className="w-8 h-8" />
                             </div>
                             <div className="space-y-2">
-                                <p className="font-bold text-lg text-slate-900 tracking-tight">{file.name}</p>
-                                <p className="text-sm text-green-600 font-bold uppercase tracking-widest">
+                                <p className="font-semibold text-lg text-stone-900 tracking-tight">{file.name}</p>
+                                <p className="text-sm text-green-600 font-semibold uppercase tracking-widest">
                                     {(file.size / 1024).toFixed(2)} KB • DATA READY FOR UPLOAD
                                 </p>
                             </div>
@@ -128,21 +128,21 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
                                     e.stopPropagation();
                                     clearFile();
                                 }}
-                                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 font-bold h-10 px-8 rounded mt-2"
+                                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 mt-2"
                             >
                                 <X className="w-5 h-5 mr-2" /> Reset Selection
                             </Button>
                         </div>
                     ) : (
                         <div className="flex flex-col items-center space-y-6">
-                            <div className="p-4 bg-slate-50 rounded text-[var(--primary)]/20 border-4 border-white shadow-inner">
+                            <div className="p-4 bg-stone-50 rounded text-[var(--primary)]/20 border-4 border-white shadow-inner">
                                 <FileUp className="w-8 h-8" />
                             </div>
                             <div className="space-y-3">
-                                <p className="font-bold text-lg text-slate-800 tracking-tight">
+                                <p className="font-semibold text-lg text-stone-800 tracking-tight">
                                     Upload Completed CSV
                                 </p>
-                                <p className="text-base text-slate-400 font-medium">
+                                <p className="text-base text-stone-400 font-medium">
                                     Click to select or drop your file here
                                 </p>
                             </div>
@@ -152,7 +152,7 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
                 <div className="flex justify-center pt-2">
                     <Button
                         type="submit"
-                        className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-12 h-10 rounded font-bold text-base shadow shadow-[var(--primary)]/20 transition-all active:scale-95 disabled:opacity-30"
+                        className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white shadow-[var(--primary)]/20 active:scale-95 disabled:opacity-30"
                         disabled={loading || !file}
                     >
                         {loading ? "Processing Upload..." : "Start Batch Upload"}

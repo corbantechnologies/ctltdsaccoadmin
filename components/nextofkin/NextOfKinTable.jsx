@@ -57,14 +57,14 @@ function NextOfKinTable({ nextofkin = [], refetchAccount }) {
         <Table>
           <TableHeader>
             <TableRow className="bg-secondary/40">
-              <TableHead className="font-semibold">Name</TableHead>
-              <TableHead className="font-semibold">Relationship</TableHead>
-              <TableHead className="font-semibold">Phone</TableHead>
-              <TableHead className="font-semibold">Email</TableHead>
-              <TableHead className="font-semibold text-center">
+              <TableHead>Name</TableHead>
+              <TableHead>Relationship</TableHead>
+              <TableHead>Phone</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead className="text-center">
                 Allocation
               </TableHead>
-              <TableHead className="font-semibold text-right">
+              <TableHead className="text-right">
                 Actions
               </TableHead>
             </TableRow>
@@ -109,7 +109,7 @@ function NextOfKinTable({ nextofkin = [], refetchAccount }) {
                       size="sm"
                       variant="outline"
                       onClick={() => handleEdit(kin)}
-                      className="h-8 w-8 p-0 border-primary/30 hover:bg-primary/10 hover:border-primary"
+                      className="h-8 w-8 p-0 border-primary/30 hover:border-primary"
                     >
                       <Pencil className="h-3.5 w-3.5 text-primary" />
                       <span className="sr-only">Edit</span>

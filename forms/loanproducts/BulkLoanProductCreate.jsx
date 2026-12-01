@@ -130,7 +130,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-xl font-semibold text-[var(--accent)]">Batch Setup Loan Products</h2>
-                    <p className="text-sm text-gray-500">Configure multiple loan schemes with custom limits, interest methods, and rules.</p>
+                    <p className="text-sm text-stone-500">Configure multiple loan schemes with custom limits, interest methods, and rules.</p>
                 </div>
                 <Button
                     type="button"
@@ -139,7 +139,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                         setProducts([{ ...emptyProduct }]);
                         setExpandedRows({ 0: true });
                     }}
-                    className="text-xs h-8 border-slate-300 text-slate-600"
+                    className="text-xs h-8 text-stone-600"
                 >
                     Clear All Rows
                 </Button>
@@ -150,10 +150,10 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                     {products.map((product, index) => (
                         <div
                             key={index}
-                            className="p-6 border border-slate-200 rounded bg-white shadow-sm hover:shadow-md transition-all relative group border-t-8 border-t-[var(--accent)]"
+                            className="p-6 border border-stone-200 rounded bg-white shadow-sm hover:shadow-sm transition-all relative group border-t-8 border-t-[var(--accent)]"
                         >
-                            <div className="flex justify-between items-center mb-6 border-b border-slate-50 pb-4">
-                                <span className="text-[11px] font-semibold px-3 py-1 bg-slate-100 rounded text-slate-500 uppercase tracking-widest border border-slate-200">
+                            <div className="flex justify-between items-center mb-6 border-b border-stone-50 pb-4">
+                                <span className="text-[11px] font-semibold px-3 py-1 bg-stone-100 rounded text-stone-500 uppercase tracking-widest border border-stone-200">
                                     Loan Scheme #{index + 1}
                                 </span>
                                 <div className="flex items-center gap-2">
@@ -162,7 +162,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                         variant="outline"
                                         size="sm"
                                         onClick={() => toggleRow(index)}
-                                        className="text-xs h-8 border-slate-200 text-slate-600 hover:bg-slate-50 font-medium"
+                                        className="text-xs h-8 text-stone-600"
                                     >
                                         {expandedRows[index] ? "Collapse Details" : "Expand Details & Rules"}
                                     </Button>
@@ -171,7 +171,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             type="button"
                                             onClick={() => removeProduct(index)}
                                             variant="ghost"
-                                            className="text-rose-400 hover:text-rose-600 p-2 h-8 rounded bg-rose-50"
+                                            className="text-rose-400 hover:text-rose-600 p-2 h-8 bg-rose-50"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </Button>
@@ -181,14 +181,14 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
 
                             {/* Collapsed view summary */}
                             {!expandedRows[index] && (
-                                <div className="text-xs text-slate-500 flex flex-wrap gap-4 items-center font-medium bg-slate-50 p-3 rounded">
-                                    <div><strong className="text-slate-700">Name:</strong> {product.name || "Unnamed"}</div>
-                                    <div><strong className="text-slate-700">Method:</strong> {product.interest_method}</div>
-                                    <div><strong className="text-slate-700">Interest:</strong> {product.interest_rate}%</div>
+                                <div className="text-xs text-stone-500 flex flex-wrap gap-4 items-center font-medium bg-stone-50 p-3 rounded">
+                                    <div><strong className="text-stone-700">Name:</strong> {product.name || "Unnamed"}</div>
+                                    <div><strong className="text-stone-700">Method:</strong> {product.interest_method}</div>
+                                    <div><strong className="text-stone-700">Interest:</strong> {product.interest_rate}%</div>
                                     <div>
-                                        <strong className="text-slate-700">Fee:</strong> {product.processing_fee_type === "Percentage" ? `${product.processing_fee}%` : `KES ${product.processing_fee_fixed_amount}`}
+                                        <strong className="text-stone-700">Fee:</strong> {product.processing_fee_type === "Percentage" ? `${product.processing_fee}%` : `KES ${product.processing_fee_fixed_amount}`}
                                     </div>
-                                    <div><strong className="text-slate-700">Onboarding Only:</strong> {product.is_onboarding_only ? "Yes" : "No"}</div>
+                                    <div><strong className="text-stone-700">Onboarding Only:</strong> {product.is_onboarding_only ? "Yes" : "No"}</div>
                                 </div>
                             )}
 
@@ -198,21 +198,21 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                     <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-4">
                                         {/* Basic Info */}
                                         <div className="md:col-span-4 space-y-1.5">
-                                            <Label className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Product Name</Label>
+                                            <Label className="text-[10px] uppercase text-stone-500 tracking-wider">Product Name</Label>
                                             <Input
                                                 placeholder="e.g. Normal Loan"
                                                 value={product.name}
                                                 onChange={(e) => handleInputChange(index, "name", e.target.value)}
-                                                className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)]"
+                                                className="text-sm font-semibold"
                                             />
                                         </div>
 
                                         <div className="md:col-span-3 space-y-1.5">
-                                            <Label className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Interest Method</Label>
+                                            <Label className="text-[10px] uppercase text-stone-500 tracking-wider">Interest Method</Label>
                                             <select
                                                 value={product.interest_method}
                                                 onChange={(e) => handleInputChange(index, "interest_method", e.target.value)}
-                                                className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm transition-colors bg-white h-10 focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-medium"
+                                                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                             >
                                                 <option value="Flat">Flat-rate</option>
                                                 <option value="Reducing">Reducing Balance</option>
@@ -220,17 +220,17 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                         </div>
 
                                         <div className="md:col-span-2 space-y-1.5">
-                                            <Label className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Interest (%)</Label>
+                                            <Label className="text-[10px] uppercase text-stone-500 tracking-wider">Interest (%)</Label>
                                             <Input
                                                 type="number"
                                                 value={product.interest_rate}
                                                 onChange={(e) => handleInputChange(index, "interest_rate", parseFloat(e.target.value) || 0)}
-                                                className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)] text-emerald-600"
+                                                className="text-sm font-semibold text-emerald-600"
                                             />
                                         </div>
 
                                         <div className="md:col-span-3 space-y-1.5">
-                                            <Label className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Processing Fee Type</Label>
+                                            <Label className="text-[10px] uppercase text-stone-500 tracking-wider">Processing Fee Type</Label>
                                             <select
                                                 value={product.processing_fee_type}
                                                 disabled={product.is_onboarding_only}
@@ -239,7 +239,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                     handleInputChange(index, "processing_fee", 0);
                                                     handleInputChange(index, "processing_fee_fixed_amount", 0);
                                                 }}
-                                                className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm transition-colors bg-white h-10 focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-medium"
+                                                className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                             >
                                                 <option value="Percentage">Percentage of Principal (%)</option>
                                                 <option value="Fixed">Fixed Amount (KES)</option>
@@ -249,22 +249,22 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                         <div className="md:col-span-3 space-y-1.5">
                                             {product.processing_fee_type === "Percentage" ? (
                                                 <>
-                                                    <Label className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Processing Fee (%)</Label>
+                                                    <Label className="text-[10px] uppercase text-stone-500 tracking-wider">Processing Fee (%)</Label>
                                                     <Input
                                                         type="number"
                                                         value={product.processing_fee}
                                                         onChange={(e) => handleInputChange(index, "processing_fee", parseFloat(e.target.value) || 0)}
-                                                        className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)] text-amber-600"
+                                                        className="text-sm font-semibold text-amber-600"
                                                     />
                                                 </>
                                             ) : (
                                                 <>
-                                                    <Label className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">Processing Fee (KES)</Label>
+                                                    <Label className="text-[10px] uppercase text-stone-500 tracking-wider">Processing Fee (KES)</Label>
                                                     <Input
                                                         type="number"
                                                         value={product.processing_fee_fixed_amount}
                                                         onChange={(e) => handleInputChange(index, "processing_fee_fixed_amount", parseFloat(e.target.value) || 0)}
-                                                        className="h-10 text-sm font-semibold border-slate-200 focus:border-[var(--accent)] text-amber-600"
+                                                        className="text-sm font-semibold text-amber-600"
                                                     />
                                                 </>
                                             )}
@@ -286,7 +286,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                 className="h-4 w-4 accent-amber-600 rounded"
                                             />
                                             <div>
-                                                <Label htmlFor={`is_onboarding_only_${index}`} className="text-xs font-semibold text-amber-800 cursor-pointer">
+                                                <Label htmlFor={`is_onboarding_only_${index}`} className="text-xs text-amber-800 cursor-pointer">
                                                     Onboarding Only Product
                                                 </Label>
                                                 <p className="text-[10px] text-amber-600">Locked to Fixed processing fee type.</p>
@@ -295,15 +295,15 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                     </div>
 
                                     {/* 2. GL Mappings */}
-                                    <div className="border-t border-slate-100 pt-4">
-                                        <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Accounting Configuration (GL Links)</h4>
+                                    <div className="border-t border-stone-100 pt-4">
+                                        <h4 className="text-[10px] font-semibold text-stone-500 uppercase tracking-widest mb-3">Accounting Configuration (GL Links)</h4>
                                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                                             <div className="space-y-1">
-                                                <Label className="text-[10px] font-semibold text-slate-600">Principal Asset GL</Label>
+                                                <Label className="text-[10px] text-stone-600">Principal Asset GL</Label>
                                                 <select
                                                     value={product.gl_principal_asset}
                                                     onChange={(e) => handleInputChange(index, "gl_principal_asset", e.target.value)}
-                                                    className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-slate-50 h-9"
+                                                    className="w-full text-xs h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                                     disabled={isLoadingGL}
                                                 >
                                                     <option value="">-- Select GL --</option>
@@ -314,11 +314,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             </div>
 
                                             <div className="space-y-1">
-                                                <Label className="text-[10px] font-semibold text-slate-600">Interest Revenue GL</Label>
+                                                <Label className="text-[10px] text-stone-600">Interest Revenue GL</Label>
                                                 <select
                                                     value={product.gl_interest_revenue}
                                                     onChange={(e) => handleInputChange(index, "gl_interest_revenue", e.target.value)}
-                                                    className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-slate-50 h-9"
+                                                    className="w-full text-xs h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                                     disabled={isLoadingGL}
                                                 >
                                                     <option value="">-- Select GL --</option>
@@ -329,11 +329,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             </div>
 
                                             <div className="space-y-1">
-                                                <Label className="text-[10px] font-semibold text-slate-600">Penalty Revenue GL</Label>
+                                                <Label className="text-[10px] text-stone-600">Penalty Revenue GL</Label>
                                                 <select
                                                     value={product.gl_penalty_revenue}
                                                     onChange={(e) => handleInputChange(index, "gl_penalty_revenue", e.target.value)}
-                                                    className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-slate-50 h-9"
+                                                    className="w-full text-xs h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                                     disabled={isLoadingGL}
                                                 >
                                                     <option value="">-- Select GL --</option>
@@ -344,11 +344,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             </div>
 
                                             <div className="space-y-1">
-                                                <Label className="text-[10px] font-semibold text-slate-600">Processing Fee GL</Label>
+                                                <Label className="text-[10px] text-stone-600">Processing Fee GL</Label>
                                                 <select
                                                     value={product.gl_processing_fee_revenue}
                                                     onChange={(e) => handleInputChange(index, "gl_processing_fee_revenue", e.target.value)}
-                                                    className="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-slate-50 h-9"
+                                                    className="w-full text-xs h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                                     disabled={isLoadingGL}
                                                 >
                                                     <option value="">-- Select GL --</option>
@@ -361,30 +361,30 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                     </div>
 
                                     {/* 3. Product Rules & Limits */}
-                                    <div className="border-t border-slate-100 pt-4">
-                                        <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Product Rules & Limits (Optional)</h4>
+                                    <div className="border-t border-stone-100 pt-4">
+                                        <h4 className="text-[10px] font-semibold text-stone-500 uppercase tracking-widest mb-3">Product Rules & Limits (Optional)</h4>
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                             {/* Principal Limits */}
-                                            <div className="bg-slate-50/50 p-3 border rounded space-y-2">
-                                                <h5 className="text-[10px] font-bold text-slate-700">Principal Limit (KES)</h5>
+                                            <div className="bg-stone-50/50 p-3 border rounded space-y-2">
+                                                <h5 className="text-[10px] font-semibold text-stone-700">Principal Limit (KES)</h5>
                                                 <div className="grid grid-cols-2 gap-2">
                                                     <div>
-                                                        <Label className="text-[9px] text-slate-500">Min Principal</Label>
+                                                        <Label className="text-[9px] text-stone-500">Min Principal</Label>
                                                         <Input
                                                             type="number"
                                                             value={product.min_principal_amount}
                                                             onChange={(e) => handleInputChange(index, "min_principal_amount", e.target.value)}
-                                                            className="h-8 text-xs bg-white"
+                                                            className="h-8 text-xs"
                                                             placeholder="Min"
                                                         />
                                                     </div>
                                                     <div>
-                                                        <Label className="text-[9px] text-slate-500">Max Principal</Label>
+                                                        <Label className="text-[9px] text-stone-500">Max Principal</Label>
                                                         <Input
                                                             type="number"
                                                             value={product.max_principal_amount}
                                                             onChange={(e) => handleInputChange(index, "max_principal_amount", e.target.value)}
-                                                            className="h-8 text-xs bg-white"
+                                                            className="h-8 text-xs"
                                                             placeholder="Max"
                                                         />
                                                     </div>
@@ -392,26 +392,26 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             </div>
 
                                             {/* Term Limits */}
-                                            <div className="bg-slate-50/50 p-3 border rounded space-y-2">
-                                                <h5 className="text-[10px] font-bold text-slate-700">Term Limit (Months)</h5>
+                                            <div className="bg-stone-50/50 p-3 border rounded space-y-2">
+                                                <h5 className="text-[10px] font-semibold text-stone-700">Term Limit (Months)</h5>
                                                 <div className="grid grid-cols-2 gap-2">
                                                     <div>
-                                                        <Label className="text-[9px] text-slate-500">Min Months</Label>
+                                                        <Label className="text-[9px] text-stone-500">Min Months</Label>
                                                         <Input
                                                             type="number"
                                                             value={product.min_term_months}
                                                             onChange={(e) => handleInputChange(index, "min_term_months", e.target.value)}
-                                                            className="h-8 text-xs bg-white"
+                                                            className="h-8 text-xs"
                                                             placeholder="Min"
                                                         />
                                                     </div>
                                                     <div>
-                                                        <Label className="text-[9px] text-slate-500">Max Months</Label>
+                                                        <Label className="text-[9px] text-stone-500">Max Months</Label>
                                                         <Input
                                                             type="number"
                                                             value={product.max_term_months}
                                                             onChange={(e) => handleInputChange(index, "max_term_months", e.target.value)}
-                                                            className="h-8 text-xs bg-white"
+                                                            className="h-8 text-xs"
                                                             placeholder="Max"
                                                         />
                                                     </div>
@@ -421,7 +421,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             {/* Rules checkboxes */}
                                             <div className="space-y-2">
                                                 {/* Multiplier Rule */}
-                                                <div className="p-2 bg-slate-50/50 border rounded space-y-1.5">
+                                                <div className="p-2 bg-stone-50/50 border rounded space-y-1.5">
                                                     <div className="flex items-center gap-2">
                                                         <input
                                                             type="checkbox"
@@ -430,26 +430,26 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                             onChange={(e) => handleInputChange(index, "rule_savings_multiplier_enabled", e.target.checked)}
                                                             className="h-3.5 w-3.5"
                                                         />
-                                                        <Label htmlFor={`rule_savings_multiplier_enabled_${index}`} className="text-[10px] font-semibold cursor-pointer">
+                                                        <Label htmlFor={`rule_savings_multiplier_enabled_${index}`} className="text-[10px] cursor-pointer">
                                                             Savings Multiplier
                                                         </Label>
                                                     </div>
                                                     {product.rule_savings_multiplier_enabled && (
                                                         <div className="flex items-center gap-2 pl-5">
-                                                            <span className="text-[9px] text-slate-500">Max:</span>
+                                                            <span className="text-[9px] text-stone-500">Max:</span>
                                                             <Input
                                                                 type="number"
                                                                 step="0.1"
                                                                 value={product.max_savings_multiplier}
                                                                 onChange={(e) => handleInputChange(index, "max_savings_multiplier", parseFloat(e.target.value) || 0)}
-                                                                className="h-7 text-xs bg-white w-20"
+                                                                className="h-7 text-xs w-20"
                                                             />
                                                         </div>
                                                     )}
                                                 </div>
 
                                                 {/* First Time Rule */}
-                                                <div className="p-2 bg-slate-50/50 border rounded space-y-1.5">
+                                                <div className="p-2 bg-stone-50/50 border rounded space-y-1.5">
                                                     <div className="flex items-center gap-2">
                                                         <input
                                                             type="checkbox"
@@ -458,28 +458,28 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                             onChange={(e) => handleInputChange(index, "rule_first_time_applicant_enabled", e.target.checked)}
                                                             className="h-3.5 w-3.5"
                                                         />
-                                                        <Label htmlFor={`rule_first_time_applicant_enabled_${index}`} className="text-[10px] font-semibold cursor-pointer">
+                                                        <Label htmlFor={`rule_first_time_applicant_enabled_${index}`} className="text-[10px] cursor-pointer">
                                                             First-Time Applicant
                                                         </Label>
                                                     </div>
                                                     {product.rule_first_time_applicant_enabled && (
                                                         <div className="grid grid-cols-2 gap-2 pl-5">
                                                             <div>
-                                                                <span className="text-[8px] text-slate-500">Max Savings %</span>
+                                                                <span className="text-[8px] text-stone-500">Max Savings %</span>
                                                                 <Input
                                                                     type="number"
                                                                     value={product.first_time_max_savings_percent}
                                                                     onChange={(e) => handleInputChange(index, "first_time_max_savings_percent", parseFloat(e.target.value) || 0)}
-                                                                    className="h-7 text-xs bg-white"
+                                                                    className="h-7 text-xs"
                                                                 />
                                                             </div>
                                                             <div>
-                                                                <span className="text-[8px] text-slate-500">Max Principal</span>
+                                                                <span className="text-[8px] text-stone-500">Max Principal</span>
                                                                 <Input
                                                                     type="number"
                                                                     value={product.first_time_max_principal}
                                                                     onChange={(e) => handleInputChange(index, "first_time_max_principal", parseFloat(e.target.value) || 0)}
-                                                                    className="h-7 text-xs bg-white"
+                                                                    className="h-7 text-xs"
                                                                 />
                                                             </div>
                                                         </div>
@@ -498,7 +498,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                             type="button"
                             variant="outline"
                             onClick={addProduct}
-                            className="w-full border-dashed border-2 border-slate-200 text-slate-400 hover:text-[var(--accent)] hover:border-[var(--accent)] hover:bg-slate-50 flex items-center justify-center gap-2 py-6 text-sm font-semibold transition-all rounded-[1.5rem]"
+                            className="w-full border-dashed border-2 text-stone-400 hover:text-[var(--accent)] hover:border-[var(--accent)] flex items-center justify-center gap-2 text-sm rounded-[1.5rem]"
                         >
                             <Plus className="w-5 h-5" /> Add Another Loan Scheme
                         </Button>
@@ -506,9 +506,9 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                 </div>
 
                 <div className="flex justify-end pt-4">
-                    <Button
+                    <Button variant="outline"
                         type="submit"
-                        className="bg-[var(--accent)] hover:bg-slate-800 text-white px-5 flex items-center gap-2 font-semibold rounded shadow-xl shadow-slate-200 text-lg"
+                        className="hover:bg-stone-800 flex items-center gap-2 shadow-stone-200"
                         disabled={loading || isLoadingGL}
                     >
                         {loading ? "Registering Batch..." : <><Save className="w-5 h-5 mr-1" /> Commit Schemes</>}

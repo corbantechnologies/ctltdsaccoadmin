@@ -64,20 +64,20 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-black">
+                <Label htmlFor="name">
                   Name
                 </Label>
                 <Field
                   as={Input}
                   id="name"
                   name="name"
-                  className="border-black "
+                  className="border-stone-300 "
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount
                 </Label>
                 <Field
@@ -85,13 +85,13 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black "
+                  className="border-stone-300 "
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="gl_account" className="text-black">
+                <Label htmlFor="gl_account">
                   GL Account
                 </Label>
                 <Select
@@ -99,7 +99,7 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                   onValueChange={(value) => setFieldValue("gl_account", value)}
                   disabled={isLoadingGL}
                 >
-                  <SelectTrigger className="border-black w-full">
+                  <SelectTrigger className="w-full">
                     <SelectValue
                       placeholder={
                         isLoadingGL ? "Loading..." : "Select GL Account"
@@ -124,7 +124,7 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                     setFieldValue("is_everyone", checked)
                   }
                 />
-                <Label htmlFor="is_everyone" className="text-black">
+                <Label htmlFor="is_everyone">
                   Is it for everyone?
                 </Label>
               </div>
@@ -137,7 +137,7 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                     setFieldValue("can_exceed_limit", checked)
                   }
                 />
-                <Label htmlFor="can_exceed_limit" className="text-black">
+                <Label htmlFor="can_exceed_limit">
                   Can exceed amount limit?
                 </Label>
               </div>
@@ -150,7 +150,7 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                     setFieldValue("is_active", checked)
                   }
                 />
-                <Label htmlFor="is_active" className="text-black">
+                <Label htmlFor="is_active">
                   Is Active?
                 </Label>
               </div>
@@ -160,13 +160,11 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100"
                 >
                   Cancel
                 </Button>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                   disabled={loading || isLoadingGL}
                 >
                   {loading ? "Creating..." : "Create"}

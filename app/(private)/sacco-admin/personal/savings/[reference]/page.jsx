@@ -161,31 +161,31 @@ function SavingsDetail() {
   };
 
 const PersonalSavingDetailSkeleton = () => (
-  <div className="mx-auto p-4 sm:p-6 space-y-6 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
+  <div className="w-full space-y-6 animate-pulse">
+    <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-64 bg-slate-200 rounded" />
-        <div className="h-4 w-40 bg-slate-200 rounded" />
+        <div className="h-6 w-64 bg-stone-200 rounded" />
+        <div className="h-4 w-40 bg-stone-200 rounded" />
       </div>
-      <div className="h-10 w-32 bg-slate-200 rounded" />
+      <div className="h-10 w-32 bg-stone-200 rounded" />
     </div>
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <div className="h-24 bg-slate-200 rounded-lg" />
-          <div className="h-24 bg-slate-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
+          <div className="h-24 bg-stone-200 rounded-lg" />
         </div>
-        <div className="h-96 bg-slate-200 rounded-lg" />
+        <div className="h-96 bg-stone-200 rounded-lg" />
       </div>
-      <div className="h-96 bg-slate-200 rounded-lg" />
+      <div className="h-96 bg-stone-200 rounded-lg" />
     </div>
   </div>
 );
 
   if (isLoadingSaving || isLoadingMember) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="w-full">
         <PersonalSavingDetailSkeleton />
       </div>
     );
@@ -198,8 +198,8 @@ const PersonalSavingDetailSkeleton = () => (
     );
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <div className="mx-auto p-4 sm:p-6  space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         {/* Breadcrumb */}
         <Breadcrumb>
           <BreadcrumbList>
@@ -217,7 +217,7 @@ const PersonalSavingDetailSkeleton = () => (
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-xl font-semibold text-gray-900">
+              <h1 className="text-xl font-semibold text-stone-900">
                 {saving.account_type}
               </h1>
               <Badge
@@ -251,7 +251,7 @@ const PersonalSavingDetailSkeleton = () => (
         </div>
 
         {/* Tabs */}
-        <div className="flex space-x-1 rounded bg-gray-200 p-1 w-fit">
+        <div className="flex space-x-1 rounded bg-stone-200 p-1 w-fit">
           {["overview", "transactions"].map((tab) => (
             <button
               key={tab}
@@ -259,8 +259,8 @@ const PersonalSavingDetailSkeleton = () => (
               className={`
                                 w-full rounded py-2.5 px-6 text-sm font-medium leading-5 ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2
                                 ${activeTab === tab
-                  ? "bg-white text-[var(--primary)] shadow"
-                  : "text-gray-600 hover:bg-white/[0.12] hover:text-gray-800"
+                  ? "bg-white text-[var(--primary)] shadow-sm"
+                  : "text-stone-600 hover:bg-white/[0.12] hover:text-stone-800"
                 }
                             `}
             >
@@ -344,7 +344,7 @@ const PersonalSavingDetailSkeleton = () => (
                 </div>
                 <div className="flex gap-2">
                   <select
-                    className="h-9 w-[150px] rounded border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="h-9 w-[150px] px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                     value={monthFilter}
                     onChange={(e) => setMonthFilter(e.target.value)}
                   >
@@ -364,7 +364,7 @@ const PersonalSavingDetailSkeleton = () => (
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
-                      <TableRow className="bg-gray-50">
+                      <TableRow className="bg-stone-50">
                         <TableHead>Date</TableHead>
                         <TableHead>Type</TableHead>
                         <TableHead>Amount</TableHead>

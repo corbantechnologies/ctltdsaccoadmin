@@ -18,12 +18,12 @@ function SavingsPage() {
     const { data: member, isLoading, isError } = useFetchMember();
 
 const PersonalSavingsSkeleton = () => (
-  <div className="w-full px-4 sm:px-6 py-6 space-y-6 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
-    <div className="h-6 w-32 bg-slate-200 rounded" />
+  <div className="w-full space-y-6 animate-pulse">
+    <div className="h-4 w-48 bg-stone-200 rounded" />
+    <div className="h-6 w-32 bg-stone-200 rounded" />
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {[...Array(3)].map((_, i) => (
-        <div key={i} className="h-56 bg-slate-200 rounded-lg" />
+        <div key={i} className="h-56 bg-stone-200 rounded-lg" />
       ))}
     </div>
   </div>
@@ -31,7 +31,7 @@ const PersonalSavingsSkeleton = () => (
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-gray-50/50">
+            <div className="w-full">
                 <PersonalSavingsSkeleton />
             </div>
         );
@@ -41,8 +41,8 @@ const PersonalSavingsSkeleton = () => (
     const savingsList = member?.savings || [];
 
     return (
-        <div className="min-h-screen bg-gray-50/50">
-            <div className="w-full px-4 sm:px-6 py-6 space-y-6">
+        <div className="w-full">
+            <div className="w-full space-y-6">
                 <Breadcrumb>
                     <BreadcrumbList>
                         <BreadcrumbItem>
@@ -54,7 +54,7 @@ const PersonalSavingsSkeleton = () => (
                 </Breadcrumb>
 
                 <div className="flex items-center justify-between">
-                    <h1 className="text-xl font-semibold text-gray-900">My Savings</h1>
+                    <h1 className="text-xl font-semibold text-stone-900">My Savings</h1>
                 </div>
 
                 {savingsList.length === 0 ? (

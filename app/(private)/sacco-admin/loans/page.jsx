@@ -45,9 +45,9 @@ const TableSkeleton = ({ rows = 5, cols = 8 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -174,7 +174,7 @@ export default function LoansManagementPage() {
                 return "bg-green-100 text-green-800 border-green-200";
             case "Closed":
             case "Paid":
-                return "bg-slate-100 text-slate-700 border-slate-200";
+                return "bg-stone-100 text-stone-700 border-stone-200";
             case "In Arrears":
             case "Defaulted":
             case "Written Off":
@@ -185,7 +185,7 @@ export default function LoansManagementPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-4 pb-16">
+        <div className="w-full space-y-4">
             {/* Header Section */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div className="flex items-center gap-3">
@@ -193,16 +193,16 @@ export default function LoansManagementPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.back()}
-                        className="rounded-lg hover:bg-white border shadow-sm h-9 w-9 shrink-0"
+                        className="hover:bg-white border h-9 w-9 shrink-0"
                         aria-label="Go back"
                     >
                         <ArrowLeft className="w-4 h-4" />
                     </Button>
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+                        <h1 className="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
                             <HandCoins className="w-5 h-5 text-[var(--accent)]" /> Loans Portfolio
                         </h1>
-                        <p className="text-slate-500 text-xs">
+                        <p className="text-stone-500 text-xs">
                             Loan accounts, balances and disbursements, newest first.
                         </p>
                     </div>
@@ -231,13 +231,13 @@ export default function LoansManagementPage() {
 
             <div className="space-y-3">
                     {/* Filter & Search Bar */}
-                    <div className="bg-white rounded-lg p-3 border border-slate-200 space-y-2.5">
+                    <div className="bg-white rounded-lg p-3 border border-stone-200 space-y-2.5">
                         <div className="flex flex-col md:flex-row gap-2 md:items-center">
                             <div className="flex-1 relative w-full">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400" />
                                 <Input
                                     placeholder="Search by member, account number or product..."
-                                    className="pl-9 h-8 rounded-md border-slate-200 text-xs"
+                                    className="pl-9 h-8 text-xs"
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
@@ -246,7 +246,7 @@ export default function LoansManagementPage() {
                                 <select
                                     value={productFilter}
                                     onChange={(e) => setProductFilter(e.target.value)}
-                                    className="h-8 px-2 rounded-md text-xs border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                    className="h-8 text-xs px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                 >
                                     <option value="all">All Products</option>
                                     {productOptions.map(p => (
@@ -270,8 +270,8 @@ export default function LoansManagementPage() {
                                     onClick={() => setStatusFilter(tab.value)}
                                     className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap ${
                                         statusFilter === tab.value
-                                            ? "bg-slate-900 text-white"
-                                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                                            ? "bg-stone-900 text-white"
+                                            : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                                     }`}
                                 >
                                     {tab.label}
@@ -281,12 +281,12 @@ export default function LoansManagementPage() {
                     </div>
 
                     {/* Desktop & Tablet Table View */}
-                    <div className="border border-slate-200 rounded-lg overflow-hidden bg-white hidden md:block">
-                        <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200">
-                            <p className="text-sm font-semibold text-slate-900">
-                                Loan Accounts <span className="text-slate-400 font-normal">({filteredLoans.length})</span>
+                    <div className="border border-stone-200 rounded-lg overflow-hidden bg-white hidden md:block">
+                        <div className="flex items-center justify-between px-4 py-2.5 border-b border-stone-200">
+                            <p className="text-sm font-semibold text-stone-900">
+                                Loan Accounts <span className="text-stone-400 font-normal">({filteredLoans.length})</span>
                             </p>
-                            <p className="text-[11px] text-slate-400">Open a loan to see its schedule or record repayments.</p>
+                            <p className="text-[11px] text-stone-400">Open a loan to see its schedule or record repayments.</p>
                         </div>
                             <div className="overflow-x-auto w-full">
                                 <Table className="min-w-[900px]">
@@ -317,30 +317,30 @@ export default function LoansManagementPage() {
                                                     className="cursor-pointer"
                                                     onClick={() => router.push(`/sacco-admin/members/${loan.member}/${loan.reference}`)}
                                                 >
-                                                    <TableCell className="text-slate-600 tabular-nums">
+                                                    <TableCell className="text-stone-600 tabular-nums">
                                                         {formatDay(loanDate(loan))}
                                                     </TableCell>
                                                     <TableCell>
                                                         <div className="flex flex-col leading-tight">
-                                                            <span className="font-medium text-slate-900">
+                                                            <span className="font-medium text-stone-900">
                                                                 {loan.member_name || loan.member}
                                                             </span>
-                                                            <span className="font-mono text-[10px] text-slate-400">
+                                                            <span className="font-mono text-[10px] text-stone-400">
                                                                 {loan.account_number}
                                                             </span>
                                                         </div>
                                                     </TableCell>
-                                                    <TableCell className="text-slate-700">{loan.product}</TableCell>
-                                                    <TableCell className="text-right tabular-nums text-slate-800">
+                                                    <TableCell className="text-stone-700">{loan.product}</TableCell>
+                                                    <TableCell className="text-right tabular-nums text-stone-800">
                                                         {formatCurrency(loan.principal)}
                                                     </TableCell>
-                                                    <TableCell className="text-right tabular-nums text-slate-600">
+                                                    <TableCell className="text-right tabular-nums text-stone-600">
                                                         {formatCurrency(loan.total_interest_accrued)}
                                                     </TableCell>
-                                                    <TableCell className="text-right tabular-nums text-slate-600">
+                                                    <TableCell className="text-right tabular-nums text-stone-600">
                                                         {formatCurrency(loan.processing_fee)}
                                                     </TableCell>
-                                                    <TableCell className="text-right tabular-nums font-semibold text-slate-900">
+                                                    <TableCell className="text-right tabular-nums font-semibold text-stone-900">
                                                         {formatCurrency(loan.outstanding_balance)}
                                                     </TableCell>
                                                     <TableCell>
@@ -364,7 +364,7 @@ export default function LoansManagementPage() {
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={9} className="text-center py-12 text-slate-400">
+                                                <TableCell colSpan={9} className="text-center py-12 text-stone-400">
                                                     No loan accounts match your search or filters.
                                                 </TableCell>
                                             </TableRow>
@@ -385,13 +385,13 @@ export default function LoansManagementPage() {
                                     href={`/sacco-admin/members/${loan.member}/${loan.reference}`}
                                     className="block"
                                 >
-                                    <Card className="border border-slate-200 shadow-sm bg-white p-4 active:bg-slate-50 transition-colors">
+                                    <Card className="border border-stone-200 shadow-sm bg-white p-4 active:bg-stone-50 transition-colors">
                                         <div className="flex justify-between items-start mb-2">
                                             <div>
-                                                <p className="font-bold text-sm text-slate-900">
+                                                <p className="font-semibold text-sm text-stone-900">
                                                     {loan.member_name || loan.member}
                                                 </p>
-                                                <p className="font-mono text-xs text-slate-500">
+                                                <p className="font-mono text-xs text-stone-500">
                                                     {loan.account_number} • {loan.product} • {formatDay(loanDate(loan))}
                                                 </p>
                                             </div>
@@ -401,18 +401,18 @@ export default function LoansManagementPage() {
                                             <ArrearsBadge loan={loan} />
                                         </div>
 
-                                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
+                                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-xs">
                                             <div>
-                                                <span className="text-slate-400 block text-[10px] uppercase">Principal</span>
-                                                <span className="font-semibold text-slate-800">{formatCurrency(loan.principal)}</span>
+                                                <span className="text-stone-400 block text-[10px] uppercase">Principal</span>
+                                                <span className="font-semibold text-stone-800">{formatCurrency(loan.principal)}</span>
                                             </div>
                                             <div className="text-right">
-                                                <span className="text-slate-400 block text-[10px] uppercase">Balance</span>
-                                                <span className="font-bold text-slate-900">{formatCurrency(loan.outstanding_balance)}</span>
+                                                <span className="text-stone-400 block text-[10px] uppercase">Balance</span>
+                                                <span className="font-semibold text-stone-900">{formatCurrency(loan.outstanding_balance)}</span>
                                             </div>
                                         </div>
 
-                                        <div className="mt-3 flex items-center justify-between text-xs text-primary font-medium pt-2 border-t border-slate-50">
+                                        <div className="mt-3 flex items-center justify-between text-xs text-primary font-medium pt-2 border-t border-stone-50">
                                             <span>Manage Loan Account</span>
                                             <ChevronRight className="h-4 w-4" />
                                         </div>
@@ -420,7 +420,7 @@ export default function LoansManagementPage() {
                                 </Link>
                             ))
                         ) : (
-                            <div className="text-center py-12 bg-white rounded-xl border border-slate-200 text-slate-400 text-sm">
+                            <div className="text-center py-12 bg-white rounded-lg border border-stone-200 text-stone-400 text-sm">
                                 No loan accounts found.
                             </div>
                         )}

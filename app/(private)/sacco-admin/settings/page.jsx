@@ -35,14 +35,14 @@ import NextOfKinFormDialog from "@/forms/nextofkin/NextOfKinFormDialog";
 
 const SettingsSkeleton = () => (
   <div className="mx-auto p-4 space-y-8 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
-    <div className="h-40 bg-slate-200 rounded-lg" />
+    <div className="h-4 w-48 bg-stone-200 rounded" />
+    <div className="h-40 bg-stone-200 rounded-lg" />
     <div className="grid lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-8">
-        <div className="h-64 bg-slate-200 rounded-lg" />
-        <div className="h-48 bg-slate-200 rounded-lg" />
+        <div className="h-64 bg-stone-200 rounded-lg" />
+        <div className="h-48 bg-stone-200 rounded-lg" />
       </div>
-      <div className="h-64 bg-slate-200 rounded-lg" />
+      <div className="h-64 bg-stone-200 rounded-lg" />
     </div>
   </div>
 );
@@ -95,7 +95,7 @@ function AccountSettings() {
 
   if (isLoadingMember) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="w-full">
         <SettingsSkeleton />
       </div>
     );
@@ -106,7 +106,7 @@ function AccountSettings() {
     member?.employment_type || member?.employer || member?.job_title;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="w-full">
       <div className="mx-auto p-4 space-y-8">
         <Breadcrumb>
           <BreadcrumbList>
@@ -150,7 +150,7 @@ function AccountSettings() {
                   <Button
                     onClick={() => setUpdateModal(true)}
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-white px-8 w-full sm:w-auto"
+                    className="w-full sm:w-auto"
                   >
                     Update Account
                   </Button>
@@ -158,7 +158,7 @@ function AccountSettings() {
                     onClick={() => setPasswordModal(true)}
                     size="sm"
                     variant="destructive"
-                    className="px-8 w-full sm:w-auto"
+                    className="w-full sm:w-auto"
                   >
                     Change Password
                   </Button>
@@ -170,7 +170,7 @@ function AccountSettings() {
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <User className="h-6 w-6 text-primary" />
@@ -189,7 +189,7 @@ function AccountSettings() {
 
             {/* Only show Employment Details if data exists */}
             {hasEmploymentData && (
-              <Card className="shadow-md">
+              <Card className="shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-xl">
                     <Building className="h-6 w-6 text-primary" />
@@ -205,7 +205,7 @@ function AccountSettings() {
             )}
 
             {/* Savings Accounts */}
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Wallet className="h-6 w-6 text-primary" />
@@ -231,7 +231,7 @@ function AccountSettings() {
             </Card>
 
             {/* Loan Accounts */}
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <CreditCard className="h-6 w-6 text-primary" />
@@ -257,7 +257,7 @@ function AccountSettings() {
             </Card>
 
             {/* Next of Kin */}
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <User className="h-6 w-6 text-primary" />
@@ -276,7 +276,7 @@ function AccountSettings() {
                     <Button
                       onClick={() => setNextOfKinModal(true)}
                       size="sm"
-                      className="bg-primary hover:bg-primary/90 text-white whitespace-nowrap"
+                      className="whitespace-nowrap"
                     >
                       Add New ({remainingPercentage}% left)
                     </Button>
@@ -328,7 +328,7 @@ function AccountSettings() {
           </div>
 
           <div className="space-y-8">
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Shield className="h-5 w-5 text-primary" />
@@ -342,7 +342,7 @@ function AccountSettings() {
               </CardContent>
             </Card>
 
-            <Card className="shadow-md">
+            <Card className="shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <Clock className="h-5 w-5 text-primary" />

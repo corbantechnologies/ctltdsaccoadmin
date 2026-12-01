@@ -96,17 +96,17 @@ export default function LoanPaymentProcessing() {
 const PaymentSkeleton = () => (
   <div className="w-full max-w-md shadow-lg bg-white rounded-lg p-6 space-y-4 animate-pulse">
     <div className="flex items-center space-x-2">
-      <div className="h-8 w-8 bg-slate-200 rounded" />
-      <div className="h-6 w-48 bg-slate-200 rounded" />
+      <div className="h-8 w-8 bg-stone-200 rounded" />
+      <div className="h-6 w-48 bg-stone-200 rounded" />
     </div>
-    <div className="h-4 w-full bg-slate-200 rounded" />
-    <div className="h-10 w-full bg-slate-200 rounded mt-6" />
+    <div className="h-4 w-full bg-stone-200 rounded" />
+    <div className="h-10 w-full bg-stone-200 rounded mt-6" />
   </div>
 );
 
     if (isLoadingLoanPayment && !isPolling) {
         return (
-            <div className="min-h-screen bg-gray-50/50 p-4 sm:p-8 flex items-center justify-center">
+            <div className="min-h-screen bg-stone-50/50 p-4 sm:p-8 flex items-center justify-center">
                 <PaymentSkeleton />
             </div>
         );
@@ -124,7 +124,7 @@ const PaymentSkeleton = () => (
     });
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 sm:p-8 flex items-center justify-center">
+        <div className="min-h-screen bg-stone-50/50 p-4 sm:p-8 flex items-center justify-center">
             <Card className="w-full max-w-md shadow-lg">
                 <CardHeader className="space-y-1">
                     <div className="flex items-center space-x-2 mb-2">
@@ -147,7 +147,7 @@ const PaymentSkeleton = () => (
                 </CardHeader>
                 <CardContent className="space-y-6">
                     {/* Deposit Details Summary */}
-                    <div className="bg-gray-50 p-4 rounded space-y-3 border">
+                    <div className="bg-stone-50 p-4 rounded space-y-3 border">
                         <div className="flex justify-between items-center text-sm">
                             <span className="text-muted-foreground">Amount</span>
                             <span className="font-semibold text-lg">
@@ -254,7 +254,7 @@ const PaymentSkeleton = () => (
                                     <Button
                                         type="submit"
                                         disabled={loading}
-                                        className="w-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] h-12 text-lg"
+                                        className="w-full bg-[var(--primary)] hover:bg-[var(--primary-hover)]"
                                     >
                                         {loading ? (
                                             <>
@@ -273,14 +273,14 @@ const PaymentSkeleton = () => (
                     {isPolling && (
                         <div className="flex flex-col items-center justify-center py-6 space-y-4">
                             <Loader2 className="h-12 w-12 text-[var(--primary)] animate-spin" />
-                            <p className="text-sm text-gray-500 text-center px-4">
+                            <p className="text-sm text-stone-500 text-center px-4">
                                 Waiting for M-Pesa confirmation. This usually takes 10-20
                                 seconds after you enter your PIN.
                             </p>
                         </div>
                     )}
                 </CardContent>
-                <CardFooter className="flex justify-center border-t p-4 bg-gray-50 rounded-b">
+                <CardFooter className="flex justify-center border-t p-4 bg-stone-50 rounded-b">
                     <p className="text-xs text-muted-foreground text-center">
                         A prompt will be sent to your phone. Enter your M-Pesa PIN to
                         authorize the transaction.

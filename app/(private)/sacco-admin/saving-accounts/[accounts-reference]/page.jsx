@@ -43,21 +43,21 @@ import {
 } from "@/components/ui/table";
 
 const SavingAccountDetailSkeleton = () => (
-  <div className="mx-auto p-4 sm:p-6 space-y-6 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
+  <div className="w-full space-y-6 animate-pulse">
+    <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-64 bg-slate-200 rounded" />
-        <div className="h-4 w-40 bg-slate-200 rounded" />
+        <div className="h-6 w-64 bg-stone-200 rounded" />
+        <div className="h-4 w-40 bg-stone-200 rounded" />
       </div>
     </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div className="h-24 bg-slate-200 rounded-lg" />
-      <div className="h-24 bg-slate-200 rounded-lg" />
-      <div className="h-24 bg-slate-200 rounded-lg" />
-      <div className="h-24 bg-slate-200 rounded-lg" />
+      <div className="h-24 bg-stone-200 rounded-lg" />
+      <div className="h-24 bg-stone-200 rounded-lg" />
+      <div className="h-24 bg-stone-200 rounded-lg" />
+      <div className="h-24 bg-stone-200 rounded-lg" />
     </div>
-    <div className="h-96 bg-slate-200 rounded-lg" />
+    <div className="h-96 bg-stone-200 rounded-lg" />
   </div>
 );
 
@@ -104,17 +104,17 @@ export default function SavingAccountReferencePage() {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-gray-50/50">
+            <div className="w-full">
                 <SavingAccountDetailSkeleton />
             </div>
         );
     }
-    if (!account) return <div className="p-8 text-center text-slate-500">Account not found.</div>;
+    if (!account) return <div className="p-8 text-center text-stone-500">Account not found.</div>;
 
     const deposits = account?.deposits || [];
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -122,20 +122,20 @@ export default function SavingAccountReferencePage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.back()}
-                        className="rounded hover:bg-white border"
+                        className="hover:bg-white border"
                     >
-                        <ArrowLeft className="w-5 h-5 text-slate-500" />
+                        <ArrowLeft className="w-5 h-5 text-stone-500" />
                     </Button>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+                            <h1 className="text-xl font-semibold tracking-tight text-stone-900">
                                 Account Reference
                             </h1>
                             <span className="bg-emerald-100 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 rounded uppercase tracking-wider">
                                 {account.is_active ? "Active" : "Inactive"}
                             </span>
                         </div>
-                        <p className="text-slate-500 text-sm font-medium">
+                        <p className="text-stone-500 text-sm font-medium">
                             Viewing transaction history and master record for <span className="text-[var(--accent)] font-semibold">{account.account_number}</span>
                         </p>
                     </div>
@@ -144,7 +144,7 @@ export default function SavingAccountReferencePage() {
                 <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                     <Button
                         onClick={() => setIsDepositModalOpen(true)}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 h-10 shadow-sm gap-1.5 w-full sm:w-auto"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5 w-full sm:w-auto"
                     >
                         <TrendingUp className="w-4 h-4" /> Log Deposit
                     </Button>
@@ -152,7 +152,7 @@ export default function SavingAccountReferencePage() {
                         <Button
                             onClick={() => setIsWithdrawModalOpen(true)}
                             variant="outline"
-                            className="border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold px-4 h-10 shadow-sm gap-1.5 w-full sm:w-auto"
+                            className="border-rose-300 text-rose-700 hover:bg-rose-50 text-xs gap-1.5 w-full sm:w-auto"
                         >
                             <TrendingDown className="w-4 h-4" /> Record Withdrawal
                         </Button>
@@ -169,8 +169,8 @@ export default function SavingAccountReferencePage() {
                                 <Wallet className="w-6 h-6 text-[var(--accent)]" />
                             </div>
                             <div>
-                                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Current Balance</p>
-                                <p className="text-xl font-semibold text-slate-900 font-mono tracking-tighter">
+                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Current Balance</p>
+                                <p className="text-xl font-semibold text-stone-900 font-mono tracking-tighter">
                                     {formatCurrency(account.balance || 0)}
                                 </p>
                             </div>
@@ -185,10 +185,10 @@ export default function SavingAccountReferencePage() {
                                 <User className="w-6 h-6 text-emerald-600" />
                             </div>
                             <div>
-                                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Member Owner</p>
+                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Member Owner</p>
                                 <Link 
                                     href={`/sacco-admin/members/${account.member}`}
-                                    className="text-sm font-semibold text-slate-900 uppercase tracking-tight truncate max-w-[150px] hover:text-[var(--accent)] hover:underline block"
+                                    className="text-sm font-semibold text-stone-900 uppercase tracking-tight truncate max-w-[150px] hover:text-[var(--accent)] hover:underline block"
                                 >
                                     {account.member_name}
                                 </Link>
@@ -204,8 +204,8 @@ export default function SavingAccountReferencePage() {
                                 <PiggyBank className="w-6 h-6 text-purple-600" />
                             </div>
                             <div>
-                                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Product Type</p>
-                                <p className="text-sm font-semibold text-slate-900 line-clamp-1">
+                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Product Type</p>
+                                <p className="text-sm font-semibold text-stone-900 line-clamp-1">
                                     {account.account_type}
                                 </p>
                             </div>
@@ -220,8 +220,8 @@ export default function SavingAccountReferencePage() {
                                 <Calendar className="w-6 h-6 text-orange-600" />
                             </div>
                             <div>
-                                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Created On</p>
-                                <p className="text-sm font-semibold text-slate-900 tracking-tight">
+                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Created On</p>
+                                <p className="text-sm font-semibold text-stone-900 tracking-tight">
                                     {new Date(account.created_at).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' })}
                                 </p>
                             </div>
@@ -244,13 +244,13 @@ export default function SavingAccountReferencePage() {
                     <div className="overflow-x-auto w-full">
                         <Table className="min-w-[800px]">
                             <TableHeader>
-                                <TableRow className="bg-slate-50/50">
-                                    <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Reference</TableHead>
-                                    <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Date</TableHead>
-                                    <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Type</TableHead>
-                                    <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Payment Method</TableHead>
-                                    <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Amount</TableHead>
-                                    <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Actions</TableHead>
+                                <TableRow className="bg-stone-50/50">
+                                    <TableHead className="text-xs text-stone-500">Reference</TableHead>
+                                    <TableHead className="text-xs text-stone-500">Date</TableHead>
+                                    <TableHead className="text-xs text-stone-500">Type</TableHead>
+                                    <TableHead className="text-xs text-stone-500">Payment Method</TableHead>
+                                    <TableHead className="text-xs text-stone-500 text-right">Amount</TableHead>
+                                    <TableHead className="text-xs text-stone-500 text-right">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -260,19 +260,19 @@ export default function SavingAccountReferencePage() {
                                         .map((dep, index) => {
                                             const displayDate = dep.transaction_date || dep.created_at;
                                             return (
-                                                <TableRow key={dep.reference || index} className="hover:bg-slate-50 transition-colors border-b border-slate-50">
+                                                <TableRow key={dep.reference || index} className="hover:bg-stone-50 transition-colors border-b border-stone-50">
                                                     <TableCell className="">
                                                         <div className="flex flex-col">
                                                             <span className="text-xs font-semibold text-[var(--accent)] font-mono">{dep.identity || dep.reference}</span>
-                                                            <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-tighter">System ID</span>
+                                                            <span className="text-[10px] text-stone-400 font-semibold uppercase tracking-tighter">System ID</span>
                                                         </div>
                                                     </TableCell>
                                                     <TableCell className="">
                                                         <div className="flex flex-col">
-                                                            <span className="text-xs font-semibold text-slate-700">
+                                                            <span className="text-xs font-semibold text-stone-700">
                                                                 {new Date(displayDate).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' })}
                                                             </span>
-                                                            <span className="text-[10px] text-slate-400 font-medium">
+                                                            <span className="text-[10px] text-stone-400 font-medium">
                                                                 {dep.transaction_date ? "Transaction Date" : (dep.created_at ? new Date(dep.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "")}
                                                             </span>
                                                         </div>
@@ -280,11 +280,11 @@ export default function SavingAccountReferencePage() {
                                             <TableCell className="">
                                                 <div className="flex items-center gap-1.5">
                                                     <ArrowDownLeft className="w-3.5 h-3.5 text-emerald-500" />
-                                                    <span className="text-xs font-semibold text-slate-600 uppercase tracking-tight">{dep.deposit_type}</span>
+                                                    <span className="text-xs font-semibold text-stone-600 uppercase tracking-tight">{dep.deposit_type}</span>
                                                 </div>
                                             </TableCell>
-                                            <TableCell className="text-xs font-medium text-slate-600">
-                                                <span className="bg-slate-100 px-2 py-0.5 rounded text-[10px] font-semibold uppercase">
+                                            <TableCell className="text-xs font-medium text-stone-600">
+                                                <span className="bg-stone-100 px-2 py-0.5 rounded text-[10px] font-semibold uppercase">
                                                     {dep.payment_method}
                                                 </span>
                                             </TableCell>
@@ -304,7 +304,7 @@ export default function SavingAccountReferencePage() {
                                                             variant="ghost" 
                                                             size="sm" 
                                                             onClick={() => handleEditClick(dep)}
-                                                            className="text-[var(--accent)] hover:text-[var(--accent)]/80 hover:bg-[var(--accent)]/10 text-xs h-8"
+                                                            className="text-[var(--accent)] hover:text-[var(--accent)]/80 text-xs h-8"
                                                         >
                                                             <Edit className="h-3.5 w-3.5 mr-1" />
                                                             Edit Date
@@ -330,7 +330,7 @@ export default function SavingAccountReferencePage() {
                                 })
                                 ) : (
                                     <TableRow>
-                                        <TableCell colSpan={6} className="text-center h-48 text-slate-400 font-medium italic">
+                                        <TableCell colSpan={6} className="text-center h-48 text-stone-400 font-medium italic">
                                             No deposits or transactions recorded for this account.
                                         </TableCell>
                                     </TableRow>
@@ -364,7 +364,7 @@ export default function SavingAccountReferencePage() {
                             id="newDate"
                             value={newDate}
                             onChange={(e) => setNewDate(e.target.value)}
-                            className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)] transition-colors"
+                            className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                         />
                         <p className="text-xs text-muted-foreground mt-2">
                             Note: Updating this date will automatically update the General Ledger posting date.
@@ -374,7 +374,7 @@ export default function SavingAccountReferencePage() {
                         <Button variant="outline" onClick={() => setIsEditDialogOpen(false)} disabled={updateDepositMutation.isPending}>
                             Cancel
                         </Button>
-                        <Button onClick={handleUpdateDate} disabled={updateDepositMutation.isPending || !newDate} className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white">
+                        <Button variant="outline" onClick={handleUpdateDate} disabled={updateDepositMutation.isPending || !newDate}>
                             {updateDepositMutation.isPending ? "Updating..." : "Save Changes"}
                         </Button>
                     </DialogFooter>

@@ -38,7 +38,7 @@ function FeeAccountSelect({ value, onChange, accounts, disabled }) {
           aria-expanded={open}
           disabled={disabled}
           className={cn(
-            "w-full justify-between font-normal h-9 text-sm border-slate-200 hover:bg-white focus:ring-1 focus:ring-[var(--accent)] truncate",
+            "w-full justify-between font-normal h-9 text-sm border-stone-200 hover:bg-white focus:ring-1 focus:ring-[var(--accent)] truncate",
             !value && "text-muted-foreground"
           )}
         >
@@ -162,8 +162,8 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
         <div className="space-y-6">
             <div className="flex items-center justify-between pb-2">
                 <div>
-                    <h2 className="text-xl font-bold text-slate-900">Manual Collection Batch</h2>
-                    <p className="text-sm text-slate-500">Record multiple member fee payments across different categories.</p>
+                    <h2 className="text-xl font-semibold text-stone-900">Manual Collection Batch</h2>
+                    <p className="text-sm text-stone-500">Record multiple member fee payments across different categories.</p>
                 </div>
                 <Button 
                     variant="outline" 
@@ -178,9 +178,9 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 gap-4">
                     {payments.map((pay, index) => (
-                        <div key={index} className="p-4 border border-slate-100 rounded bg-white shadow-sm hover:shadow-md transition-shadow relative group">
+                        <div key={index} className="p-4 border border-stone-100 rounded bg-white shadow-sm hover:shadow-sm transition-shadow relative group">
                             <div className="flex justify-between items-center mb-4">
-                                <span className="text-xs font-bold px-2 py-0.5 bg-slate-100 rounded text-slate-500 uppercase tracking-wider">
+                                <span className="text-xs font-semibold px-2 py-0.5 bg-stone-100 rounded text-stone-500 uppercase tracking-wider">
                                     Collection Entry #{index + 1}
                                 </span>
                                 {payments.length > 1 && (
@@ -197,7 +197,7 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
 
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                                 <div className="lg:col-span-4 space-y-1.5">
-                                    <Label className="text-[11px] font-bold uppercase text-slate-500">Member Fee Account</Label>
+                                    <Label className="text-[11px] uppercase text-stone-500">Member Fee Account</Label>
                                     <FeeAccountSelect
                                         value={pay.fee_account}
                                         onChange={(val) => handleInputChange(index, "fee_account", val)}
@@ -206,33 +206,33 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
                                     />
                                 </div>
                                 <div className="lg:col-span-2 space-y-1.5">
-                                    <Label className="text-[11px] font-bold uppercase text-slate-500">Amount</Label>
+                                    <Label className="text-[11px] uppercase text-stone-500">Amount</Label>
                                     <div className="relative">
-                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-[10px] uppercase">KES</span>
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 font-semibold text-[10px] uppercase">KES</span>
                                         <Input
                                             type="number"
                                             placeholder="0.00"
                                             value={pay.amount}
                                             onChange={(e) => handleInputChange(index, "amount", e.target.value)}
-                                            className="h-9 pl-10 text-sm border-slate-200 focus:border-[var(--accent)]"
+                                            className="h-9 pl-10 text-sm"
                                         />
                                     </div>
                                 </div>
                                 <div className="lg:col-span-3 space-y-1.5">
-                                    <Label className="text-[11px] font-bold uppercase text-slate-500">Transaction Date</Label>
+                                    <Label className="text-[11px] uppercase text-stone-500">Transaction Date</Label>
                                     <Input
                                         type="date"
                                         value={pay.transaction_date}
                                         onChange={(e) => handleInputChange(index, "transaction_date", e.target.value)}
-                                        className="h-9 text-sm border-slate-200 focus:border-[var(--accent)]"
+                                        className="h-9 text-sm"
                                     />
                                 </div>
                                 <div className="lg:col-span-3 space-y-1.5">
-                                    <Label className="text-[11px] font-bold uppercase text-slate-500">Payment Method</Label>
+                                    <Label className="text-[11px] uppercase text-stone-500">Payment Method</Label>
                                     <select
                                         value={pay.payment_method}
                                         onChange={(e) => handleInputChange(index, "payment_method", e.target.value)}
-                                        className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm transition-colors bg-white h-9 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                                        className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingPayments}
                                     >
                                         <option value="">Select method...</option>
@@ -250,7 +250,7 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
                             type="button" 
                             variant="outline" 
                             onClick={addPayment} 
-                            className="w-full border-dashed border-2 border-slate-200 text-slate-400 hover:text-[var(--accent)] hover:border-[var(--accent)] hover:bg-slate-50 flex items-center justify-center gap-2 py-4 text-xs font-bold"
+                            className="w-full border-dashed border-2 text-stone-400 hover:text-[var(--accent)] hover:border-[var(--accent)] flex items-center justify-center gap-2 text-xs"
                         >
                             <Plus className="w-4 h-4" /> Add Another Entry
                         </Button>
@@ -258,9 +258,9 @@ function BulkFeePaymentCreate({ onBatchSuccess }) {
                 </div>
 
                 <div className="flex justify-end pt-4">
-                    <Button 
+                    <Button variant="outline" 
                         type="submit" 
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-8 h-10 flex items-center gap-2 font-bold"
+                        className="flex items-center gap-2"
                         disabled={loading}
                     >
                         {loading ? "Processing..." : <><Save className="w-4 h-4" /> Save Batch</>}

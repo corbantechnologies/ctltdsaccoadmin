@@ -115,7 +115,7 @@ export default function TicketView({ number }) {
                 <div className="flex flex-wrap items-center gap-3 text-sm text-stone-700">
                   <label className="flex items-center gap-2"><input type="checkbox" checked={internal} onChange={(e) => setInternal(e.target.checked)} /> Private note</label>
                   {!internal && (
-                    <select value={replyStatus} onChange={(e) => setReplyStatus(e.target.value)} className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:outline-none">
+                    <select value={replyStatus} onChange={(e) => setReplyStatus(e.target.value)} className="px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60">
                       <option value="">{isRequester ? "Keep status" : "Then: waiting for member"}</option>
                       <option value="resolved">Then: resolved</option>
                       <option value="closed">Then: closed</option>

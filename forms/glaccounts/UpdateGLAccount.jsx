@@ -72,14 +72,14 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                     {({ values, setFieldValue }) => (
                         <Form className="space-y-4">
                             <div className="space-y-2">
-                                <Label htmlFor="name" className="text-black">
+                                <Label htmlFor="name">
                                     Name
                                 </Label>
                                 <Field
                                     as={Input}
                                     id="name"
                                     name="name"
-                                    className="border-black bg-gray-50"
+                                    className="border-stone-300 bg-stone-50"
                                     required
                                     disabled
                                 />
@@ -89,14 +89,14 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                             </div>
 
                             <div className="space-y-2">
-                                <Label className="text-black">Category</Label>
+                                <Label>Category</Label>
                                 <Select
                                     name="category"
                                     value={values.category}
                                     onValueChange={(value) => setFieldValue("category", value)}
                                     className="w-full"
                                 >
-                                    <SelectTrigger className="border-black">
+                                    <SelectTrigger>
                                         <SelectValue placeholder="Select category" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -110,12 +110,12 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="code" className="text-black">Code</Label>
+                                <Label htmlFor="code">Code</Label>
                                 <Field
                                     as={Input}
                                     id="code"
                                     name="code"
-                                    className="border-black"
+                                    className="border-stone-300"
                                 />
                             </div>
 
@@ -125,7 +125,7 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                                     checked={values.is_active}
                                     onCheckedChange={(checked) => setFieldValue("is_active", checked)}
                                 />
-                                <Label htmlFor="is_active" className="text-black">
+                                <Label htmlFor="is_active">
                                     Is Active?
                                 </Label>
                             </div>
@@ -136,7 +136,7 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                                     checked={values.is_current_account}
                                     onCheckedChange={(checked) => setFieldValue("is_current_account", checked)}
                                 />
-                                <Label htmlFor="is_current_account" className="text-black">
+                                <Label htmlFor="is_current_account">
                                     Is Current Account?
                                 </Label>
                             </div>
@@ -146,13 +146,11 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                                     type="button"
                                     variant="outline"
                                     onClick={onClose}
-                                    className="border-black text-black hover:bg-gray-100"
                                 >
                                     Cancel
                                 </Button>
-                                <Button
+                                <Button variant="outline"
                                     type="submit"
-                                    className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                                     disabled={loading}
                                 >
                                     {loading ? "Updating..." : "Update"}

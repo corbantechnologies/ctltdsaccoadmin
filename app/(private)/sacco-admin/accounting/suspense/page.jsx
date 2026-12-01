@@ -56,7 +56,7 @@ function Suspense() {
         </>
       }
     >
-      <Card className="shadow-md">
+      <Card className="shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <Loading />
@@ -82,7 +82,7 @@ function Suspense() {
                     <TableCell>{e.transaction_date}</TableCell>
                     <TableCell>
                       {e.source_type}
-                      <div className="font-mono text-[10px] text-slate-400">{e.source_reference}</div>
+                      <div className="font-mono text-[10px] text-stone-400">{e.source_reference}</div>
                     </TableCell>
                     <TableCell className="max-w-xs truncate">{e.description}</TableCell>
                     <TableCell>{e.member || "—"}</TableCell>

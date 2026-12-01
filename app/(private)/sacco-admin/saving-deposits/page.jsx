@@ -39,9 +39,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -64,7 +64,7 @@ export default function SavingDepositsPage() {
     const savings = savingsData?.results || savingsData || [];
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -72,23 +72,23 @@ export default function SavingDepositsPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.back()}
-                        className="rounded hover:bg-white"
+                        className="hover:bg-white"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </Button>
                     <div>
-                        <h1 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                        <h1 className="text-lg font-semibold text-stone-900 flex items-center gap-2">
                             <PiggyBank className="w-6 h-6 text-[var(--accent)]" /> Savings & Deposits
                         </h1>
-                        <p className="text-slate-500 text-sm font-medium">
+                        <p className="text-stone-500 text-sm font-medium">
                             Manage member savings accounts and process deposit transactions.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button
+                    <Button variant="outline"
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold px-6 h-10 shadow-lg shadow-blue-100"
+                        className="text-xs shadow-blue-100"
                     >
                         <Plus className="w-4 h-4 mr-1" /> Single Deposit
                     </Button>

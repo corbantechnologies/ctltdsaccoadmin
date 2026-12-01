@@ -64,19 +64,19 @@ const CreatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts }) 
                     {({ values, setFieldValue }) => (
                         <Form className="space-y-4">
                             <div className="space-y-2">
-                                <Label htmlFor="name" className="text-black">
+                                <Label htmlFor="name">
                                     Name
                                 </Label>
                                 <Field
                                     as={Input}
                                     id="name"
                                     name="name"
-                                    className="border-black"
+                                    className="border-stone-300"
                                     required
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="gl_account" className="text-black">
+                                <Label htmlFor="gl_account">
                                     GL Account
                                 </Label>
                                 <Select
@@ -85,7 +85,7 @@ const CreatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts }) 
                                     disabled={isLoadingGL}
                                     required
                                 >
-                                    <SelectTrigger className="border-black w-full">
+                                    <SelectTrigger className="w-full">
                                         <SelectValue placeholder={isLoadingGL ? "Loading..." : "Select GL Account"} />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -103,7 +103,7 @@ const CreatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts }) 
                                     checked={values.is_active}
                                     onCheckedChange={(checked) => setFieldValue("is_active", checked)}
                                 />
-                                <Label htmlFor="is_active" className="text-black">
+                                <Label htmlFor="is_active">
                                     Is Active?
                                 </Label>
                             </div>
@@ -112,13 +112,11 @@ const CreatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts }) 
                                     type="button"
                                     variant="outline"
                                     onClick={onClose}
-                                    className="border-black text-black hover:bg-gray-100"
                                 >
                                     Cancel
                                 </Button>
-                                <Button
+                                <Button variant="outline"
                                     type="submit"
-                                    className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                                     disabled={loading || isLoadingGL}
                                 >
                                     {loading ? "Creating..." : "Create"}

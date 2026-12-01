@@ -94,17 +94,17 @@ export default function MigrationHub() {
 
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-8 space-y-8 mx-auto">
+        <div className="w-full space-y-8">
             {/* Header Section */}
             <div className="space-y-2">
                 <div className="flex items-center gap-2 text-[var(--accent)] font-semibold text-sm uppercase tracking-wider">
                     <ShieldCheck className="w-4 h-4" />
                     Admin Onboarding Center
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+                <h1 className="text-xl font-semibold tracking-tight text-stone-900">
                     System Migration Hub
                 </h1>
-                <p className="text-slate-600 text-lg max-w-2xl">
+                <p className="text-stone-600 text-lg max-w-2xl">
                     Follow this structured path to move your SACCO from manual records or old software to our platform.
                 </p>
             </div>
@@ -114,7 +114,7 @@ export default function MigrationHub() {
                 <div className="lg:col-span-2 space-y-8">
                     {phases.map((phase) => (
                         <Card key={phase.id} className="border-none shadow-sm overflow-hidden bg-white">
-                            <CardHeader className="bg-slate-50/50 border-b pb-4">
+                            <CardHeader className="bg-stone-50/50 border-b pb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 bg-white rounded shadow-sm">
                                         <phase.icon className="w-6 h-6 text-[var(--accent)]" />
@@ -126,23 +126,23 @@ export default function MigrationHub() {
                                 </div>
                             </CardHeader>
                             <CardContent className="p-0">
-                                <div className="divide-y divide-slate-100">
+                                <div className="divide-y divide-stone-100">
                                     {phase.steps.map((step, idx) => (
                                         <div 
                                             key={idx} 
-                                            className="p-4 hover:bg-slate-50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 group cursor-pointer"
+                                            className="p-4 hover:bg-stone-50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 group cursor-pointer"
                                             onClick={() => router.push(step.href)}
                                         >
                                             <div className="flex items-center gap-4">
-                                                <div className="flex-shrink-0 flex flex-col items-center justify-center w-8 h-8 rounded bg-slate-100 text-slate-500 text-xs font-semibold">
+                                                <div className="flex-shrink-0 flex flex-col items-center justify-center w-8 h-8 rounded bg-stone-100 text-stone-500 text-xs font-semibold">
                                                     {idx + 1}
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-semibold text-slate-800 flex items-center gap-2">
+                                                    <h3 className="font-semibold text-stone-800 flex items-center gap-2">
                                                         {step.title}
                                                         <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 hidden sm:inline" />
                                                     </h3>
-                                                    <p className="text-sm text-slate-500">{step.desc}</p>
+                                                    <p className="text-sm text-stone-500">{step.desc}</p>
                                                 </div>
                                             </div>
                                             <Button variant="ghost" size="sm" className="text-[var(--accent)] group-hover:bg-white group-hover:shadow-sm w-full sm:w-auto">
@@ -167,11 +167,11 @@ export default function MigrationHub() {
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            <p className="text-sm text-slate-600">
+                            <p className="text-sm text-stone-600">
                                 Migration can be complex. We recommend cleaning your data in Excel before attempting a bulk upload.
                             </p>
-                            <Button 
-                                className="w-full bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white gap-2 font-semibold"
+                            <Button variant="outline" 
+                                className="w-full gap-2"
                                 onClick={handleDownloadChecklist}
                             >
                                 <Download className="w-4 h-4" /> Download Migration Checklist
@@ -186,7 +186,7 @@ export default function MigrationHub() {
                         </CardHeader>
                         <CardContent className="space-y-2">
                             <div 
-                                className="flex items-center justify-between p-3 rounded border hover:bg-slate-50 cursor-pointer transition-colors"
+                                className="flex items-center justify-between p-3 rounded border hover:bg-stone-50 cursor-pointer transition-colors"
                                 onClick={async () => {
                                     try {
                                         const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/auth/new-members/bulk-create/template/download/`, { headers: auth.headers });
@@ -209,10 +209,10 @@ export default function MigrationHub() {
                                     <FileSpreadsheet className="w-5 h-5 text-green-600" />
                                     <span className="text-sm font-medium">Member Register</span>
                                 </div>
-                                <Download className="w-4 h-4 text-slate-400" />
+                                <Download className="w-4 h-4 text-stone-400" />
                             </div>
                             <div 
-                                className="flex items-center justify-between p-3 rounded border hover:bg-slate-50 cursor-pointer transition-colors"
+                                className="flex items-center justify-between p-3 rounded border hover:bg-stone-50 cursor-pointer transition-colors"
                                 onClick={async () => {
                                     try {
                                         const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/savingsdeposits/bulk/template/`, { headers: auth.headers });
@@ -235,10 +235,10 @@ export default function MigrationHub() {
                                     <FileSpreadsheet className="w-5 h-5 text-green-600" />
                                     <span className="text-sm font-medium">Savings Balances</span>
                                 </div>
-                                <Download className="w-4 h-4 text-slate-400" />
+                                <Download className="w-4 h-4 text-stone-400" />
                             </div>
                             <div 
-                                className="flex items-center justify-between p-3 rounded border hover:bg-slate-50 cursor-pointer transition-colors"
+                                className="flex items-center justify-between p-3 rounded border hover:bg-stone-50 cursor-pointer transition-colors"
                                 onClick={async () => {
                                     try {
                                         const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/feepayments/bulk/template/`, { headers: auth.headers });
@@ -261,10 +261,10 @@ export default function MigrationHub() {
                                     <FileSpreadsheet className="w-5 h-5 text-green-600" />
                                     <span className="text-sm font-medium">Fee Payments</span>
                                 </div>
-                                <Download className="w-4 h-4 text-slate-400" />
+                                <Download className="w-4 h-4 text-stone-400" />
                             </div>
                             <div 
-                                className="flex items-center justify-between p-3 rounded border hover:bg-slate-50 cursor-pointer transition-colors"
+                                className="flex items-center justify-between p-3 rounded border hover:bg-stone-50 cursor-pointer transition-colors"
                                 onClick={async () => {
                                     try {
                                         const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/loanapplications/admin/bulk/template/`, { headers: auth.headers });
@@ -287,10 +287,10 @@ export default function MigrationHub() {
                                     <FileSpreadsheet className="w-5 h-5 text-green-600" />
                                     <span className="text-sm font-medium">Existing Loans (methods 1 and 2)</span>
                                 </div>
-                                <Download className="w-4 h-4 text-slate-400" />
+                                <Download className="w-4 h-4 text-stone-400" />
                             </div>
                             <div
-                                className="flex items-center justify-between p-3 rounded border hover:bg-slate-50 cursor-pointer transition-colors"
+                                className="flex items-center justify-between p-3 rounded border hover:bg-stone-50 cursor-pointer transition-colors"
                                 onClick={async () => {
                                     try {
                                         const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/loanapplications/admin/balance-forward/template/`, { headers: auth.headers });
@@ -313,7 +313,7 @@ export default function MigrationHub() {
                                     <FileSpreadsheet className="w-5 h-5 text-green-600" />
                                     <span className="text-sm font-medium">Loan Balances Forward (method 3)</span>
                                 </div>
-                                <Download className="w-4 h-4 text-slate-400" />
+                                <Download className="w-4 h-4 text-stone-400" />
                             </div>
 
 

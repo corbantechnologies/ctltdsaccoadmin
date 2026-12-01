@@ -31,13 +31,13 @@ import { formatCurrency } from "@/lib/utils";
 
 const TableSkeleton = ({ rows = 5, cols = 6 }) => {
     return (
-        <div className="border border-slate-100 rounded overflow-hidden bg-white">
+        <div className="border border-stone-100 rounded overflow-hidden bg-white">
             <Table>
-                <TableHeader className="bg-slate-50">
+                <TableHeader className="bg-stone-50">
                     <TableRow>
                         {Array.from({ length: cols }).map((_, i) => (
                             <TableHead key={i}>
-                                <div className="h-4 bg-slate-200 rounded w-16 animate-pulse" />
+                                <div className="h-4 bg-stone-200 rounded w-16 animate-pulse" />
                             </TableHead>
                         ))}
                     </TableRow>
@@ -48,7 +48,7 @@ const TableSkeleton = ({ rows = 5, cols = 6 }) => {
                             {Array.from({ length: cols }).map((_, colIndex) => (
                                 <TableCell key={colIndex}>
                                     <div
-                                        className="h-4 bg-slate-200 rounded animate-pulse"
+                                        className="h-4 bg-stone-200 rounded animate-pulse"
                                         style={{ width: `${Math.floor(((rowIndex + colIndex) % 5) * 10) + 40}%` }}
                                     />
                                 </TableCell>
@@ -135,7 +135,7 @@ export default function SavingAccountsPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-4 pb-16">
+        <div className="w-full space-y-4">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -143,23 +143,23 @@ export default function SavingAccountsPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.back()}
-                        className="rounded hover:bg-white border"
+                        className="hover:bg-white border"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </Button>
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+                        <h1 className="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
                             <PiggyBank className="w-5 h-5 text-[var(--accent)]" /> Savings Accounts
                         </h1>
-                        <p className="text-slate-500 text-xs">
+                        <p className="text-stone-500 text-xs">
                             Manage member savings accounts, view balances, and review transaction history.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button
+                    <Button variant="outline"
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold px-4 h-9"
+                        className="text-xs h-9"
                     >
                         <Plus className="w-4 h-4 mr-1" /> Single Deposit
                     </Button>
@@ -167,16 +167,16 @@ export default function SavingAccountsPage() {
             </div>
 
             {/* Filters */}
-            <div className="bg-white rounded-lg p-3 border border-slate-200 flex flex-col sm:flex-row gap-2">
+            <div className="bg-white rounded-lg p-3 border border-stone-200 flex flex-col sm:flex-row gap-2">
                 <div className="flex-1 relative">
                     <Label htmlFor="search" className="sr-only">Search Accounts</Label>
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone-400" />
                     <Input
                         id="search"
                         placeholder="Search by member name or account number..."
                         value={searchInput}
                         onChange={(e) => handleSearchChange(e.target.value)}
-                        className="pl-9 h-8 rounded-md border-slate-200 text-xs"
+                        className="pl-9 h-8 text-xs"
                     />
                 </div>
                 <Label htmlFor="status-filter" className="sr-only">Filter by Status</Label>
@@ -184,7 +184,7 @@ export default function SavingAccountsPage() {
                     id="status-filter"
                     value={statusFilter}
                     onChange={(e) => handleStatusChange(e.target.value)}
-                    className="h-8 px-2 rounded-md text-xs border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                    className="h-8 text-xs px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                 >
                     <option value="all">All Statuses</option>
                     <option value="active">Active</option>
@@ -192,10 +192,10 @@ export default function SavingAccountsPage() {
                 </select>
             </div>
 
-            <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
-                <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200">
-                    <p className="text-sm font-semibold text-slate-900">Member Savings Accounts</p>
-                    <p className="text-[11px] text-slate-400">
+            <div className="border border-stone-200 rounded-lg overflow-hidden bg-white">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-stone-200">
+                    <p className="text-sm font-semibold text-stone-900">Member Savings Accounts</p>
+                    <p className="text-[11px] text-stone-400">
                         {totalCount} members · {filteredSavings.length} accounts
                     </p>
                 </div>
@@ -221,32 +221,32 @@ export default function SavingAccountsPage() {
                                     return memberGroup.accounts.map((acc, i) => (
                                         <TableRow
                                             key={acc.reference}
-                                            className={i === memberGroup.accounts.length - 1 ? "border-b border-slate-200" : "border-b border-dashed border-slate-100"}
+                                            className={i === memberGroup.accounts.length - 1 ? "border-b border-stone-200" : "border-b border-dashed border-stone-100"}
                                         >
                                             {i === 0 && (
-                                                <TableCell rowSpan={memberGroup.accounts.length} className="align-top bg-white border-r border-slate-100">
+                                                <TableCell rowSpan={memberGroup.accounts.length} className="align-top bg-white border-r border-stone-100">
                                                     <Link
                                                         href={`/sacco-admin/members/${acc.member}`}
-                                                        className="font-medium text-slate-900 hover:text-[var(--accent)] hover:underline"
+                                                        className="font-medium text-stone-900 hover:text-[var(--accent)] hover:underline"
                                                     >
                                                         {memberGroup.member_name}
                                                     </Link>
                                                     {memberGroup.accounts.length > 1 && (
-                                                        <div className="mt-0.5 text-[10px] text-slate-500">
-                                                            {memberGroup.accounts.length} accounts · <span className="tabular-nums font-semibold text-slate-700">{formatCurrency(memberTotal)}</span>
+                                                        <div className="mt-0.5 text-[10px] text-stone-500">
+                                                            {memberGroup.accounts.length} accounts · <span className="tabular-nums font-semibold text-stone-700">{formatCurrency(memberTotal)}</span>
                                                         </div>
                                                     )}
                                                 </TableCell>
                                             )}
-                                            <TableCell className="font-mono text-[11px] text-slate-500">{acc.account_number}</TableCell>
-                                            <TableCell className="text-slate-800">{acc.account_type}</TableCell>
+                                            <TableCell className="font-mono text-[11px] text-stone-500">{acc.account_number}</TableCell>
+                                            <TableCell className="text-stone-800">{acc.account_type}</TableCell>
                                             <TableCell>
-                                                <span className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide ${acc.is_active ? "text-emerald-600" : "text-slate-500"}`}>
-                                                    <span className={`h-1.5 w-1.5 rounded-full ${acc.is_active ? "bg-emerald-500" : "bg-slate-300"}`} />
+                                                <span className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide ${acc.is_active ? "text-emerald-600" : "text-stone-500"}`}>
+                                                    <span className={`h-1.5 w-1.5 rounded-full ${acc.is_active ? "bg-emerald-500" : "bg-stone-300"}`} />
                                                     {acc.is_active ? "Active" : "Inactive"}
                                                 </span>
                                             </TableCell>
-                                            <TableCell className="text-right tabular-nums font-semibold text-slate-900">
+                                            <TableCell className="text-right tabular-nums font-semibold text-stone-900">
                                                 {formatCurrency(acc.balance || 0)}
                                             </TableCell>
                                             <TableCell className="text-right">
@@ -254,7 +254,7 @@ export default function SavingAccountsPage() {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        className="h-6 w-6 text-slate-400 hover:text-emerald-600"
+                                                        className="h-6 w-6 text-stone-400 hover:text-emerald-600"
                                                         onClick={() => {
                                                             setSelectedAccount(acc);
                                                             setIsCreateModalOpen(true);
@@ -266,7 +266,7 @@ export default function SavingAccountsPage() {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        className="h-6 w-6 text-slate-400 hover:text-[var(--accent)]"
+                                                        className="h-6 w-6 text-stone-400 hover:text-[var(--accent)]"
                                                         onClick={() => router.push(`/sacco-admin/saving-accounts/${acc.reference}`)}
                                                         title="View transactions"
                                                     >
@@ -279,7 +279,7 @@ export default function SavingAccountsPage() {
                                 })
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={6} className="text-center py-12 text-slate-400">
+                                    <TableCell colSpan={6} className="text-center py-12 text-stone-400">
                                         No savings accounts found.
                                     </TableCell>
                                 </TableRow>
@@ -290,8 +290,8 @@ export default function SavingAccountsPage() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-4 py-2.5 border-t border-slate-200">
-                        <p className="text-[11px] text-slate-500">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-4 py-2.5 border-t border-stone-200">
+                        <p className="text-[11px] text-stone-500">
                             Members {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, totalCount)} of {totalCount} · Page {page} of {totalPages}
                         </p>
                         <div className="flex gap-1.5">
