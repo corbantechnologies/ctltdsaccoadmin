@@ -42,6 +42,7 @@ import {
 
 const GROUPS = {
   branding: { title: "Branding", description: "Name, tagline, colours and logo shown in all three portals." },
+  portal_colours: { title: "Portal colours", description: "Optional. Give the member, admin and superuser portals their own colours. Empty uses the shared colours above." },
   contacts: { title: "Contacts", description: "Shown to members in emails, the help page and the login page." },
   policy: { title: "Loan policy", description: "SACCO by-laws the system applies to loans and guarantors." },
   features: {
@@ -57,7 +58,7 @@ const GROUPS = {
 
 const TABS = {
   superuser: [
-    { id: "profile", label: "Profile", groups: ["branding", "contacts"], logo: true },
+    { id: "profile", label: "Profile", groups: ["branding", "portal_colours", "contacts"], logo: true },
     { id: "policy", label: "Loan policy", groups: ["policy"] },
     { id: "features", label: "Features", groups: ["features"] },
     { id: "mpesa", label: "M-Pesa", groups: ["mpesa"] },
@@ -67,7 +68,7 @@ const TABS = {
     { id: "history", label: "Change history", history: true },
   ],
   admin: [
-    { id: "profile", label: "SACCO profile", groups: ["branding", "contacts"], logo: true },
+    { id: "profile", label: "SACCO profile", groups: ["branding", "portal_colours", "contacts"], logo: true },
     { id: "policy", label: "Loan policy", groups: ["policy"] },
     { id: "plan", label: "Plan & features", groups: ["features", "licence"] },
     { id: "history", label: "Change history", history: true },
