@@ -66,20 +66,20 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-black">
+                <Label htmlFor="name">
                   Name
                 </Label>
                 <Field
                   as={Input}
                   id="name"
                   name="name"
-                  className="border-black "
+                  className="border-stone-300 "
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount
                 </Label>
                 <Field
@@ -87,13 +87,13 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black "
+                  className="border-stone-300 "
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="gl_account" className="text-black">
+                <Label htmlFor="gl_account">
                   GL Account
                 </Label>
                 <Select
@@ -101,7 +101,7 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
                   onValueChange={(value) => setFieldValue("gl_account", value)}
                 // disabled={true}
                 >
-                  <SelectTrigger className="border-black w-full bg-gray-50">
+                  <SelectTrigger className="w-full bg-stone-50">
                     <SelectValue placeholder="Select GL Account" />
                   </SelectTrigger>
                   <SelectContent>
@@ -122,7 +122,7 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
                     setFieldValue("can_exceed_limit", checked)
                   }
                 />
-                <Label htmlFor="can_exceed_limit" className="text-black">
+                <Label htmlFor="can_exceed_limit">
                   Can exceed amount limit?
                 </Label>
               </div>
@@ -135,7 +135,7 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
                     setFieldValue("is_active", checked)
                   }
                 />
-                <Label htmlFor="is_active" className="text-black">
+                <Label htmlFor="is_active">
                   Is Active?
                 </Label>
               </div>
@@ -145,13 +145,11 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100"
                 >
                   Cancel
                 </Button>
-                <Button
+                <Button variant="outline"
                   type="submit"
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                   disabled={loading}
                 >
                   {loading ? "Updating..." : "Update"}

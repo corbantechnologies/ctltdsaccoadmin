@@ -53,7 +53,7 @@ export function AdminUpdateLoanApplication({
             <div className="space-y-2">
               <Label
                 htmlFor="requested_amount"
-                className="text-sm font-semibold"
+                className="text-sm"
               >
                 Requested Amount (KES)
               </Label>
@@ -63,7 +63,7 @@ export function AdminUpdateLoanApplication({
                 name="requested_amount"
                 type="number"
                 placeholder="e.g. 50000"
-                className="h-11 border-slate-300 focus:border-[var(--primary)] focus:ring-[var(--primary)]"
+                className="h-11 border-stone-300 focus:border-[var(--primary)] focus:ring-[var(--primary)]"
               />
               <p className="text-xs text-muted-foreground italic">
                 Updating the amount here allows you to preview the new repayment schedule before finalizing.
@@ -77,14 +77,13 @@ export function AdminUpdateLoanApplication({
               variant="outline"
               onClick={closeModal}
               disabled={isSubmitting}
-              className="h-11 px-6 font-medium"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] h-11 px-8 text-white font-medium transition-all flex items-center gap-2"
+              className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white flex items-center gap-2"
             >
               {isSubmitting ? (
                 <>

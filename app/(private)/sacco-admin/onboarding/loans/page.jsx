@@ -78,7 +78,7 @@ function ColumnTable({ rows }) {
   return (
     <div className="overflow-x-auto rounded border">
       <table className="w-full text-sm">
-        <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+        <thead className="bg-stone-50 text-left text-xs uppercase text-stone-500">
           <tr>
             <th className="p-2">Column</th>
             <th className="p-2">Needed?</th>
@@ -90,7 +90,7 @@ function ColumnTable({ rows }) {
             <tr key={col}>
               <td className="p-2 font-medium whitespace-nowrap">{col}</td>
               <td className="p-2 whitespace-nowrap">{need}</td>
-              <td className="p-2 text-slate-600">{what}</td>
+              <td className="p-2 text-stone-600">{what}</td>
             </tr>
           ))}
         </tbody>
@@ -164,13 +164,13 @@ function Results({ result }) {
           Outstanding principal {money(t.outstanding_principal)} · Outstanding balance {money(t.outstanding_balance)}
           {t.arrears !== undefined && ` · Arrears ${money(t.arrears)}`}
         </p>
-        <p className="mt-1 text-slate-600">
+        <p className="mt-1 text-stone-600">
           Compare the outstanding principal with the loans figure in the SACCO&apos;s trial balance at the cut-off date before saving.
         </p>
       </div>
       <div className="overflow-x-auto rounded border max-h-[420px]">
         <table className="w-full text-xs">
-          <thead className="bg-slate-50 text-left uppercase text-slate-500 sticky top-0">
+          <thead className="bg-stone-50 text-left uppercase text-stone-500 sticky top-0">
             <tr>
               <th className="p-2">Row</th>
               <th className="p-2">Result</th>
@@ -251,10 +251,10 @@ function PostToGL({ token, refreshKey }) {
     }
   };
 
-  if (!preview) return <p className="text-sm text-slate-500">Loading...</p>;
+  if (!preview) return <p className="text-sm text-stone-500">Loading...</p>;
   return (
     <div className="space-y-4">
-      <div className="rounded border bg-slate-50 p-3 text-sm text-slate-700 space-y-1">
+      <div className="rounded border bg-stone-50 p-3 text-sm text-stone-700 space-y-1">
         <p>
           Loans onboarded by methods 2 and 3 are not in the GL yet. This step posts, for each loan, the principal owed at its cut-off:
         </p>
@@ -271,12 +271,12 @@ function PostToGL({ token, refreshKey }) {
       )}
 
       {preview.count === 0 ? (
-        <p className="text-sm text-slate-600">No onboarded loans are waiting to be posted.</p>
+        <p className="text-sm text-stone-600">No onboarded loans are waiting to be posted.</p>
       ) : (
         <>
           <div className="overflow-x-auto rounded border">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+              <thead className="bg-stone-50 text-left text-xs uppercase text-stone-500">
                 <tr>
                   <th className="p-2">GL account</th>
                   <th className="p-2 text-right">Loans</th>
@@ -306,13 +306,13 @@ function PostToGL({ token, refreshKey }) {
           <div className="grid sm:grid-cols-3 gap-3 items-end">
             <label className="block space-y-1">
               <span className="text-sm font-medium">Posting date</span>
-              <input type="date" className="w-full h-9 rounded border px-3 text-sm" value={date} onChange={(e) => setDate(e.target.value)} />
-              <span className="text-xs text-slate-500">Usually the cut-off or go-live date.</span>
+              <input type="date" className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60" value={date} onChange={(e) => setDate(e.target.value)} />
+              <span className="text-xs text-stone-500">Usually the cut-off or go-live date.</span>
             </label>
             <label className="block space-y-1">
               <span className="text-sm font-medium">Loans total on the old trial balance</span>
-              <input className="w-full h-9 rounded border px-3 text-sm" placeholder="e.g. 1,250,000.00" value={expected} onChange={(e) => setExpected(e.target.value)} />
-              <span className="text-xs text-slate-500">Optional. If it differs from the total above by even a cent, nothing is posted.</span>
+              <input className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60" placeholder="e.g. 1,250,000.00" value={expected} onChange={(e) => setExpected(e.target.value)} />
+              <span className="text-xs text-stone-500">Optional. If it differs from the total above by even a cent, nothing is posted.</span>
             </label>
             <Button disabled={busy || preview.problems?.length > 0} className="gap-2 bg-[var(--primary)] text-white" onClick={post}>
               <Landmark className="w-4 h-4" /> Post loan opening balances
@@ -321,7 +321,7 @@ function PostToGL({ token, refreshKey }) {
 
           <div className="overflow-x-auto rounded border max-h-[420px]">
             <table className="w-full text-xs">
-              <thead className="bg-slate-50 text-left uppercase text-slate-500 sticky top-0">
+              <thead className="bg-stone-50 text-left uppercase text-stone-500 sticky top-0">
                 <tr>
                   <th className="p-2">Loan</th>
                   <th className="p-2">Member</th>
@@ -363,15 +363,15 @@ export default function OnboardExistingLoans() {
   const bump = () => setRefreshKey((k) => k + 1);
 
   return (
-    <div className="min-h-screen bg-gray-50/50 p-4 md:p-8 space-y-6">
+    <div className="w-full space-y-6">
       <div className="space-y-2">
         <Link href="/sacco-admin/onboarding" className="text-sm text-[var(--accent)] hover:underline">
           Back to the Migration Hub
         </Link>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+        <h1 className="text-xl font-semibold tracking-tight text-stone-900 flex items-center gap-2">
           <HandCoins className="w-5 h-5 text-[var(--accent)]" /> Onboard existing loans
         </h1>
-        <p className="text-slate-600 max-w-3xl">
+        <p className="text-stone-600 max-w-3xl">
           Bring loans members already had into the system. Pick the method that matches the records the SACCO has; you can use different methods for different loans. Every loan is tied to its loan product, so repayments, top-ups, penalties and arrears work exactly as for new loans. Full instructions are in the Help &amp; Guide, under &quot;Onboarding existing loans&quot;.
         </p>
       </div>
@@ -386,10 +386,10 @@ export default function OnboardExistingLoans() {
             {METHODS.map((m) => (
               <div key={m.id} className="rounded border p-3 text-sm space-y-1 bg-white">
                 <p className="font-semibold">{m.label}</p>
-                <p><span className="text-slate-500">Best when:</span> {m.best}</p>
-                <p><span className="text-slate-500">You get:</span> {m.gives}</p>
-                <p><span className="text-slate-500">Effort:</span> {m.effort}</p>
-                <p><span className="text-slate-500">GL:</span> {m.gl}</p>
+                <p><span className="text-stone-500">Best when:</span> {m.best}</p>
+                <p><span className="text-stone-500">You get:</span> {m.gives}</p>
+                <p><span className="text-stone-500">Effort:</span> {m.effort}</p>
+                <p><span className="text-stone-500">GL:</span> {m.gl}</p>
               </div>
             ))}
           </div>
@@ -484,7 +484,7 @@ export default function OnboardExistingLoans() {
                   ["Original Principal / Original Start Date", "No", "For reference on the loan page only."],
                 ]}
               />
-              <div className="rounded border bg-slate-50 p-3 space-y-1">
+              <div className="rounded border bg-stone-50 p-3 space-y-1">
                 <p className="font-semibold">How the schedule is built</p>
                 <p>The arrears become one instalment dated the oldest unpaid due date, so the loan is In Arrears or Defaulted from day one, exactly as it was.</p>
                 <p><b>Flat loans:</b> the rest of the principal and interest are spread in equal instalments. No new interest is added.</p>

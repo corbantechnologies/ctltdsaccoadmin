@@ -69,11 +69,11 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[620px] max-h-[92vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <DialogTitle className="flex items-center gap-2 text-lg font-semibold text-stone-900">
             <Calculator className="h-5 w-5 text-primary" />
             Top Up Loan & Preview Schedule
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-stone-500">
             Add extra principal to this active loan. You can preview the consolidated principal, monthly installment, separate processing fee, and full amortization schedule before confirming disbursement.
           </DialogDescription>
         </DialogHeader>
@@ -132,7 +132,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
             <Form className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1.5">
-                  <Label htmlFor="top_up_amount" className="text-xs font-semibold text-slate-700">
+                  <Label htmlFor="top_up_amount" className="text-xs text-stone-700">
                     Top-Up Amount (KES) <span className="text-red-500">*</span>
                   </Label>
                   <Field
@@ -142,7 +142,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                     name="top_up_amount"
                     placeholder="e.g. 10000"
                     required
-                    className="h-9 border-slate-300 text-sm"
+                    className="h-9 border-stone-300 text-sm"
                     onChange={(e) => {
                       setFieldValue("top_up_amount", e.target.value);
                       setPreview(null);
@@ -151,7 +151,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="new_term_months" className="text-xs font-semibold text-slate-700">
+                  <Label htmlFor="new_term_months" className="text-xs text-stone-700">
                     New Consolidated Term (Months) <span className="text-red-500">*</span>
                   </Label>
                   <Field
@@ -161,7 +161,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                     name="new_term_months"
                     placeholder="e.g. 6"
                     required
-                    className="h-9 border-slate-300 text-sm"
+                    className="h-9 border-stone-300 text-sm"
                     onChange={(e) => {
                       setFieldValue("new_term_months", e.target.value);
                       setPreview(null);
@@ -172,7 +172,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1.5">
-                  <Label htmlFor="top_up_date" className="text-xs font-semibold text-slate-700">
+                  <Label htmlFor="top_up_date" className="text-xs text-stone-700">
                     Effective Date (Start of New Schedule)
                   </Label>
                   <Field
@@ -180,19 +180,19 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                     type="date"
                     id="top_up_date"
                     name="top_up_date"
-                    className="h-9 border-slate-300 text-sm"
+                    className="h-9 border-stone-300 text-sm"
                     onChange={(e) => {
                       setFieldValue("top_up_date", e.target.value);
                       setPreview(null);
                     }}
                   />
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-stone-500">
                     First new installment due 1 month after this date
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="payment_method" className="text-xs font-semibold text-slate-700">
+                  <Label htmlFor="payment_method" className="text-xs text-stone-700">
                     Disbursement Account <span className="text-red-500">*</span>
                   </Label>
                   <select
@@ -200,7 +200,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                     value={values.payment_method}
                     onChange={(e) => setFieldValue("payment_method", e.target.value)}
                     required
-                    className="w-full h-9 px-3 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                   >
                     <option value="">Select bank/cash account</option>
                     {paymentAccounts?.map((account) => (
@@ -220,7 +220,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                   size="sm"
                   onClick={() => handleCalculatePreview(values)}
                   disabled={previewLoading || !values.top_up_amount || !values.new_term_months}
-                  className="h-8 px-3 text-xs gap-1.5 font-medium border border-slate-200 hover:bg-slate-100"
+                  className="h-8 text-xs gap-1.5 border"
                 >
                   {previewLoading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -233,63 +233,63 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
 
               {/* Live Preview Panel */}
               {preview && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3 shadow-inner">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                <div className="rounded-lg border border-stone-200 bg-stone-50/70 p-3.5 space-y-3 shadow-inner">
+                  <div className="flex items-center justify-between border-b border-stone-200 pb-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-stone-600 flex items-center gap-1.5">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       Consolidated Loan Preview ({preview.interest_method})
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500">
+                    <span className="text-[11px] font-semibold text-stone-500">
                       Rate: {preview.interest_rate}%
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-                    <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs">
-                      <span className="text-slate-500 text-[11px]">Remaining Old Debt</span>
-                      <p className="font-semibold text-slate-800 text-sm mt-0.5">
+                    <div className="bg-white p-2 rounded-lg border border-stone-200/80 shadow-xs">
+                      <span className="text-stone-500 text-[11px]">Remaining Old Debt</span>
+                      <p className="font-semibold text-stone-800 text-sm mt-0.5">
                         {formatCurrency(preview.current_remaining_debt)}
                       </p>
                     </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs">
-                      <span className="text-slate-500 text-[11px]">Top-Up Cash</span>
+                    <div className="bg-white p-2 rounded-lg border border-stone-200/80 shadow-xs">
+                      <span className="text-stone-500 text-[11px]">Top-Up Cash</span>
                       <p className="font-semibold text-emerald-700 text-sm mt-0.5">
                         +{formatCurrency(preview.top_up_amount)}
                       </p>
                     </div>
                     <div className="bg-white p-2 rounded-lg border border-amber-200 shadow-xs bg-amber-50/40">
                       <span className="text-amber-800 font-medium text-[11px]">Separate Processing Fee</span>
-                      <p className="font-bold text-amber-900 text-sm mt-0.5">
+                      <p className="font-semibold text-amber-900 text-sm mt-0.5">
                         {formatCurrency(preview.processing_fee)}
                       </p>
                     </div>
 
                     <div className="bg-white p-2 rounded-lg border border-emerald-200 shadow-xs bg-emerald-50/30">
                       <span className="text-emerald-800 font-medium text-[11px]">New Principal Base</span>
-                      <p className="font-bold text-emerald-900 text-sm mt-0.5">
+                      <p className="font-semibold text-emerald-900 text-sm mt-0.5">
                         {formatCurrency(preview.new_consolidated_principal)}
                       </p>
                     </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs">
-                      <span className="text-slate-500 text-[11px]">New Monthly Due</span>
-                      <p className="font-bold text-primary text-sm mt-0.5">
+                    <div className="bg-white p-2 rounded-lg border border-stone-200/80 shadow-xs">
+                      <span className="text-stone-500 text-[11px]">New Monthly Due</span>
+                      <p className="font-semibold text-primary text-sm mt-0.5">
                         {formatCurrency(preview.new_monthly_payment)}
                       </p>
                     </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs">
-                      <span className="text-slate-500 text-[11px]">Total Interest</span>
-                      <p className="font-semibold text-slate-800 text-sm mt-0.5">
+                    <div className="bg-white p-2 rounded-lg border border-stone-200/80 shadow-xs">
+                      <span className="text-stone-500 text-[11px]">Total Interest</span>
+                      <p className="font-semibold text-stone-800 text-sm mt-0.5">
                         {formatCurrency(preview.new_total_interest)}
                       </p>
                       {Number(preview.carried_interest) > 0 && (
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-[10px] text-stone-500">
                           incl. {formatCurrency(preview.carried_interest)} old interest
                         </span>
                       )}
                     </div>
-                    <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs col-span-2 sm:col-span-1">
-                      <span className="text-slate-500 text-[11px]">Total Repayable</span>
-                      <p className="font-semibold text-slate-800 text-sm mt-0.5">
+                    <div className="bg-white p-2 rounded-lg border border-stone-200/80 shadow-xs col-span-2 sm:col-span-1">
+                      <span className="text-stone-500 text-[11px]">Total Repayable</span>
+                      <p className="font-semibold text-stone-800 text-sm mt-0.5">
                         {formatCurrency(preview.new_total_repayable)}
                       </p>
                     </div>
@@ -337,20 +337,20 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                       variant="ghost"
                       size="sm"
                       onClick={() => setShowSchedule(!showSchedule)}
-                      className="w-full justify-between text-xs font-semibold text-slate-700 h-8 hover:bg-slate-200/60"
+                      className="w-full justify-between text-xs h-8 hover:bg-stone-200/60"
                     >
                       <span>New Installments Breakdown ({preview.schedule?.length} periods)</span>
                       {showSchedule ? (
-                        <ChevronUp className="h-3.5 w-3.5 text-slate-500" />
+                        <ChevronUp className="h-3.5 w-3.5 text-stone-500" />
                       ) : (
-                        <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
+                        <ChevronDown className="h-3.5 w-3.5 text-stone-500" />
                       )}
                     </Button>
 
                     {showSchedule && (
-                      <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-slate-200 bg-white">
+                      <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-stone-200 bg-white">
                         <table className="w-full text-[11px] text-left">
-                          <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 sticky top-0">
+                          <thead className="bg-stone-50 text-stone-600 font-semibold border-b border-stone-200 sticky top-0">
                             <tr>
                               <th className="py-1.5 px-2">#</th>
                               <th className="py-1.5 px-2">Due Date</th>
@@ -360,21 +360,21 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                               <th className="py-1.5 px-2 text-right">Balance</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100 font-mono">
+                          <tbody className="divide-y divide-stone-100 font-mono">
                             {preview.schedule?.map((row, idx) => (
-                              <tr key={idx} className="hover:bg-slate-50/50">
-                                <td className="py-1 px-2 font-sans text-slate-500">{idx + 1}</td>
-                                <td className="py-1 px-2 font-sans text-slate-700">{row.due_date}</td>
-                                <td className="py-1 px-2 text-right text-slate-800 font-medium">
+                              <tr key={idx} className="hover:bg-stone-50/50">
+                                <td className="py-1 px-2 font-sans text-stone-500">{idx + 1}</td>
+                                <td className="py-1 px-2 font-sans text-stone-700">{row.due_date}</td>
+                                <td className="py-1 px-2 text-right text-stone-800 font-medium">
                                   {formatCurrency(row.principal_due)}
                                 </td>
-                                <td className="py-1 px-2 text-right text-slate-600">
+                                <td className="py-1 px-2 text-right text-stone-600">
                                   {formatCurrency(row.interest_due)}
                                 </td>
-                                <td className="py-1 px-2 text-right font-bold text-slate-900">
+                                <td className="py-1 px-2 text-right font-semibold text-stone-900">
                                   {formatCurrency(row.total_due)}
                                 </td>
-                                <td className="py-1 px-2 text-right text-slate-600">
+                                <td className="py-1 px-2 text-right text-stone-600">
                                   {formatCurrency(row.balance_after)}
                                 </td>
                               </tr>
@@ -388,7 +388,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
               )}
 
               <div className="space-y-1.5">
-                <Label htmlFor="notes" className="text-xs font-semibold text-slate-700">
+                <Label htmlFor="notes" className="text-xs text-stone-700">
                   Notes / Reason
                 </Label>
                 <Field
@@ -396,18 +396,18 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                   id="notes"
                   name="notes"
                   placeholder="Optional audit reason for this top-up..."
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[55px]"
+                  className="w-full px-3 py-2 text-xs border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[55px]"
                 />
               </div>
 
-              <DialogFooter className="pt-3 border-t border-slate-100 gap-2 sm:gap-0">
+              <DialogFooter className="pt-3 border-t border-stone-100 gap-2 sm:gap-0">
                 <Button variant="outline" type="button" onClick={handleClose} disabled={loading} className="h-9 text-xs">
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={loading || !values.top_up_amount || !values.new_term_months || !values.payment_method}
-                  className="h-9 text-xs font-semibold bg-primary hover:bg-[var(--primary-hover)] text-white gap-1.5 shadow-sm"
+                  className="h-9 text-xs gap-1.5"
                 >
                   {loading ? (
                     <>

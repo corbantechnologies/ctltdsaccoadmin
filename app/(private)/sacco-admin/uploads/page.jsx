@@ -50,7 +50,7 @@ export default function UploadHistoryPage() {
     <div className="p-4 md:p-8 space-y-6">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Upload history</h1>
-        <p className="text-sm text-slate-500 max-w-2xl">
+        <p className="text-sm text-stone-500 max-w-2xl">
           Every bulk CSV upload, with the original file and what happened to each row. Files are kept in
           the SACCO&apos;s own database, with a fingerprint (SHA-256) showing they have not been changed.
         </p>
@@ -81,7 +81,7 @@ export default function UploadHistoryPage() {
             setPage(1);
             setType(e.target.value);
           }}
-          className="border rounded px-3 h-9 text-sm bg-white"
+          className="h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
         >
           <option value="">All upload types</option>
           {TYPES.map((t) => (
@@ -91,15 +91,15 @@ export default function UploadHistoryPage() {
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading uploads...</p>
+        <p className="text-sm text-stone-500">Loading uploads...</p>
       ) : error ? (
         <p className="text-sm text-red-600">Could not load the upload history.</p>
       ) : uploads.length === 0 ? (
-        <p className="text-sm text-slate-500">No uploads found.</p>
+        <p className="text-sm text-stone-500">No uploads found.</p>
       ) : (
         <div className="border rounded bg-white overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+            <thead className="bg-stone-50 text-left text-xs uppercase text-stone-500">
               <tr>
                 <th className="px-3 py-2">Uploaded</th>
                 <th className="px-3 py-2">Type</th>
@@ -115,18 +115,18 @@ export default function UploadHistoryPage() {
                 <tr key={u.reference} className="border-t align-top">
                   <td className="px-3 py-2 whitespace-nowrap">
                     {formatDateTime(u.created_at)}
-                    <div className="text-xs text-slate-500">{u.uploaded_by}</div>
+                    <div className="text-xs text-stone-500">{u.uploaded_by}</div>
                   </td>
                   <td className="px-3 py-2">{u.transaction_type}</td>
                   <td className="px-3 py-2 max-w-xs break-words">
-                    {u.file_name || <span className="text-slate-400">(no name)</span>}
-                    <div className="text-xs text-slate-500">
+                    {u.file_name || <span className="text-stone-400">(no name)</span>}
+                    <div className="text-xs text-stone-500">
                       {u.has_file ? formatSize(u.file_size) : u.cloudinary_url ? "Older upload: copy on Cloudinary" : "No copy kept"}
                     </div>
                   </td>
                   <td className="px-3 py-2 text-right text-emerald-700">{u.success_count}</td>
                   <td className={`px-3 py-2 text-right ${u.error_count ? "text-red-600 font-semibold" : ""}`}>{u.error_count}</td>
-                  <td className="px-3 py-2 text-right text-slate-500">{u.skipped_count ?? "-"}</td>
+                  <td className="px-3 py-2 text-right text-stone-500">{u.skipped_count ?? "-"}</td>
                   <td className="px-3 py-2">
                     <div className="flex gap-2 justify-end">
                       <Link href={`/sacco-admin/uploads/${u.reference}`}>

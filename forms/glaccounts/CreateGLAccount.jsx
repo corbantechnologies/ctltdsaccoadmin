@@ -41,16 +41,16 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
             >
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b bg-white">
-                    <h2 className="text-xl font-bold text-slate-900">
+                    <h2 className="text-xl font-semibold text-stone-900">
                         Create New GL Account
                     </h2>
                     <Button
                         variant="ghost"
                         size="icon"
                         onClick={onClose}
-                        className="h-8 w-8 rounded hover:bg-slate-100 transition-colors"
+                        className="h-8 w-8 transition-colors"
                     >
-                        <X className="h-4 w-4 text-slate-500" />
+                        <X className="h-4 w-4 text-stone-500" />
                     </Button>
                 </div>
 
@@ -86,7 +86,7 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                         {({ values, setFieldValue }) => (
                             <Form className="space-y-5">
                                 <div className="space-y-2">
-                                    <Label htmlFor="name" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                                    <Label htmlFor="name" className="text-xs text-stone-700 uppercase tracking-wider">
                                         Account Name
                                     </Label>
                                     <Field
@@ -94,12 +94,12 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                                         id="name"
                                         name="name"
                                         placeholder="e.g. Cash at Bank"
-                                        className="border-slate-200 focus:border-[var(--accent)] focus:ring-[var(--accent)] h-10"
+                                        className="border-stone-200 focus:border-[var(--accent)] focus:ring-[var(--accent)] h-10"
                                         required
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="category" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                                    <Label htmlFor="category" className="text-xs text-stone-700 uppercase tracking-wider">
                                         Category
                                     </Label>
                                     <Select
@@ -108,7 +108,7 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                                         required
                                         className="w-full"
                                     >
-                                        <SelectTrigger className="border-slate-200 w-full h-10">
+                                        <SelectTrigger className="w-full">
                                             <SelectValue placeholder="Select a category" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -121,7 +121,7 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="code" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                                    <Label htmlFor="code" className="text-xs text-stone-700 uppercase tracking-wider">
                                         Account Code
                                     </Label>
                                     <Field
@@ -129,29 +129,29 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                                         id="code"
                                         name="code"
                                         placeholder="e.g. 1001"
-                                        className="border-slate-200 focus:border-[var(--accent)] focus:ring-[var(--accent)] h-10 font-mono"
+                                        className="border-stone-200 focus:border-[var(--accent)] focus:ring-[var(--accent)] h-10 font-mono"
                                         required
                                     />
                                 </div>
-                                <div className="flex items-center space-x-3 bg-slate-50 p-3 rounded border border-slate-100">
+                                <div className="flex items-center space-x-3 bg-stone-50 p-3 rounded border border-stone-100">
                                     <Checkbox
                                         id="is_active"
                                         checked={values.is_active}
                                         onCheckedChange={(checked) => setFieldValue("is_active", checked)}
-                                        className="border-slate-300 data-[state=checked]:bg-[var(--accent)] data-[state=checked]:border-[var(--accent)]"
+                                        className="border-stone-300 data-[state=checked]:bg-[var(--accent)] data-[state=checked]:border-[var(--accent)]"
                                     />
-                                    <Label htmlFor="is_active" className="text-sm font-medium text-slate-700 cursor-pointer">
+                                    <Label htmlFor="is_active" className="text-sm font-medium text-stone-700 cursor-pointer">
                                         Is this account active?
                                     </Label>
                                 </div>
-                                <div className="flex items-center space-x-3 bg-slate-50 p-3 rounded border border-slate-100">
+                                <div className="flex items-center space-x-3 bg-stone-50 p-3 rounded border border-stone-100">
                                     <Checkbox
                                         id="is_current_account"
                                         checked={values.is_current_account}
                                         onCheckedChange={(checked) => setFieldValue("is_current_account", checked)}
-                                        className="border-slate-300 data-[state=checked]:bg-[var(--accent)] data-[state=checked]:border-[var(--accent)]"
+                                        className="border-stone-300 data-[state=checked]:bg-[var(--accent)] data-[state=checked]:border-[var(--accent)]"
                                     />
-                                    <Label htmlFor="is_current_account" className="text-sm font-medium text-slate-700 cursor-pointer">
+                                    <Label htmlFor="is_current_account" className="text-sm font-medium text-stone-700 cursor-pointer">
                                         Is this a current account?
                                     </Label>
                                 </div>
@@ -161,13 +161,13 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                                         type="button"
                                         variant="ghost"
                                         onClick={onClose}
-                                        className="text-slate-500 hover:text-slate-700 font-bold text-xs"
+                                        className="text-stone-500 hover:text-stone-700 text-xs"
                                     >
                                         Cancel
                                     </Button>
-                                    <Button
+                                    <Button variant="outline"
                                         type="submit"
-                                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold h-10 px-8 rounded shadow-lg shadow-[var(--accent)]/20 animate-in fade-in slide-in-from-bottom-2 duration-300"
+                                        className="shadow-[var(--accent)]/20 animate-in fade-in slide-in-from-bottom-2 duration-300"
                                         disabled={loading}
                                     >
                                         {loading ? "Creating..." : "Create Account"}

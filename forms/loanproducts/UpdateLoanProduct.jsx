@@ -35,7 +35,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="w-[95vw] sm:max-w-4xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold">
+          <DialogTitle className="text-xl font-semibold">
             Update Loan Product: {loanProduct?.name}
           </DialogTitle>
         </DialogHeader>
@@ -101,13 +101,13 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
               {/* Top 2-Column Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Column 1: Basic Information */}
-                <div className="space-y-4 bg-slate-50/60 p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-sm font-bold text-slate-800 border-b pb-2">
+                <div className="space-y-4 bg-stone-50/60 p-4 border border-stone-200 rounded-lg">
+                  <h3 className="text-sm font-semibold text-stone-800 border-b pb-2">
                     1. Basic Product Information
                   </h3>
 
                   <div className="space-y-2">
-                    <Label htmlFor="name" className="text-black font-medium">
+                    <Label htmlFor="name" className="font-medium">
                       Product Name
                     </Label>
                     <Field
@@ -116,12 +116,12 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       name="name"
                       type="text"
                       required
-                      className="border-slate-300 bg-white"
+                      className="border-stone-300 bg-white"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="interest_rate" className="text-black font-medium">
+                    <Label htmlFor="interest_rate" className="font-medium">
                       Interest Rate (%)
                     </Label>
                     <Field
@@ -129,14 +129,14 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       type="number"
                       id="interest_rate"
                       name="interest_rate"
-                      className="border-slate-300 bg-white"
+                      className="border-stone-300 bg-white"
                       required
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label htmlFor="processing_fee_type" className="text-black font-medium">
+                      <Label htmlFor="processing_fee_type" className="font-medium">
                         Processing Fee Type
                       </Label>
                       <Select
@@ -148,7 +148,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           setFieldValue("processing_fee_fixed_amount", 0);
                         }}
                       >
-                        <SelectTrigger className={`border-slate-300 bg-white w-full ${values.is_onboarding_only ? "opacity-60 cursor-not-allowed" : ""}`}>
+                        <SelectTrigger className={`border-stone-300 bg-white w-full ${values.is_onboarding_only ? "opacity-60 cursor-not-allowed" : ""}`}>
                           <SelectValue placeholder="Select Fee Type" />
                         </SelectTrigger>
                         <SelectContent>
@@ -160,7 +160,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
 
                     {values.processing_fee_type === "Percentage" ? (
                       <div className="space-y-2">
-                        <Label htmlFor="processing_fee" className="text-black font-medium">
+                        <Label htmlFor="processing_fee" className="font-medium">
                           Processing Fee (%)
                         </Label>
                         <Field
@@ -168,13 +168,13 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           type="number"
                           id="processing_fee"
                           name="processing_fee"
-                          className="border-slate-300 bg-white"
+                          className="border-stone-300 bg-white"
                           required
                         />
                       </div>
                     ) : (
                       <div className="space-y-2">
-                        <Label htmlFor="processing_fee_fixed_amount" className="text-black font-medium">
+                        <Label htmlFor="processing_fee_fixed_amount" className="font-medium">
                           Processing Fee (KES)
                         </Label>
                         <Field
@@ -182,7 +182,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           type="number"
                           id="processing_fee_fixed_amount"
                           name="processing_fee_fixed_amount"
-                          className="border-slate-300 bg-white"
+                          className="border-stone-300 bg-white"
                           required
                         />
                       </div>
@@ -206,7 +206,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       className="h-4 w-4 accent-amber-600"
                     />
                     <div>
-                      <Label htmlFor="is_onboarding_only" className="text-amber-800 font-semibold cursor-pointer text-xs">
+                      <Label htmlFor="is_onboarding_only" className="text-amber-800 cursor-pointer text-xs">
                         Onboarding Only Product
                       </Label>
                       <p className="text-[11px] text-amber-600">Reserved for legacy loan onboarding.</p>
@@ -215,13 +215,13 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                 </div>
 
                 {/* Column 2: GL Account Mapping */}
-                <div className="space-y-4 bg-slate-50/60 p-4 border border-slate-200 rounded-lg">
-                  <h3 className="text-sm font-bold text-slate-800 border-b pb-2">
+                <div className="space-y-4 bg-stone-50/60 p-4 border border-stone-200 rounded-lg">
+                  <h3 className="text-sm font-semibold text-stone-800 border-b pb-2">
                     2. General Ledger (GL) Mapping
                   </h3>
 
                   <div className="space-y-2">
-                    <Label htmlFor="gl_principal_asset" className="text-black font-medium">
+                    <Label htmlFor="gl_principal_asset" className="font-medium">
                       Principal GL Account (Asset)
                     </Label>
                     <Select
@@ -229,7 +229,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       onValueChange={(value) => setFieldValue("gl_principal_asset", value)}
                       disabled={isLoadingGL}
                     >
-                      <SelectTrigger className="border-slate-300 bg-white w-full">
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Principal Account" />
                       </SelectTrigger>
                       <SelectContent>
@@ -243,7 +243,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="gl_interest_revenue" className="text-black font-medium">
+                    <Label htmlFor="gl_interest_revenue" className="font-medium">
                       Interest GL Account (Revenue)
                     </Label>
                     <Select
@@ -251,7 +251,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       onValueChange={(value) => setFieldValue("gl_interest_revenue", value)}
                       disabled={isLoadingGL}
                     >
-                      <SelectTrigger className="border-slate-300 bg-white w-full">
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Interest Account" />
                       </SelectTrigger>
                       <SelectContent>
@@ -265,7 +265,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="gl_penalty_revenue" className="text-black font-medium">
+                    <Label htmlFor="gl_penalty_revenue" className="font-medium">
                       Penalty GL Account (Revenue)
                     </Label>
                     <Select
@@ -273,7 +273,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       onValueChange={(value) => setFieldValue("gl_penalty_revenue", value)}
                       disabled={isLoadingGL}
                     >
-                      <SelectTrigger className="border-slate-300 bg-white w-full">
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Penalty Account" />
                       </SelectTrigger>
                       <SelectContent>
@@ -287,7 +287,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="gl_processing_fee_revenue" className="text-black font-medium">
+                    <Label htmlFor="gl_processing_fee_revenue" className="font-medium">
                       Processing Fee GL Account (Revenue)
                     </Label>
                     <Select
@@ -295,7 +295,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                       onValueChange={(value) => setFieldValue("gl_processing_fee_revenue", value)}
                       disabled={isLoadingGL}
                     >
-                      <SelectTrigger className="border-slate-300 bg-white w-full">
+                      <SelectTrigger className="w-full">
                         <SelectValue placeholder="Processing Fee Account" />
                       </SelectTrigger>
                       <SelectContent>
@@ -311,8 +311,8 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
               </div>
 
               {/* Bottom Full-Width Section: Rules & Limits */}
-              <div className="bg-slate-50/60 p-4 border border-slate-200 rounded-lg space-y-4">
-                <h3 className="text-sm font-bold text-slate-800 border-b pb-2">
+              <div className="bg-stone-50/60 p-4 border border-stone-200 rounded-lg space-y-4">
+                <h3 className="text-sm font-semibold text-stone-800 border-b pb-2">
                   3. Product Rules & Limits (Optional)
                 </h3>
 
@@ -322,7 +322,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                     {/* Principal Bounds */}
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label htmlFor="min_principal_amount" className="text-xs text-slate-700 font-medium">
+                        <Label htmlFor="min_principal_amount" className="text-xs text-stone-700 font-medium">
                           Min Principal (KES)
                         </Label>
                         <Field
@@ -331,11 +331,11 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           id="min_principal_amount"
                           name="min_principal_amount"
                           placeholder="e.g. 1000"
-                          className="border-slate-300 bg-white text-sm"
+                          className="border-stone-300 bg-white text-sm"
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label htmlFor="max_principal_amount" className="text-xs text-slate-700 font-medium">
+                        <Label htmlFor="max_principal_amount" className="text-xs text-stone-700 font-medium">
                           Max Principal (KES)
                         </Label>
                         <Field
@@ -344,7 +344,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           id="max_principal_amount"
                           name="max_principal_amount"
                           placeholder="e.g. 50000"
-                          className="border-slate-300 bg-white text-sm"
+                          className="border-stone-300 bg-white text-sm"
                         />
                       </div>
                     </div>
@@ -352,7 +352,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                     {/* Term Bounds */}
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label htmlFor="min_term_months" className="text-xs text-slate-700 font-medium">
+                        <Label htmlFor="min_term_months" className="text-xs text-stone-700 font-medium">
                           Min Term (Months)
                         </Label>
                         <Field
@@ -361,11 +361,11 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           id="min_term_months"
                           name="min_term_months"
                           placeholder="e.g. 1"
-                          className="border-slate-300 bg-white text-sm"
+                          className="border-stone-300 bg-white text-sm"
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label htmlFor="max_term_months" className="text-xs text-slate-700 font-medium">
+                        <Label htmlFor="max_term_months" className="text-xs text-stone-700 font-medium">
                           Max Term (Months)
                         </Label>
                         <Field
@@ -374,7 +374,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           id="max_term_months"
                           name="max_term_months"
                           placeholder="e.g. 36"
-                          className="border-slate-300 bg-white text-sm"
+                          className="border-stone-300 bg-white text-sm"
                         />
                       </div>
                     </div>
@@ -383,7 +383,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   {/* Right Rules Column */}
                   <div className="space-y-3">
                     {/* Savings Multiplier Rule */}
-                    <div className="space-y-2 p-3 bg-white border border-slate-200 rounded">
+                    <div className="space-y-2 p-3 bg-white border border-stone-200 rounded">
                       <div className="flex items-center gap-2">
                         <input
                           type="checkbox"
@@ -392,13 +392,13 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           onChange={(e) => setFieldValue("rule_savings_multiplier_enabled", e.target.checked)}
                           className="h-4 w-4"
                         />
-                        <Label htmlFor="rule_savings_multiplier_enabled" className="text-xs font-semibold text-slate-800 cursor-pointer">
+                        <Label htmlFor="rule_savings_multiplier_enabled" className="text-xs text-stone-800 cursor-pointer">
                           Enable Savings Multiplier Rule
                         </Label>
                       </div>
                       {values.rule_savings_multiplier_enabled && (
                         <div className="space-y-1 pt-1">
-                          <Label htmlFor="max_savings_multiplier" className="text-[11px] text-slate-600">
+                          <Label htmlFor="max_savings_multiplier" className="text-[11px] text-stone-600">
                             Max Multiplier (e.g. 3.0 = 3x savings)
                           </Label>
                           <Field
@@ -407,14 +407,14 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                             step="0.1"
                             id="max_savings_multiplier"
                             name="max_savings_multiplier"
-                            className="border-slate-300 text-sm"
+                            className="border-stone-300 text-sm"
                           />
                         </div>
                       )}
                     </div>
 
                     {/* First-Time Applicant Rule */}
-                    <div className="space-y-2 p-3 bg-white border border-slate-200 rounded">
+                    <div className="space-y-2 p-3 bg-white border border-stone-200 rounded">
                       <div className="flex items-center gap-2">
                         <input
                           type="checkbox"
@@ -423,14 +423,14 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                           onChange={(e) => setFieldValue("rule_first_time_applicant_enabled", e.target.checked)}
                           className="h-4 w-4"
                         />
-                        <Label htmlFor="rule_first_time_applicant_enabled" className="text-xs font-semibold text-slate-800 cursor-pointer">
+                        <Label htmlFor="rule_first_time_applicant_enabled" className="text-xs text-stone-800 cursor-pointer">
                           Enable First-Time Applicant Rule
                         </Label>
                       </div>
                       {values.rule_first_time_applicant_enabled && (
                         <div className="grid grid-cols-2 gap-2 pt-1">
                           <div className="space-y-1">
-                            <Label htmlFor="first_time_max_savings_percent" className="text-[11px] text-slate-600">
+                            <Label htmlFor="first_time_max_savings_percent" className="text-[11px] text-stone-600">
                               Max Savings % (e.g. 80.0%)
                             </Label>
                             <Field
@@ -439,11 +439,11 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                               step="1"
                               id="first_time_max_savings_percent"
                               name="first_time_max_savings_percent"
-                              className="border-slate-300 text-sm"
+                              className="border-stone-300 text-sm"
                             />
                           </div>
                           <div className="space-y-1">
-                            <Label htmlFor="first_time_max_principal" className="text-[11px] text-slate-600">
+                            <Label htmlFor="first_time_max_principal" className="text-[11px] text-stone-600">
                               Principal Cap (KES)
                             </Label>
                             <Field
@@ -452,7 +452,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                               id="first_time_max_principal"
                               name="first_time_max_principal"
                               placeholder="e.g. 20000"
-                              className="border-slate-300 text-sm"
+                              className="border-stone-300 text-sm"
                             />
                           </div>
                         </div>
@@ -467,13 +467,11 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-slate-300 text-slate-700 hover:bg-slate-100 px-6"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="bg-primary hover:opacity-90 text-white px-8"
                   disabled={loading}
                 >
                   {loading ? "Updating..." : "Update Product"}

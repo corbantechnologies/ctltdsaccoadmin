@@ -72,7 +72,7 @@ export default function PnLReport() {
                                 <TableCell className="text-right">{formatCurrency(acc.balance)}</TableCell>
                             </TableRow>
                         ))}
-                        <TableRow className="font-bold bg-muted/70">
+                        <TableRow className="font-semibold bg-muted/70">
                             <TableCell>Total Revenue</TableCell>
                             <TableCell className="text-right">{formatCurrency(revenue.total)}</TableCell>
                         </TableRow>
@@ -85,15 +85,15 @@ export default function PnLReport() {
                                 <TableCell className="text-right">{formatCurrency(acc.balance)}</TableCell>
                             </TableRow>
                         ))}
-                        <TableRow className="font-bold bg-muted/70">
+                        <TableRow className="font-semibold bg-muted/70">
                             <TableCell>Total Expenses</TableCell>
                             <TableCell className="text-right">{formatCurrency(expenses.total)}</TableCell>
                         </TableRow>
 
                         {/* Net Income */}
                         <TableRow className="bg-primary/5 border-t-2 border-primary">
-                            <TableCell className="font-bold text-lg">Net Income / (Loss)</TableCell>
-                            <TableCell className={`text-right font-bold text-lg ${net_income >= 0 ? "text-green-600" : "text-red-600"}`}>
+                            <TableCell className="font-semibold text-lg">Net Income / (Loss)</TableCell>
+                            <TableCell className={`text-right font-semibold text-lg ${net_income >= 0 ? "text-green-600" : "text-red-600"}`}>
                                 {formatCurrency(net_income)}
                             </TableCell>
                         </TableRow>

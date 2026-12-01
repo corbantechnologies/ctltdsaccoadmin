@@ -56,7 +56,7 @@ export default function BalanceSheet() {
                                     <TableCell className="text-right font-mono">{formatCurrency(Math.abs(acc.balance))}</TableCell>
                                 </TableRow>
                             ))}
-                            <TableRow className="font-bold bg-muted/70">
+                            <TableRow className="font-semibold bg-muted/70">
                                 <TableCell>Total Assets</TableCell>
                                 <TableCell className="text-right">{formatCurrency(assets.total)}</TableCell>
                             </TableRow>
@@ -78,7 +78,7 @@ export default function BalanceSheet() {
                                     <TableCell className="text-right font-mono">{formatCurrency(Math.abs(acc.balance))}</TableCell>
                                 </TableRow>
                             ))}
-                            <TableRow className="font-bold bg-muted/70">
+                            <TableRow className="font-semibold bg-muted/70">
                                 <TableCell>Total Liabilities</TableCell>
                                 <TableCell className="text-right">{formatCurrency(liabilities.total)}</TableCell>
                             </TableRow>
@@ -100,11 +100,11 @@ export default function BalanceSheet() {
                                     <TableCell className="text-right font-mono">{formatCurrency(Math.abs(acc.balance))}</TableCell>
                                 </TableRow>
                             ))}
-                            <TableRow className="font-bold bg-muted/70">
+                            <TableRow className="font-semibold bg-muted/70">
                                 <TableCell>Current Period Net Income</TableCell>
                                 <TableCell className="text-right">{formatCurrency(equity.current_period_net_income)}</TableCell>
                             </TableRow>
-                            <TableRow className="font-bold bg-muted/70">
+                            <TableRow className="font-semibold bg-muted/70">
                                 <TableCell>Total Equity</TableCell>
                                 <TableCell className="text-right">{formatCurrency(equity.total)}</TableCell>
                             </TableRow>
@@ -112,7 +112,7 @@ export default function BalanceSheet() {
                     </Table>
                 </div>
 
-                <div className="pt-6 border-t flex justify-between text-lg font-bold">
+                <div className="pt-6 border-t flex justify-between text-lg font-semibold">
                     <span>Total Liabilities + Equity</span>
                     <span>{formatCurrency(totals.total_liabilities_and_equity)}</span>
                 </div>

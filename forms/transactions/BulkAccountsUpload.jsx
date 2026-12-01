@@ -79,24 +79,24 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
         <Dialog open={openModal} onOpenChange={(open) => { if (!loading) closeModal(); }}>
             <DialogContent className="w-full sm:max-w-xl h-auto p-4 sm:p-6 bg-white shrink-0">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-bold ">
+                    <DialogTitle className="text-2xl font-semibold ">
                         Bulk Combined Accounts Upload (CSV)
                     </DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-4">
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-stone-500">
                             Upload a CSV file containing combined account updates. Make sure it matches the required schema before importing.
                         </p>
 
                         <div
                             className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center text-center ${
                                 loading
-                                    ? "border-primary/30 bg-gray-50/50 cursor-not-allowed"
+                                    ? "border-primary/30 bg-stone-50/50 cursor-not-allowed"
                                     : file
                                     ? "border-green-500 bg-green-50/50"
-                                    : "border-gray-300 hover:border-black"
+                                    : "border-stone-300 hover:border-stone-300"
                             } transition-colors cursor-pointer`}
                             onClick={() => !file && !loading && fileInputRef.current?.click()}
                         >
@@ -115,8 +115,8 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
                                         <Loader2 className="w-8 h-8 animate-spin" />
                                     </div>
                                     <div>
-                                        <p className="font-semibold text-gray-900">Uploading accounts data...</p>
-                                        <p className="text-sm text-gray-500">
+                                        <p className="font-semibold text-stone-900">Uploading accounts data...</p>
+                                        <p className="text-sm text-stone-500">
                                             Please do not close this window
                                         </p>
                                     </div>
@@ -127,8 +127,8 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
                                         <FileUp className="w-8 h-8" />
                                     </div>
                                     <div>
-                                        <p className="font-semibold text-gray-900">{file.name}</p>
-                                        <p className="text-sm text-gray-500">
+                                        <p className="font-semibold text-stone-900">{file.name}</p>
+                                        <p className="text-sm text-stone-500">
                                             {(file.size / 1024).toFixed(2)} KB
                                         </p>
                                     </div>
@@ -147,13 +147,13 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
                                 </div>
                             ) : (
                                 <div className="flex flex-col items-center space-y-2">
-                                    <div className="p-3 bg-gray-100 rounded text-gray-500">
+                                    <div className="p-3 bg-stone-100 rounded text-stone-500">
                                         <FileUp className="w-8 h-8" />
                                     </div>
-                                    <p className="font-semibold text-gray-700">
+                                    <p className="font-semibold text-stone-700">
                                         Click to browse 
                                     </p>
-                                    <p className="text-sm text-gray-500">Only CSV files are supported</p>
+                                    <p className="text-sm text-stone-500">Only CSV files are supported</p>
                                 </div>
                             )}
                         </div>
@@ -168,13 +168,13 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
                                 closeModal();
                             }}
                             disabled={loading}
-                            className="border-black text-black hover:bg-gray-100 text-base py-2 px-4 w-full sm:w-auto"
+                            className="w-full sm:w-auto"
                         >
                             Cancel
                         </Button>
                         <Button
                             type="submit"
-                            className="bg-primary hover:bg-[var(--primary-hover)] text-white text-base py-2 px-4 w-full sm:w-auto flex items-center justify-center gap-2"
+                            className="w-full sm:w-auto flex items-center justify-center gap-2"
                             disabled={loading || !file}
                         >
                             {loading ? (

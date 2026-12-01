@@ -63,7 +63,7 @@ export default function MemberFinancialSummary({ summary, memberNo, summaryYear,
   if (!summary) return null;
 
   return (
-    <Card className="shadow-md">
+    <Card className="shadow-sm">
       <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <CardTitle className="text-xl">Financial Summary</CardTitle>
@@ -229,7 +229,7 @@ function SummaryTabContent({ data, type, emptyMessage }) {
                   onClick={() => setSelectedAccountIndex(idx)}
                   className={`px-4 py-2 rounded text-xs font-medium border transition-all ${
                     isActive
-                      ? "bg-primary text-primary-foreground border-primary font-bold shadow-sm"
+                      ? "bg-primary text-primary-foreground border-primary font-semibold shadow-sm"
                       : "bg-background hover:bg-muted text-muted-foreground border-input"
                   }`}
                 >
@@ -250,35 +250,35 @@ function SummaryTabContent({ data, type, emptyMessage }) {
           
           return (
             <>
-              <div className="bg-secondary/30 p-5 rounded-xl border">
+              <div className="bg-secondary/30 p-5 rounded-lg border">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                   Opening Balance
                 </p>
-                <p className="font-bold text-lg xl:text-2xl tabular-nums break-words">
+                <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words">
                   {formatCurrency(openingBalance)}
                 </p>
               </div>
-              <div className="bg-secondary/30 p-5 rounded-xl border">
+              <div className="bg-secondary/30 p-5 rounded-lg border">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                   Total Deposits
                 </p>
-                <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-green-700">
+                <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-green-700">
                   {formatCurrency(selectedAccount.totals?.total_deposits || 0)}
                 </p>
               </div>
-              <div className="bg-secondary/30 p-5 rounded-xl border">
+              <div className="bg-secondary/30 p-5 rounded-lg border">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                   Total Withdrawals
                 </p>
-                <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-red-700">
+                <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-red-700">
                   {formatCurrency(totalWithdrawals)}
                 </p>
               </div>
-              <div className="bg-secondary/30 p-5 rounded-xl border">
+              <div className="bg-secondary/30 p-5 rounded-lg border">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                   Closing Balance
                 </p>
-                <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-blue-700">
+                <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-blue-700">
                   {formatCurrency(closingBalance)}
                 </p>
               </div>
@@ -292,43 +292,43 @@ function SummaryTabContent({ data, type, emptyMessage }) {
           
           return (
           <>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Opening Balance
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words">
                 {formatCurrency(openingBalance)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Principal
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words">
                 {formatCurrency(selectedAccount.initial_principal || 0)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Disbursed
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-blue-700">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-blue-700">
                 {formatCurrency(selectedAccount.totals?.total_disbursed || 0)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Repaid
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-green-700">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-green-700">
                 {formatCurrency(selectedAccount.totals?.total_repaid || 0)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Closing Balance
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-red-700">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-red-700">
                 {formatCurrency(closingBalance)}
               </p>
             </div>
@@ -340,43 +340,43 @@ function SummaryTabContent({ data, type, emptyMessage }) {
           const openingBalance = selectedAccount.monthly_summary?.[0]?.opening_balance || 0;
           return (
           <>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Opening Balance
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words">
                 {formatCurrency(openingBalance)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Target Amount
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words">
                 {formatCurrency(selectedAccount.totals?.target_amount || 0)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Paid (Year)
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-green-700">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-green-700">
                 {formatCurrency(selectedAccount.totals?.total_paid_yearly || 0)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Total Paid
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-green-700">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-green-700">
                 {formatCurrency(selectedAccount.totals?.total_paid_to_date || 0)}
               </p>
             </div>
-            <div className="bg-secondary/30 p-5 rounded-xl border">
+            <div className="bg-secondary/30 p-5 rounded-lg border">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 Remaining
               </p>
-              <p className="font-bold text-lg xl:text-2xl tabular-nums break-words text-red-700">
+              <p className="font-semibold text-lg xl:text-2xl tabular-nums break-words text-red-700">
                 {formatCurrency(selectedAccount.totals?.balance_remaining || 0)}
               </p>
             </div>
@@ -386,7 +386,7 @@ function SummaryTabContent({ data, type, emptyMessage }) {
       </div>
 
       {/* Monthly Table - Horizontal Scroll on Mobile */}
-      <div className="rounded-xl border overflow-hidden">
+      <div className="rounded-lg border overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader className="bg-muted">
@@ -412,7 +412,7 @@ function SummaryTabContent({ data, type, emptyMessage }) {
                   <TableHead className="text-right text-green-600">Payments</TableHead>
                 )}
 
-                <TableHead className="text-right font-bold bg-muted/80">Closing</TableHead>
+                <TableHead className="text-right bg-muted/80">Closing</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -473,7 +473,7 @@ function SummaryTabContent({ data, type, emptyMessage }) {
                     </TableCell>
                   )}
 
-                  <TableCell className="text-right font-bold bg-muted/30">
+                  <TableCell className="text-right font-semibold bg-muted/30">
                     {formatCurrency(month.closing_balance)}
                   </TableCell>
                 </TableRow>

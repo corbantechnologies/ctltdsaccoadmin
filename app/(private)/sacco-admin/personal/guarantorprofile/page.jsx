@@ -94,25 +94,25 @@ export default function GuarantorProfilePage() {
   };
 
 const GuarantorProfileSkeleton = () => (
-  <div className="mx-auto p-4 sm:p-6 space-y-6 animate-pulse">
+  <div className="w-full space-y-6 animate-pulse">
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-48 bg-slate-200 rounded" />
-        <div className="h-4 w-64 bg-slate-200 rounded" />
+        <div className="h-6 w-48 bg-stone-200 rounded" />
+        <div className="h-4 w-64 bg-stone-200 rounded" />
       </div>
     </div>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="h-28 bg-slate-200 rounded-lg" />
-      <div className="h-28 bg-slate-200 rounded-lg" />
-      <div className="h-28 bg-slate-200 rounded-lg" />
+      <div className="h-28 bg-stone-200 rounded-lg" />
+      <div className="h-28 bg-stone-200 rounded-lg" />
+      <div className="h-28 bg-stone-200 rounded-lg" />
     </div>
-    <div className="h-96 bg-slate-200 rounded-lg" />
+    <div className="h-96 bg-stone-200 rounded-lg" />
   </div>
 );
 
   if (isPending) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="w-full">
         <GuarantorProfileSkeleton />
       </div>
     );
@@ -146,7 +146,7 @@ const GuarantorProfileSkeleton = () => (
     {
       label: "Active Guarantees",
       value: `${profile.active_guarantees_count} / ${profile.max_active_guarantees}`,
-      color: "text-gray-900",
+      color: "text-stone-900",
     },
   ];
 
@@ -160,14 +160,14 @@ const GuarantorProfileSkeleton = () => (
       case "Pending":
         return "bg-amber-100 text-amber-700 hover:bg-amber-200 border-amber-200";
       default:
-        return "bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200";
+        return "bg-stone-100 text-stone-700 hover:bg-stone-200 border-stone-200";
     }
   };
 
   return (
     <div className="space-y-6 mx-auto px-4 py-4">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-gray-900">
+        <h1 className="text-xl font-semibold tracking-tight text-stone-900">
           Guarantor Profile
         </h1>
         <p className="text-muted-foreground">
@@ -297,7 +297,7 @@ const GuarantorProfileSkeleton = () => (
             <DialogTitle>Review Guarantee Request</DialogTitle>
             <DialogDescription>
               Action request from{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-stone-900">
                 {selectedRequest?.loan_application_details?.member}
               </span>
             </DialogDescription>
@@ -404,7 +404,7 @@ const GuarantorProfileSkeleton = () => (
                         <div className="max-h-[300px] overflow-auto">
                           <Table>
                             <TableHeader>
-                              <TableRow className="bg-gray-50/50">
+                              <TableRow className="bg-stone-50/50">
                                 <TableHead className="w-[100px]">Date</TableHead>
                                 <TableHead>Principal</TableHead>
                                 <TableHead>Interest</TableHead>
@@ -485,7 +485,7 @@ const GuarantorProfileSkeleton = () => (
                       <div className="space-y-2">
                         <Label htmlFor="amount">Amount to Guarantee</Label>
                         <div className="relative">
-                          <span className="absolute left-3 top-2.5 text-gray-500">
+                          <span className="absolute left-3 top-2.5 text-stone-500">
                             KES
                           </span>
                           <Input

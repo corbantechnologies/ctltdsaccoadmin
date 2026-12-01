@@ -18,13 +18,13 @@ function Inline({ text }) {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**"))
       return (
-        <strong key={i} className="font-semibold text-slate-900">
+        <strong key={i} className="font-semibold text-stone-900">
           {part.slice(2, -2)}
         </strong>
       );
     if (part.startsWith("`") && part.endsWith("`") && part.length > 1)
       return (
-        <code key={i} className="rounded bg-slate-100 px-1 py-0.5 text-[12px] text-slate-800">
+        <code key={i} className="rounded bg-stone-100 px-1 py-0.5 text-[12px] text-stone-800">
           {part.slice(1, -1)}
         </code>
       );
@@ -108,34 +108,34 @@ export default function GuideView({ markdown }) {
   const sections = blocks.filter((b) => b.type === "h" && b.level === 2);
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 lg:grid lg:grid-cols-[220px_1fr] lg:gap-8">
+    <div className="w-full lg:grid lg:grid-cols-[220px_1fr] lg:gap-8">
       <nav className="hidden lg:block">
         <div className="sticky top-20 space-y-1 text-sm">
-          <p className="font-semibold text-slate-900 mb-2">On this page</p>
+          <p className="font-semibold text-stone-900 mb-2">On this page</p>
           {sections.map((s) => (
-            <a key={s.text} href={`#${slug(s.text)}`} className="block text-slate-600 hover:text-[var(--primary)]">
+            <a key={s.text} href={`#${slug(s.text)}`} className="block text-stone-600 hover:text-[var(--primary)]">
               {s.text}
             </a>
           ))}
         </div>
       </nav>
-      <article className="space-y-4 text-sm leading-relaxed text-slate-700 min-w-0">
+      <article className="space-y-4 text-sm leading-relaxed text-stone-700 min-w-0">
         {blocks.map((b, idx) => {
           if (b.type === "h") {
             if (b.level === 1)
               return (
-                <h1 key={idx} className="text-2xl font-bold text-slate-900">
+                <h1 key={idx} className="text-xl font-semibold text-stone-900">
                   {b.text}
                 </h1>
               );
             if (b.level === 2)
               return (
-                <h2 key={idx} id={slug(b.text)} className="scroll-mt-20 pt-4 text-lg font-semibold text-slate-900 border-b pb-1">
+                <h2 key={idx} id={slug(b.text)} className="scroll-mt-20 pt-4 text-lg font-semibold text-stone-900 border-b pb-1">
                   {b.text}
                 </h2>
               );
             return (
-              <h3 key={idx} id={slug(b.text)} className="scroll-mt-20 pt-2 font-semibold text-slate-900">
+              <h3 key={idx} id={slug(b.text)} className="scroll-mt-20 pt-2 font-semibold text-stone-900">
                 {b.text}
               </h3>
             );
@@ -145,10 +145,10 @@ export default function GuideView({ markdown }) {
             return (
               <div key={idx} className="overflow-x-auto rounded-lg border">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50">
+                  <thead className="bg-stone-50">
                     <tr>
                       {b.rows[0].map((c, j) => (
-                        <th key={j} className="px-3 py-2 font-semibold text-slate-900">
+                        <th key={j} className="px-3 py-2 font-semibold text-stone-900">
                           <Inline text={c} />
                         </th>
                       ))}

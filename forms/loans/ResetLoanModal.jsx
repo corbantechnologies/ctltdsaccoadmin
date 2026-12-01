@@ -60,7 +60,7 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
               <RotateCcw className="h-4 w-4 text-red-600" />
             </div>
             <div>
-              <DialogTitle className="text-base font-bold text-slate-900">
+              <DialogTitle className="text-base font-semibold text-stone-900">
                 Reset Loan Account to Initial State
               </DialogTitle>
               <span className="text-[11px] font-semibold text-red-600 uppercase tracking-wider">
@@ -68,15 +68,15 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
               </span>
             </div>
           </div>
-          <DialogDescription className="text-xs text-slate-500 pt-1">
+          <DialogDescription className="text-xs text-stone-500 pt-1">
             Restores this loan account back to its initial approved contract terms (original principal, term, and interest).
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleReset} className="space-y-4 pt-1">
           {/* Accounting Impact Card */}
-          <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-xs text-amber-950 space-y-1.5">
-            <div className="flex items-center gap-1.5 font-bold text-amber-900">
+          <div className="rounded-lg border border-amber-200/80 bg-amber-50/70 p-3 text-xs text-amber-950 space-y-1.5">
+            <div className="flex items-center gap-1.5 font-semibold text-amber-900">
               <ShieldCheck className="h-4 w-4 text-amber-700 shrink-0" />
               General Ledger (GL) Impact & Audit Trail
             </div>
@@ -87,13 +87,13 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
 
           {/* Mode Selector */}
           <div className="space-y-2">
-            <Label className="text-xs font-semibold text-slate-700">Select Reset Mode</Label>
+            <Label className="text-xs text-stone-700">Select Reset Mode</Label>
             <div className="space-y-2">
               <label
                 className={`flex items-start gap-2.5 p-3 rounded-lg border text-xs cursor-pointer transition-colors ${
                   mode === "keep_payments"
-                    ? "border-primary bg-primary/5 text-slate-900"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-primary bg-primary/5 text-stone-900"
+                    : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
                 }`}
               >
                 <input
@@ -105,10 +105,10 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
                   className="mt-0.5"
                 />
                 <div>
-                  <span className="font-semibold block text-slate-900">
+                  <span className="font-semibold block text-stone-900">
                     Restore Initial Schedule & Re-apply Payments (Recommended)
                   </span>
-                  <span className="text-[11px] text-slate-500 block mt-0.5">
+                  <span className="text-[11px] text-stone-500 block mt-0.5">
                     Reverses top-ups and rewinds schedule to day 1, then cleanly replays all completed repayments through the waterfall.
                   </span>
                 </div>
@@ -117,8 +117,8 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
               <label
                 className={`flex items-start gap-2.5 p-3 rounded-lg border text-xs cursor-pointer transition-colors ${
                   mode === "wipe_all"
-                    ? "border-red-500 bg-red-50/20 text-slate-900"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-red-500 bg-red-50/20 text-stone-900"
+                    : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
                 }`}
               >
                 <input
@@ -133,7 +133,7 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
                   <span className="font-semibold block text-red-700 flex items-center gap-1">
                     <AlertTriangle className="h-3 w-3 text-red-600" /> Complete Day 0 Wipe
                   </span>
-                  <span className="text-[11px] text-slate-500 block mt-0.5">
+                  <span className="text-[11px] text-stone-500 block mt-0.5">
                     Reverses all top-ups AND all payment transactions in the GL. Returns the loan to freshly-disbursed (KES 0 paid).
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
 
           {/* Reason Input */}
           <div className="space-y-1.5">
-            <Label htmlFor="reset_reason" className="text-xs font-semibold text-slate-700">
+            <Label htmlFor="reset_reason" className="text-xs text-stone-700">
               Reason for Reset <span className="text-red-500">*</span>
             </Label>
             <textarea
@@ -153,18 +153,18 @@ export default function ResetLoanModal({ isOpen, onClose, refetchLoan, loan }) {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="e.g. Contract correction, test rerun, or reversal of accidental top-up..."
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[60px]"
+              className="w-full text-xs px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
             />
           </div>
 
-          <DialogFooter className="pt-2 border-t border-slate-100 gap-2 sm:gap-0">
+          <DialogFooter className="pt-2 border-t border-stone-100 gap-2 sm:gap-0">
             <Button variant="outline" type="button" onClick={onClose} disabled={loading} className="h-9 text-xs">
               Cancel
             </Button>
-            <Button
+            <Button variant="destructive"
               type="submit"
               disabled={loading || !reason.trim()}
-              className="h-9 text-xs font-semibold bg-red-600 hover:bg-red-700 text-white gap-1.5 shadow-sm"
+              className="h-9 text-xs gap-1.5"
             >
               {loading ? (
                 <>

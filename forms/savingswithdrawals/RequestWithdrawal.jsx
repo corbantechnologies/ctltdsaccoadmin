@@ -62,12 +62,12 @@ function RequestWithdrawal({ isOpen, onClose, account, refetchAccount }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
-          <p className="text-slate-500">Available to withdraw</p>
-          <p className="text-lg font-semibold text-slate-900">
+        <div className="rounded-lg border border-stone-200 bg-stone-50 p-3 text-sm">
+          <p className="text-stone-500">Available to withdraw</p>
+          <p className="text-lg font-semibold text-stone-900">
             {available === null ? "Checking..." : formatKES(available)}
           </p>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-stone-500 mt-1">
             This excludes pending requests and any savings held as guarantee
             for other members&apos; loans.
           </p>
@@ -120,7 +120,7 @@ function RequestWithdrawal({ isOpen, onClose, account, refetchAccount }) {
           {() => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount (KES)
                 </Label>
                 <Field
@@ -128,7 +128,7 @@ function RequestWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black"
+                  className="border-stone-300"
                   placeholder="Enter amount"
                   required
                   min="1"
@@ -136,7 +136,7 @@ function RequestWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description" className="text-black">
+                <Label htmlFor="description">
                   Reason or payout details (optional)
                 </Label>
                 <Field
@@ -144,7 +144,7 @@ function RequestWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                   id="description"
                   name="description"
                   rows={3}
-                  className="w-full border border-black rounded px-3 py-2 text-base"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base"
                   placeholder="e.g. School fees. Send to M-Pesa 07XX XXX XXX"
                 />
               </div>
@@ -154,7 +154,7 @@ function RequestWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                   type="submit"
                   size="sm"
                   disabled={loading || available === 0}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white text-sm sm:text-base py-2 px-3 sm:px-4 w-full sm:w-auto"
+                  className="text-sm w-full sm:w-auto"
                 >
                   {loading ? "Sending..." : "Send request"}
                 </Button>

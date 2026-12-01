@@ -62,7 +62,7 @@ export function AdminEditApprovedApplication({
             {({ isSubmitting, setFieldValue, values }) => (
                 <Form className="space-y-4">
                     <div className="space-y-2">
-                        <Label htmlFor="requested_amount" className="text-black">
+                        <Label htmlFor="requested_amount">
                             Amount
                         </Label>
                         <Field
@@ -73,20 +73,20 @@ export function AdminEditApprovedApplication({
                             min="1"
                             step="0.01"
                             placeholder="Enter amount"
-                            className="border-black bg-white"
+                            className="border-stone-300 bg-white"
                             required
                         />
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="calculation_mode" className="text-black">
+                        <Label htmlFor="calculation_mode">
                             Calculation Mode
                         </Label>
                         <Select
                             value={values.calculation_mode}
                             onValueChange={(value) => setFieldValue("calculation_mode", value)}
                         >
-                            <SelectTrigger className="w-full border-black bg-white text-black">
+                            <SelectTrigger className="w-full">
                                 <SelectValue placeholder="Select calculation mode" />
                             </SelectTrigger>
                             <SelectContent>
@@ -98,7 +98,7 @@ export function AdminEditApprovedApplication({
 
                     {values.calculation_mode === "fixed_term" ? (
                         <div className="space-y-2">
-                            <Label htmlFor="term_months" className="text-black">
+                            <Label htmlFor="term_months">
                                 Term (Months)
                             </Label>
                             <Field
@@ -108,13 +108,13 @@ export function AdminEditApprovedApplication({
                                 type="number"
                                 min="1"
                                 placeholder="Enter term in months"
-                                className="border-black bg-white"
+                                className="border-stone-300 bg-white"
                                 required={values.calculation_mode === "fixed_term"}
                             />
                         </div>
                     ) : (
                         <div className="space-y-2">
-                            <Label htmlFor="monthly_payment" className="text-black">
+                            <Label htmlFor="monthly_payment">
                                 Monthly Payment
                             </Label>
                             <Field
@@ -125,14 +125,14 @@ export function AdminEditApprovedApplication({
                                 min="1"
                                 step="0.01"
                                 placeholder="Enter fixed payment"
-                                className="border-black bg-white"
+                                className="border-stone-300 bg-white"
                                 required={values.calculation_mode === "fixed_payment"}
                             />
                         </div>
                     )}
 
                     <div className="space-y-2">
-                        <Label htmlFor="start_date" className="text-black">
+                        <Label htmlFor="start_date">
                             Start Date
                         </Label>
                         <Field
@@ -140,7 +140,7 @@ export function AdminEditApprovedApplication({
                             id="start_date"
                             name="start_date"
                             type="date"
-                            className="border-black bg-white"
+                            className="border-stone-300 bg-white"
                             required
                         />
                     </div>

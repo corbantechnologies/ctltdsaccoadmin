@@ -89,39 +89,39 @@ function BulkFeePaymentUpload({ onBatchSuccess }) {
     return (
         <div className="max-w-3xl mx-auto space-y-8 py-4">
             <div className="text-center space-y-2">
-                <h2 className="text-2xl font-bold text-slate-900 text-[var(--accent)]">Bulk Upload Fee Payments</h2>
-                <p className="text-slate-500 text-sm max-w-md mx-auto">
+                <h2 className="text-2xl font-semibold text-stone-900 text-[var(--accent)]">Bulk Upload Fee Payments</h2>
+                <p className="text-stone-500 text-sm max-w-md mx-auto">
                     Import multiple fee payments at once using a CSV file.
                 </p>
             </div>
 
-            <div className="bg-slate-50 rounded p-6 border border-slate-100 space-y-4">
+            <div className="bg-stone-50 rounded p-6 border border-stone-100 space-y-4">
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <div className="bg-white p-2 rounded shadow-sm">
                             <Download className="w-5 h-5 text-[var(--accent)]" />
                         </div>
                         <div>
-                            <p className="text-sm font-bold text-slate-800">CSV Template</p>
-                            <p className="text-xs text-slate-500">Download the required structure before uploading.</p>
+                            <p className="text-sm font-semibold text-stone-800">CSV Template</p>
+                            <p className="text-xs text-stone-500">Download the required structure before uploading.</p>
                         </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
                         <div className="flex flex-col gap-1">
-                            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Transaction Date</span>
+                            <span className="text-[10px] text-stone-400 font-semibold uppercase tracking-wider">Transaction Date</span>
                             <Input
                                 type="date"
                                 value={targetDate}
                                 onChange={(e) => setTargetDate(e.target.value)}
-                                className="h-8 text-xs border border-slate-200 w-36 focus-visible:ring-0 bg-white"
+                                className="h-8 text-xs border w-36"
                             />
                         </div>
                         <div className="flex flex-col gap-1">
-                            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Fee Type</span>
+                            <span className="text-[10px] text-stone-400 font-semibold uppercase tracking-wider">Fee Type</span>
                             <select
                                 value={selectedFeeType}
                                 onChange={(e) => setSelectedFeeType(e.target.value)}
-                                className="border border-slate-200 rounded px-3 py-1.5 text-xs transition-colors bg-white h-8 focus:outline-none w-44"
+                                className="text-xs h-8 w-44 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                             >
                                 <option value="">-- All Fee Types --</option>
                                 {feeTypes?.map((ft) => (
@@ -136,7 +136,7 @@ function BulkFeePaymentUpload({ onBatchSuccess }) {
                                 variant="outline"
                                 size="sm"
                                 onClick={handleDownloadTemplate}
-                                className="border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white whitespace-nowrap h-8"
+                                className="border-[var(--accent)] text-[var(--accent)] whitespace-nowrap h-8"
                             >
                                 Download Template
                             </Button>
@@ -147,10 +147,10 @@ function BulkFeePaymentUpload({ onBatchSuccess }) {
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div
-                    className={`border border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
+                    className={`border border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
                         file
                             ? "border-green-500 bg-green-50/50"
-                            : "border-slate-200 bg-slate-50/30 hover:border-[var(--accent)] hover:bg-slate-50"
+                            : "border-stone-200 bg-stone-50/30 hover:border-[var(--accent)] hover:bg-stone-50"
                     }`}
                     onClick={() => !file && fileInputRef.current?.click()}
                 >
@@ -168,8 +168,8 @@ function BulkFeePaymentUpload({ onBatchSuccess }) {
                                 <FileCheck className="w-8 h-8" />
                             </div>
                             <div>
-                                <p className="font-bold text-base text-slate-900">{file.name}</p>
-                                <p className="text-[10px] text-slate-500 font-mono uppercase tracking-wider">
+                                <p className="font-semibold text-base text-stone-900">{file.name}</p>
+                                <p className="text-[10px] text-stone-500 font-mono uppercase tracking-wider">
                                     {(file.size / 1024).toFixed(2)} KB • READY TO UPLOAD
                                 </p>
                             </div>
@@ -180,30 +180,30 @@ function BulkFeePaymentUpload({ onBatchSuccess }) {
                                     e.stopPropagation();
                                     clearFile();
                                 }}
-                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-8 text-xs px-4"
+                                className="text-red-500 hover:text-red-700 hover:bg-red-50 h-8 text-xs"
                             >
                                 <X className="w-3.5 h-3.5 mr-2" /> Change Selection
                             </Button>
                         </div>
                     ) : (
                         <div className="flex flex-col items-center space-y-3">
-                            <div className="p-3 bg-white rounded text-slate-400 shadow-sm border border-slate-100">
+                            <div className="p-3 bg-white rounded text-stone-400 shadow-sm border border-stone-100">
                                 <FileUp className="w-8 h-8" />
                             </div>
                             <div className="space-y-1">
-                                <p className="font-bold text-base text-slate-800">
+                                <p className="font-semibold text-base text-stone-800">
                                     Click to browse 
                                 </p>
-                                <p className="text-xs text-slate-500">Only CSV files are supported for bulk processing</p>
+                                <p className="text-xs text-stone-500">Only CSV files are supported for bulk processing</p>
                             </div>
                         </div>
                     )}
                 </div>
 
                 <div className="flex justify-center">
-                    <Button
+                    <Button variant="outline"
                         type="submit"
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-12 h-10 rounded font-bold shadow-md transition-all active:scale-95 disabled:opacity-50 text-sm"
+                        className="active:scale-95 disabled:opacity-50 text-sm"
                         disabled={loading || !file}
                     >
                         {loading ? "Uploading Data..." : "Start Import"}

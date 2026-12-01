@@ -52,7 +52,7 @@ export default function ReverseTopUpModal({ isOpen, onClose, refetchLoan, topUp 
               <Undo2 className="h-4 w-4 text-amber-700" />
             </div>
             <div>
-              <DialogTitle className="text-base font-bold text-slate-900">
+              <DialogTitle className="text-base font-semibold text-stone-900">
                 Reverse Loan Top-Up
               </DialogTitle>
               <span className="text-[11px] font-semibold text-amber-800 uppercase tracking-wider">
@@ -60,26 +60,26 @@ export default function ReverseTopUpModal({ isOpen, onClose, refetchLoan, topUp 
               </span>
             </div>
           </div>
-          <DialogDescription className="text-xs text-slate-500 pt-1">
+          <DialogDescription className="text-xs text-stone-500 pt-1">
             Reverses this specific top-up disbursement and posts contra-entries to the General Ledger.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleReverse} className="space-y-4 pt-1">
           {/* Summary Box */}
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs space-y-1.5">
-            <div className="flex justify-between text-slate-600">
+          <div className="rounded-lg border border-stone-200 bg-stone-50 p-3 text-xs space-y-1.5">
+            <div className="flex justify-between text-stone-600">
               <span>Top-Up Amount:</span>
-              <strong className="text-slate-900">{formatCurrency(topUp?.top_up_amount)}</strong>
+              <strong className="text-stone-900">{formatCurrency(topUp?.top_up_amount)}</strong>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-stone-600">
               <span>Disbursed Date:</span>
-              <strong className="text-slate-900">{topUp?.top_up_date || "N/A"}</strong>
+              <strong className="text-stone-900">{topUp?.top_up_date || "N/A"}</strong>
             </div>
             {topUp?.new_processing_fee > 0 && (
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-stone-600">
                 <span>Top-Up Processing Fee:</span>
-                <strong className="text-slate-900">{formatCurrency(topUp.new_processing_fee)} (will be cancelled)</strong>
+                <strong className="text-stone-900">{formatCurrency(topUp.new_processing_fee)} (will be cancelled)</strong>
               </div>
             )}
           </div>
@@ -92,7 +92,7 @@ export default function ReverseTopUpModal({ isOpen, onClose, refetchLoan, topUp 
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="rev_reason" className="text-xs font-semibold text-slate-700">
+            <Label htmlFor="rev_reason" className="text-xs text-stone-700">
               Reversal Reason <span className="text-red-500">*</span>
             </Label>
             <textarea
@@ -102,18 +102,18 @@ export default function ReverseTopUpModal({ isOpen, onClose, refetchLoan, topUp 
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="e.g. Disbursed in error, wrong payment account selected..."
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[60px]"
+              className="w-full text-xs px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
             />
           </div>
 
-          <DialogFooter className="pt-2 border-t border-slate-100 gap-2 sm:gap-0">
+          <DialogFooter className="pt-2 border-t border-stone-100 gap-2 sm:gap-0">
             <Button variant="outline" type="button" onClick={onClose} disabled={loading} className="h-9 text-xs">
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={loading || !reason.trim()}
-              className="h-9 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white gap-1.5 shadow-sm"
+              className="h-9 text-xs bg-amber-600 hover:bg-amber-700 text-white gap-1.5"
             >
               {loading ? (
                 <>

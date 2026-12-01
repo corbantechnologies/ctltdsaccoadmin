@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Geist, Geist_Mono } from "next/font/google";
 import TanstackQueryProvider from "@/providers/TanstackQueryProvider";
 import NextAuthProvider from "@/providers/NextAuthProvider";
 
@@ -8,6 +9,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { loadSaccoSettings, getSaccoConfig } from "@/lib/sacco-settings-server";
 import { PORTAL_LABEL, displayShortName, describe } from "@/lib/sacco-config";
 import SaccoSettingsProvider from "@/providers/SaccoSettingsProvider";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export async function generateMetadata() {
   const SACCO_CONFIG = await getSaccoConfig();
@@ -29,7 +33,7 @@ export default async function RootLayout({ children }) {
   const settings = await loadSaccoSettings();
   const SACCO_CONFIG = await getSaccoConfig();
   return (
-    <html lang="en" suppressHydrationWarning style={{
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning style={{
       '--primary': SACCO_CONFIG.primaryColor,
       '--primary-hover': SACCO_CONFIG.primaryHoverColor,
       '--accent': SACCO_CONFIG.accentColor,

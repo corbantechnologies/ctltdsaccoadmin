@@ -61,7 +61,7 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
                     checked={values.is_member} 
                     onCheckedChange={(checked) => setFieldValue("is_member", checked)} 
                   />
-                  <Label htmlFor="is_member" className="font-medium cursor-pointer text-base">Member</Label>
+                  <Label htmlFor="is_member" className="font-medium cursor-pointer">Member</Label>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Checkbox 
@@ -69,7 +69,7 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
                     checked={values.is_sacco_admin} 
                     onCheckedChange={(checked) => setFieldValue("is_sacco_admin", checked)} 
                   />
-                  <Label htmlFor="is_sacco_admin" className="font-medium cursor-pointer text-base">SACCO Admin</Label>
+                  <Label htmlFor="is_sacco_admin" className="font-medium cursor-pointer">SACCO Admin</Label>
                 </div>
               </div>
 
@@ -79,7 +79,7 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
                   size="sm"
                   variant="outline"
                   onClick={onClose}
-                  className="flex-1 sm:flex-none border-black text-black hover:bg-gray-100 text-sm sm:text-base py-2 px-3 sm:px-4"
+                  className="flex-1 sm:flex-none text-sm"
                 >
                   Cancel
                 </Button>
@@ -87,7 +87,7 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
                   type="submit"
                   size="sm"
                   disabled={loading}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white flex-1 sm:flex-none text-sm sm:text-base py-2 px-3 sm:px-4"
+                  className="flex-1 sm:flex-none text-sm"
                 >
                   {loading ? "Updating..." : "Save Changes"}
                 </Button>

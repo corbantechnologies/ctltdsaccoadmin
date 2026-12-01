@@ -39,9 +39,9 @@ const TableSkeleton = ({ rows = 5, cols = 7 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -96,7 +96,7 @@ export default function FeeTypesSetupPage() {
     const [selectedFee, setSelectedFee] = useState(null);
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -104,23 +104,23 @@ export default function FeeTypesSetupPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.push("/sacco-admin/setup")}
-                        className="rounded hover:bg-white text-slate-400 hover:text-[var(--accent)] transition-colors"
+                        className="hover:bg-white text-stone-400 hover:text-[var(--accent)] transition-colors"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </Button>
                     <div>
-                        <h1 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                        <h1 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
                             <BadgePercent className="w-6 h-6 text-[var(--accent)]" /> Fee Management Setup
                         </h1>
-                        <p className="text-slate-500 text-sm">
+                        <p className="text-stone-500 text-sm">
                             Define registration, insurance, and other SACCO service fees.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button
+                    <Button variant="outline"
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs  shadow-sm"
+                        className="text-xs"
                     >
                         <Plus className="w-4 h-4 mr-1" /> New Fee Type
                     </Button>
@@ -131,21 +131,21 @@ export default function FeeTypesSetupPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Card className="border shadow-sm bg-white rounded">
                     <CardHeader className="p-5">
-                        <CardDescription className="text-slate-400 uppercase tracking-widest text-[9px]">Fee Types</CardDescription>
-                        <CardTitle className="text-xl font-semibold text-slate-800">
-                            {summary.active} <span className="text-sm text-slate-400 font-medium">active of {summary.total}</span>
+                        <CardDescription className="text-stone-400 uppercase tracking-widest text-[9px]">Fee Types</CardDescription>
+                        <CardTitle className="text-xl font-semibold text-stone-800">
+                            {summary.active} <span className="text-sm text-stone-400 font-medium">active of {summary.total}</span>
                         </CardTitle>
                     </CardHeader>
                 </Card>
                 <Card className="border shadow-sm bg-white rounded">
                     <CardHeader className="p-5">
-                        <CardDescription className="text-slate-400 uppercase tracking-widest text-[9px]">Collected So Far</CardDescription>
+                        <CardDescription className="text-stone-400 uppercase tracking-widest text-[9px]">Collected So Far</CardDescription>
                         <CardTitle className="text-xl font-semibold text-emerald-600 font-mono">{formatCurrency(summary.collected)}</CardTitle>
                     </CardHeader>
                 </Card>
                 <Card className="border shadow-sm bg-white rounded">
                     <CardHeader className="p-5">
-                        <CardDescription className="text-slate-400 uppercase tracking-widest text-[9px]">Still Owed by Members</CardDescription>
+                        <CardDescription className="text-stone-400 uppercase tracking-widest text-[9px]">Still Owed by Members</CardDescription>
                         <CardTitle className="text-xl font-semibold text-rose-600 font-mono">{formatCurrency(summary.outstanding)}</CardTitle>
                     </CardHeader>
                 </Card>
@@ -191,21 +191,21 @@ export default function FeeTypesSetupPage() {
                 <TabsContent value="list" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                     <Card className="shadow-sm border-none overflow-hidden rounded">
                         <CardHeader className="bg-white border-b px-6 py-4">
-                            <CardTitle className="text-lg  text-slate-800">Fee Inventory</CardTitle>
+                            <CardTitle className="text-lg  text-stone-800">Fee Inventory</CardTitle>
                             <CardDescription className="text-xs">What each fee costs, who it applies to, and how much has been collected. Click the eye to see the members.</CardDescription>
                         </CardHeader>
                         <CardContent className="p-0">
                             <div className="overflow-x-auto">
                                 <Table>
                                     <TableHeader>
-                                        <TableRow className="bg-slate-50/50">
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500">Fee</TableHead>
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500 text-right">Amount</TableHead>
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500">Rules</TableHead>
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500">Members</TableHead>
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500 text-right">Collected</TableHead>
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500 text-right">Still Owed</TableHead>
-                                            <TableHead className="text-xs uppercase tracking-wider text-slate-500 text-right">Actions</TableHead>
+                                        <TableRow className="bg-stone-50/50">
+                                            <TableHead className="text-xs text-stone-500">Fee</TableHead>
+                                            <TableHead className="text-xs text-stone-500 text-right">Amount</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Rules</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Members</TableHead>
+                                            <TableHead className="text-xs text-stone-500 text-right">Collected</TableHead>
+                                            <TableHead className="text-xs text-stone-500 text-right">Still Owed</TableHead>
+                                            <TableHead className="text-xs text-stone-500 text-right">Actions</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -222,31 +222,31 @@ export default function FeeTypesSetupPage() {
                                                     <TableRow key={fee.reference} className="align-top">
                                                         <TableCell className="">
                                                             <div className="flex flex-col gap-1">
-                                                                <span className="text-sm font-semibold text-slate-900">{fee.name}</span>
-                                                                <span className="text-[11px] text-slate-500">GL: {fee.gl_account || "-"}</span>
+                                                                <span className="text-sm font-semibold text-stone-900">{fee.name}</span>
+                                                                <span className="text-[11px] text-stone-500">GL: {fee.gl_account || "-"}</span>
                                                                 <div className="flex items-center gap-1">
-                                                                    <div className={`w-1.5 h-1.5 rounded-full ${fee.is_active ? "bg-emerald-500" : "bg-slate-300"}`} />
-                                                                    <span className={`text-[10px] font-bold uppercase tracking-wider ${fee.is_active ? "text-emerald-600" : "text-slate-500"}`}>
+                                                                    <div className={`w-1.5 h-1.5 rounded-full ${fee.is_active ? "bg-emerald-500" : "bg-stone-300"}`} />
+                                                                    <span className={`text-[10px] font-semibold uppercase tracking-wider ${fee.is_active ? "text-emerald-600" : "text-stone-500"}`}>
                                                                         {fee.is_active ? "Active" : "Inactive"}
                                                                     </span>
                                                                 </div>
                                                             </div>
                                                         </TableCell>
-                                                        <TableCell className="text-right font-mono text-slate-800 whitespace-nowrap">
+                                                        <TableCell className="text-right font-mono text-stone-800 whitespace-nowrap">
                                                             {formatCurrency(fee.amount || 0)}
                                                         </TableCell>
                                                         <TableCell className="">
-                                                            <div className="flex flex-col gap-1 text-[11px] text-slate-600">
+                                                            <div className="flex flex-col gap-1 text-[11px] text-stone-600">
                                                                 <span>{fee.is_everyone ? "Charged to every member" : "Charged to selected members"}</span>
-                                                                <span className="text-slate-400">{fee.can_exceed_limit ? "Members may pay more than the amount" : "Payments capped at the amount"}</span>
+                                                                <span className="text-stone-400">{fee.can_exceed_limit ? "Members may pay more than the amount" : "Payments capped at the amount"}</span>
                                                             </div>
                                                         </TableCell>
                                                         <TableCell className="">
                                                             {isLoadingAccounts ? (
-                                                                <div className="h-4 w-20 bg-slate-100 rounded animate-pulse" />
+                                                                <div className="h-4 w-20 bg-stone-100 rounded animate-pulse" />
                                                             ) : (
                                                                 <div className="flex flex-col gap-0.5 text-[11px] whitespace-nowrap">
-                                                                    <span className="text-slate-700 font-semibold">{st.accounts} {st.accounts === 1 ? "member" : "members"}</span>
+                                                                    <span className="text-stone-700 font-semibold">{st.accounts} {st.accounts === 1 ? "member" : "members"}</span>
                                                                     <span className="text-emerald-600">{st.paid} fully paid</span>
                                                                     {st.partial > 0 && <span className="text-amber-600">{st.partial} partly paid</span>}
                                                                     <span className="text-rose-600">{st.owing} not paid</span>
@@ -265,7 +265,7 @@ export default function FeeTypesSetupPage() {
                                                                     <Button
                                                                         variant="outline"
                                                                         size="icon"
-                                                                        className="h-8 w-8 text-slate-400 hover:text-[var(--accent)] hover:bg-slate-100 rounded"
+                                                                        className="h-8 w-8 text-stone-400 hover:text-[var(--accent)]"
                                                                         title="See member accounts for this fee"
                                                                     >
                                                                         <Eye className="h-4 w-4" />
@@ -274,7 +274,7 @@ export default function FeeTypesSetupPage() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="h-8 w-8 text-slate-400 hover:text-[var(--accent)] hover:bg-slate-100 rounded"
+                                                                    className="h-8 w-8 text-stone-400 hover:text-[var(--accent)]"
                                                                     title="Edit fee type"
                                                                     onClick={() => {
                                                                         setSelectedFee(fee);
@@ -290,7 +290,7 @@ export default function FeeTypesSetupPage() {
                                             })
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={7} className="text-center h-48 text-slate-400 font-medium italic py-12">
+                                                <TableCell colSpan={7} className="text-center h-48 text-stone-400 font-medium italic py-12">
                                                     No fee types defined yet.
                                                 </TableCell>
                                             </TableRow>

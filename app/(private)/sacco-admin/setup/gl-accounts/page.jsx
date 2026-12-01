@@ -34,9 +34,9 @@ const TableSkeleton = ({ rows = 5, cols = 6 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -58,7 +58,7 @@ export default function GLAccountsSetupPage() {
     const [selectedAccount, setSelectedAccount] = useState(null);
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -66,23 +66,23 @@ export default function GLAccountsSetupPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.push("/sacco-admin/setup")}
-                        className="rounded hover:bg-white"
+                        className="hover:bg-white"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </Button>
                     <div>
-                        <h1 className="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+                        <h1 className="text-xl font-semibold tracking-tight text-stone-900 flex items-center gap-2">
                             <Building2 className="w-6 h-6 text-[var(--accent)]" /> GL Accounts Setup
                         </h1>
-                        <p className="text-slate-500 text-sm">
+                        <p className="text-stone-500 text-sm">
                             Manage your General Ledger chart of accounts and batch operations.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button
+                    <Button variant="outline"
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold"
+                        className="text-xs"
                     >
                         <Plus className="w-4 h-4 mr-1" /> Add Single Account
                     </Button>
@@ -126,13 +126,13 @@ export default function GLAccountsSetupPage() {
                             <div className="overflow-x-auto">
                                 <Table>
                                     <TableHeader>
-                                        <TableRow className="bg-slate-50/50">
-                                            <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Account Name</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Code</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Category</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Status</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500">Type</TableHead>
-                                            <TableHead className="text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Actions</TableHead>
+                                        <TableRow className="bg-stone-50/50">
+                                            <TableHead className="text-xs text-stone-500">Account Name</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Code</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Category</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Status</TableHead>
+                                            <TableHead className="text-xs text-stone-500">Type</TableHead>
+                                            <TableHead className="text-xs text-stone-500 text-right">Actions</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -144,9 +144,9 @@ export default function GLAccountsSetupPage() {
                                             </TableRow>
                                         ) : glaccounts?.length > 0 ? (
                                             glaccounts.map((acc) => (
-                                                <TableRow key={acc.reference} className="hover:bg-slate-50 transition-colors group">
+                                                <TableRow key={acc.reference} className="hover:bg-stone-50 transition-colors group">
                                                     <TableCell className="font-medium">{acc.name}</TableCell>
-                                                    <TableCell className="font-mono text-slate-600">{acc.code}</TableCell>
+                                                    <TableCell className="font-mono text-stone-600">{acc.code}</TableCell>
                                                     <TableCell className="">
                                                         <span className={`px-2 py-1 rounded text-[10px] font-semibold uppercase tracking-wider ${acc.category === "ASSET" ? "bg-blue-50 text-blue-700" :
                                                             acc.category === "LIABILITY" ? "bg-amber-50 text-amber-700" :
@@ -159,20 +159,20 @@ export default function GLAccountsSetupPage() {
                                                     </TableCell>
                                                     <TableCell>
                                                         <div className="flex items-center gap-1.5">
-                                                            <div className={`w-1.5 h-1.5 rounded ${acc.is_active ? "bg-green-500" : "bg-slate-300"}`} />
-                                                            <span className={`text-[11px] font-semibold ${acc.is_active ? "text-green-700" : "text-slate-500"}`}>
+                                                            <div className={`w-1.5 h-1.5 rounded ${acc.is_active ? "bg-green-500" : "bg-stone-300"}`} />
+                                                            <span className={`text-[11px] font-semibold ${acc.is_active ? "text-green-700" : "text-stone-500"}`}>
                                                                 {acc.is_active ? "ACTIVE" : "INACTIVE"}
                                                             </span>
                                                         </div>
                                                     </TableCell>
-                                                    <TableCell className="text-[11px] text-slate-500 italic">
+                                                    <TableCell className="text-[11px] text-stone-500 italic">
                                                         {acc.is_current_account ? "Current Account" : "Standard"}
                                                     </TableCell>
                                                     <TableCell className="text-right">
                                                         <Button
                                                             variant="ghost"
                                                             size="icon"
-                                                            className="h-8 w-8 text-slate-400 hover:text-[var(--accent)] hover:bg-white border-transparent hover:border-slate-100 border"
+                                                            className="h-8 w-8 text-stone-400 hover:text-[var(--accent)] hover:bg-white border-transparent hover:border-stone-100 border"
                                                             onClick={() => {
                                                                 setSelectedAccount(acc);
                                                                 setIsUpdateModalOpen(true);
@@ -185,7 +185,7 @@ export default function GLAccountsSetupPage() {
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={6} className="text-center h-48 text-slate-400">
+                                                <TableCell colSpan={6} className="text-center h-48 text-stone-400">
                                                     No GL accounts found. Use the buttons above to create some.
                                                 </TableCell>
                                             </TableRow>

@@ -37,9 +37,9 @@ import DateRangeFilter, { inDateRange, formatDay } from "@/components/general/Da
 const TableSkeleton = ({ rows = 5, cols = 5 }) => (
     <div className="space-y-2 w-full animate-pulse p-4">
         {[...Array(rows)].map((_, i) => (
-            <div key={i} className="flex gap-4 items-center py-1.5 border-b border-slate-100 last:border-0">
+            <div key={i} className="flex gap-4 items-center py-1.5 border-b border-stone-100 last:border-0">
                 {[...Array(cols)].map((_, j) => (
-                    <div key={j} className="h-4 bg-slate-100 rounded flex-1" />
+                    <div key={j} className="h-4 bg-stone-100 rounded flex-1" />
                 ))}
             </div>
         ))}
@@ -83,13 +83,13 @@ const STATUS_STYLES = {
 
 function PaymentHistory({ payments }) {
     if (!payments?.length) {
-        return <p className="text-xs text-slate-400 italic px-1 py-2">No payments recorded on this account yet.</p>;
+        return <p className="text-xs text-stone-400 italic px-1 py-2">No payments recorded on this account yet.</p>;
     }
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-xs">
                 <thead>
-                    <tr className="text-slate-400 uppercase tracking-wider text-[10px]">
+                    <tr className="text-stone-400 uppercase tracking-wider text-[10px]">
                         <th className="text-left font-semibold py-1.5 pr-3">Date</th>
                         <th className="text-left font-semibold py-1.5 pr-3">Method</th>
                         <th className="text-left font-semibold py-1.5 pr-3">Status</th>
@@ -98,13 +98,13 @@ function PaymentHistory({ payments }) {
                 </thead>
                 <tbody>
                     {payments.map((p) => (
-                        <tr key={p.reference} className="border-t border-slate-100">
-                            <td className="py-1.5 pr-3 text-slate-600">
+                        <tr key={p.reference} className="border-t border-stone-100">
+                            <td className="py-1.5 pr-3 text-stone-600">
                                 {p.transaction_date ? new Date(p.transaction_date).toLocaleDateString("en-KE", { day: "2-digit", month: "short", year: "numeric" }) : "-"}
                             </td>
-                            <td className="py-1.5 pr-3 text-slate-600">{p.payment_method || "-"}</td>
-                            <td className="py-1.5 pr-3 text-slate-600">{p.transaction_status || "-"}</td>
-                            <td className="py-1.5 text-right font-mono text-slate-800">{formatCurrency(p.amount || 0)}</td>
+                            <td className="py-1.5 pr-3 text-stone-600">{p.payment_method || "-"}</td>
+                            <td className="py-1.5 pr-3 text-stone-600">{p.transaction_status || "-"}</td>
+                            <td className="py-1.5 text-right font-mono text-stone-800">{formatCurrency(p.amount || 0)}</td>
                         </tr>
                     ))}
                 </tbody>
@@ -207,10 +207,10 @@ export default function FeePaymentsManagementPage() {
     };
 
     const selectCls =
-        "h-8 px-2 rounded-md text-xs border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]";
+        "h-8 px-2 rounded-md text-xs border border-stone-200 bg-white text-stone-700 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]";
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-4 pb-16">
+        <div className="w-full space-y-4">
             {/* Header Section */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div className="flex items-center gap-3">
@@ -218,16 +218,16 @@ export default function FeePaymentsManagementPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.back()}
-                        className="rounded-lg hover:bg-white border shadow-sm h-9 w-9 shrink-0"
+                        className="hover:bg-white border h-9 w-9 shrink-0"
                         aria-label="Go back"
                     >
                         <ArrowLeft className="w-4 h-4" />
                     </Button>
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+                        <h1 className="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
                             <Receipt className="w-5 h-5 text-[var(--accent)]" /> Fee Accounts
                         </h1>
-                        <p className="text-slate-500 text-xs">
+                        <p className="text-stone-500 text-xs">
                             What each member&apos;s fees cost, what has been paid and what is still owed.
                         </p>
                     </div>
@@ -253,12 +253,12 @@ export default function FeePaymentsManagementPage() {
             />
 
             {/* Filter Bar */}
-            <div className="bg-white rounded-lg p-3 border border-slate-200 flex flex-col lg:flex-row gap-2 lg:items-center">
+            <div className="bg-white rounded-lg p-3 border border-stone-200 flex flex-col lg:flex-row gap-2 lg:items-center">
                 <div className="flex-1 relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone-400" />
                     <Input
                         placeholder="Search by member name, member #, account # or fee type..."
-                        className="pl-9 h-8 rounded-md border-slate-200 text-xs"
+                        className="pl-9 h-8 text-xs"
                         value={searchTerm}
                         onChange={(e) => resetPage(setSearchTerm)(e.target.value)}
                     />
@@ -279,10 +279,10 @@ export default function FeePaymentsManagementPage() {
                 <DateRangeFilter label="Paid" from={dateRange.from} to={dateRange.to} onChange={resetPage(setDateRange)} />
             </div>
 
-            <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
-                <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200">
-                    <p className="text-sm font-semibold text-slate-900">Member Fee Accounts</p>
-                    <p className="text-[11px] text-slate-400">
+            <div className="border border-stone-200 rounded-lg overflow-hidden bg-white">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-stone-200">
+                    <p className="text-sm font-semibold text-stone-900">Member Fee Accounts</p>
+                    <p className="text-[11px] text-stone-400">
                         {totalMembers} members · {filteredAccounts.length} fee accounts
                     </p>
                 </div>
@@ -316,18 +316,18 @@ export default function FeePaymentsManagementPage() {
                                         return (
                                             <TableRow
                                                 key={acc.reference}
-                                                className={last ? "border-b border-slate-200" : "border-b border-dashed border-slate-100"}
+                                                className={last ? "border-b border-stone-200" : "border-b border-dashed border-stone-100"}
                                             >
                                                 {i === 0 && (
-                                                    <TableCell rowSpan={group.accounts.length} className="align-top bg-white border-r border-slate-100">
+                                                    <TableCell rowSpan={group.accounts.length} className="align-top bg-white border-r border-stone-100">
                                                         <Link
                                                             href={`/sacco-admin/members/${group.member_no}`}
-                                                            className="font-medium text-slate-900 hover:text-[var(--accent)] hover:underline"
+                                                            className="font-medium text-stone-900 hover:text-[var(--accent)] hover:underline"
                                                         >
                                                             {group.member_name}
                                                         </Link>
-                                                        <div className="font-mono text-[10px] text-slate-400">{group.member_no}</div>
-                                                        <div className="mt-1 text-[10px] text-slate-500">
+                                                        <div className="font-mono text-[10px] text-stone-400">{group.member_no}</div>
+                                                        <div className="mt-1 text-[10px] text-stone-500">
                                                             Owes{" "}
                                                             <span className={`font-semibold tabular-nums ${group.outstanding > 0 ? "text-rose-600" : "text-emerald-600"}`}>
                                                                 {formatCurrency(group.outstanding)}
@@ -335,21 +335,21 @@ export default function FeePaymentsManagementPage() {
                                                         </div>
                                                     </TableCell>
                                                 )}
-                                                <TableCell className="font-mono text-[11px] text-slate-500">{acc.account_number}</TableCell>
-                                                <TableCell className="text-slate-800">{feeTypeName(acc)}</TableCell>
+                                                <TableCell className="font-mono text-[11px] text-stone-500">{acc.account_number}</TableCell>
+                                                <TableCell className="text-stone-800">{feeTypeName(acc)}</TableCell>
                                                 <TableCell>
                                                     <span className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide ${style.text}`}>
                                                         <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
                                                         {style.label}
                                                     </span>
                                                 </TableCell>
-                                                <TableCell className="text-right tabular-nums text-slate-600">
-                                                    {formatCurrency(paid)} <span className="text-slate-400">/ {formatCurrency(total)}</span>
+                                                <TableCell className="text-right tabular-nums text-stone-600">
+                                                    {formatCurrency(paid)} <span className="text-stone-400">/ {formatCurrency(total)}</span>
                                                 </TableCell>
-                                                <TableCell className={`text-right tabular-nums font-semibold ${outstanding > 0 ? "text-slate-900" : "text-emerald-600"}`}>
+                                                <TableCell className={`text-right tabular-nums font-semibold ${outstanding > 0 ? "text-stone-900" : "text-emerald-600"}`}>
                                                     {formatCurrency(outstanding)}
                                                 </TableCell>
-                                                <TableCell className="tabular-nums text-slate-600">{formatDay(lastPaymentDate(acc) || null)}</TableCell>
+                                                <TableCell className="tabular-nums text-stone-600">{formatDay(lastPaymentDate(acc) || null)}</TableCell>
                                                 <TableCell className="text-right">
                                                     <div className="inline-flex items-center gap-1">
                                                         {outstanding > 0 && (
@@ -357,7 +357,7 @@ export default function FeePaymentsManagementPage() {
                                                                 size="sm"
                                                                 variant="outline"
                                                                 onClick={() => openPayment(acc)}
-                                                                className="h-6 px-2 text-[11px] font-medium text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                                                                className="h-6 text-[11px] text-emerald-700 border-emerald-200 hover:bg-emerald-50"
                                                                 title="Record a payment on this fee"
                                                             >
                                                                 Pay
@@ -368,15 +368,15 @@ export default function FeePaymentsManagementPage() {
                                                                 <Button
                                                                     variant="ghost"
                                                                     size="icon"
-                                                                    className="h-6 w-6 text-slate-400 hover:text-[var(--accent)]"
+                                                                    className="h-6 w-6 text-stone-400 hover:text-[var(--accent)]"
                                                                     title="Payments on this fee"
                                                                 >
                                                                     <History className="h-3.5 w-3.5" />
                                                                 </Button>
                                                             </PopoverTrigger>
                                                             <PopoverContent align="end" className="w-96 max-w-[90vw] p-3">
-                                                                <p className="mb-1 text-xs font-semibold text-slate-800">
-                                                                    {feeTypeName(acc)} · <span className="font-mono font-normal text-slate-500">{acc.account_number}</span>
+                                                                <p className="mb-1 text-xs font-semibold text-stone-800">
+                                                                    {feeTypeName(acc)} · <span className="font-mono font-normal text-stone-500">{acc.account_number}</span>
                                                                 </p>
                                                                 <PaymentHistory payments={acc.fee_payments} />
                                                             </PopoverContent>
@@ -389,7 +389,7 @@ export default function FeePaymentsManagementPage() {
                                 )
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={8} className="text-center py-12 text-slate-400">
+                                    <TableCell colSpan={8} className="text-center py-12 text-stone-400">
                                         No fee accounts match your search or filters.
                                     </TableCell>
                                 </TableRow>
@@ -400,8 +400,8 @@ export default function FeePaymentsManagementPage() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-4 py-2.5 border-t border-slate-200">
-                        <p className="text-[11px] text-slate-500">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-4 py-2.5 border-t border-stone-200">
+                        <p className="text-[11px] text-stone-500">
                             Members {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, totalMembers)} of {totalMembers} · Page {currentPage} of {totalPages}
                         </p>
                         <div className="flex gap-1.5">

@@ -76,10 +76,10 @@ function LoginForm() {
             className="object-contain"
           />
         </div>
-        <CardTitle className="text-2xl font-bold tracking-tight text-slate-900">
+        <CardTitle className="text-2xl font-semibold tracking-tight text-stone-900">
           Welcome Back
         </CardTitle>
-        <CardDescription className="text-gray-500 text-base">
+        <CardDescription className="text-stone-500 text-base">
           Sign in to access your account
         </CardDescription>
       </CardHeader>
@@ -88,17 +88,17 @@ function LoginForm() {
           <div className="space-y-2">
             <Label
               htmlFor="member_no"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-stone-700"
             >
               Member Number
             </Label>
             <div className="relative group">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
               <Input
                 type="text"
                 id="member_no"
                 placeholder="Enter your member number"
-                className="h-11 pl-10 border-gray-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50"
+                className="pl-10 transition-all bg-white/50"
                 value={member_no}
                 onChange={(e) => setMemberNo(e.target.value)}
                 required
@@ -110,7 +110,7 @@ function LoginForm() {
             <div className="flex items-center justify-between">
               <Label
                 htmlFor="password"
-                className="text-sm font-medium text-gray-700"
+                className="text-sm font-medium text-stone-700"
               >
                 Password
               </Label>
@@ -122,19 +122,19 @@ function LoginForm() {
               </a>
             </div>
             <div className="relative group">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 h-5 w-5 group-focus-within:text-primary transition-colors" />
               <Input
                 type={showPassword ? "text" : "password"}
                 id="password"
                 placeholder="Enter your password"
-                className="h-11 pl-10 pr-10 border-gray-200 focus:border-primary focus:ring-primary/20 transition-all bg-white/50"
+                className="pl-10 pr-10 transition-all bg-white/50"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
               <button
                 type="button"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition-colors"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? (
@@ -148,7 +148,7 @@ function LoginForm() {
 
           <Button
             type="submit"
-            className="w-full h-11 text-base font-bold bg-gradient-to-r from-primary to-[var(--primary)] hover:bg-gradient-to-l hover:from-primary hover:to-[var(--primary)] shadow-lg shadow-primary/20 transition-all active:scale-[0.98]"
+            className="w-full bg-gradient-to-r from-primary to-[var(--primary)] hover:bg-gradient-to-l hover:from-primary hover:to-[var(--primary)] active:scale-[0.98]"
             disabled={loading}
           >
             {loading ? "Logging in..." : "Login"}
@@ -156,7 +156,7 @@ function LoginForm() {
         </form>
 
         <div className="text-center pt-2">
-          <p className="text-xs text-gray-400">Secure Access • {SACCO_CONFIG.name}</p>
+          <p className="text-xs text-stone-400">Secure Access • {SACCO_CONFIG.name}</p>
         </div>
       </CardContent>
     </Card>

@@ -66,14 +66,14 @@ function CreateLoanPenalty({ isOpen, onClose, refetchLoan, loan_account }) {
           {() => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="loan_account" className="text-black">
+                <Label htmlFor="loan_account">
                   Loan Account
                 </Label>
                 <Field
                   as={Input}
                   id="loan_account"
                   name="loan_account"
-                  className="border-black bg-gray-50"
+                  className="border-stone-300 bg-stone-50"
                   readOnly
                   required
                 />
@@ -87,7 +87,6 @@ function CreateLoanPenalty({ isOpen, onClose, refetchLoan, loan_account }) {
                   type="submit"
                   size="sm"
                   disabled={loading}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white"
                 >
                   {loading ? "Applying..." : "Confirm Apply Penalty"}
                 </Button>

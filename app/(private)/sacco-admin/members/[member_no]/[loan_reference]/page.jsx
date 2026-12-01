@@ -88,21 +88,21 @@ import {
 } from "@/forms/loans/LoanRecoveryModals";
 
 const LoanDetailSkeleton = () => (
-  <div className="mx-auto p-4 sm:p-6 space-y-6 animate-pulse">
-    <div className="h-4 w-48 bg-slate-200 rounded" />
+  <div className="w-full space-y-6 animate-pulse">
+    <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="flex justify-between items-center">
       <div className="space-y-2">
-        <div className="h-6 w-64 bg-slate-200 rounded" />
-        <div className="h-4 w-40 bg-slate-200 rounded" />
+        <div className="h-6 w-64 bg-stone-200 rounded" />
+        <div className="h-4 w-40 bg-stone-200 rounded" />
       </div>
-      <div className="h-10 w-32 bg-slate-200 rounded" />
+      <div className="h-10 w-32 bg-stone-200 rounded" />
     </div>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div className="h-28 bg-slate-200 rounded-lg" />
-      <div className="h-28 bg-slate-200 rounded-lg" />
-      <div className="h-28 bg-slate-200 rounded-lg" />
+      <div className="h-28 bg-stone-200 rounded-lg" />
+      <div className="h-28 bg-stone-200 rounded-lg" />
+      <div className="h-28 bg-stone-200 rounded-lg" />
     </div>
-    <div className="h-96 bg-slate-200 rounded-lg" />
+    <div className="h-96 bg-stone-200 rounded-lg" />
   </div>
 );
 
@@ -167,7 +167,7 @@ export default function LoanAccountDetail({ params }) {
 
   if (isLoanLoading) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="w-full">
         <LoanDetailSkeleton />
       </div>
     );
@@ -177,7 +177,7 @@ export default function LoanAccountDetail({ params }) {
     return (
       <div className="p-8 text-center min-h-[50vh] flex flex-col items-center justify-center">
         <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
-        <h2 className="text-xl font-semibold text-slate-800">Loan Account Not Found</h2>
+        <h2 className="text-xl font-semibold text-stone-800">Loan Account Not Found</h2>
         <p className="text-muted-foreground mt-2 max-w-md">
           The loan account details for reference <span className="font-mono">{loan_reference}</span> could not be retrieved.
         </p>
@@ -224,7 +224,7 @@ export default function LoanAccountDetail({ params }) {
         return "bg-green-100 text-green-800 border-green-200";
       case "Closed":
       case "Paid":
-        return "bg-slate-100 text-slate-700 border-slate-200";
+        return "bg-stone-100 text-stone-700 border-stone-200";
       case "In Arrears":
       case "Defaulted":
       case "Written Off":
@@ -235,8 +235,8 @@ export default function LoanAccountDetail({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-16">
-      <div className="mx-auto p-4 sm:p-6 space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-6">
         {/* Breadcrumb Navigation */}
         <Breadcrumb>
           <BreadcrumbList>
@@ -259,10 +259,10 @@ export default function LoanAccountDetail({ params }) {
         </Breadcrumb>
 
         {/* Header with Title & Action Controls - Sticky for easy access while scrolling */}
-        <div className="sticky top-16 z-20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-sm transition-all">
+        <div className="sticky top-16 z-20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-lg border border-stone-200/80 shadow-sm transition-all">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-lg sm:text-xl xl:text-2xl font-bold break-words tracking-tight text-slate-900">
+              <h1 className="text-lg sm:text-xl xl:text-xl font-semibold break-words tracking-tight text-stone-900">
                 {loan.product} Account
               </h1>
               <Badge className={getStatusBadge(loan.status)} variant="outline">
@@ -270,8 +270,8 @@ export default function LoanAccountDetail({ params }) {
               </Badge>
               <ArrearsBadge loan={loan} />
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 font-mono">
-              Account No: <span className="font-semibold text-slate-700">{loan.account_number}</span> • Member: <Link href={`/sacco-admin/members/${member_no}`} className="text-primary hover:underline font-semibold">{loan.member}</Link>
+            <p className="text-xs sm:text-sm text-stone-500 font-mono">
+              Account No: <span className="font-semibold text-stone-700">{loan.account_number}</span> • Member: <Link href={`/sacco-admin/members/${member_no}`} className="text-primary hover:underline font-semibold">{loan.member}</Link>
             </p>
           </div>
 
@@ -281,7 +281,7 @@ export default function LoanAccountDetail({ params }) {
             {loan.status === "Written Off" && (
               <Button
                 onClick={() => setIsRecoveryOpen(true)}
-                className="bg-primary hover:bg-[var(--primary-hover)] text-white flex-1 md:flex-initial shadow-sm font-medium h-10 px-4 flex items-center gap-2"
+                className="flex-1 md:flex-initial flex items-center gap-2"
               >
                 <Banknote className="h-4 w-4" />
                 <span>Record Recovery</span>
@@ -293,7 +293,7 @@ export default function LoanAccountDetail({ params }) {
                   setRepaymentType("Regular Repayment");
                   setIsPaymentModalOpen(true);
                 }}
-                className="bg-primary hover:bg-[var(--primary-hover)] text-white flex-1 md:flex-initial shadow-sm font-medium h-10 px-4 flex items-center gap-2"
+                className="flex-1 md:flex-initial flex items-center gap-2"
               >
                 <Banknote className="h-4 w-4" />
                 <span>Log Payment</span>
@@ -306,7 +306,7 @@ export default function LoanAccountDetail({ params }) {
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
-                    className="border-slate-200 text-slate-700 hover:bg-slate-50 h-10 px-3 flex items-center gap-1.5"
+                    className="flex items-center gap-1.5"
                     aria-label="More account actions"
                   >
                     <MoreVertical className="h-4 w-4" />
@@ -318,54 +318,54 @@ export default function LoanAccountDetail({ params }) {
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsAdjustScheduleModalOpen(true)}
-                    className="w-full justify-start text-xs font-medium h-9 text-slate-700 hover:text-slate-900"
+                    className="w-full justify-start text-xs h-9 hover:text-stone-900"
                   >
-                    <Pencil className="mr-2 h-3.5 w-3.5 text-slate-500" />
+                    <Pencil className="mr-2 h-3.5 w-3.5 text-stone-500" />
                     Adjust Schedule
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsTopUpModalOpen(true)}
-                    className="w-full justify-start text-xs font-medium h-9 text-slate-700 hover:text-slate-900"
+                    className="w-full justify-start text-xs h-9 hover:text-stone-900"
                   >
-                    <Plus className="mr-2 h-3.5 w-3.5 text-slate-500" />
+                    <Plus className="mr-2 h-3.5 w-3.5 text-stone-500" />
                     Top Up Loan
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsPenaltyModalOpen(true)}
-                    className="w-full justify-start text-xs font-medium h-9 text-amber-700 hover:text-amber-800 hover:bg-amber-50"
+                    className="w-full justify-start text-xs h-9 text-amber-700 hover:text-amber-800 hover:bg-amber-50"
                   >
                     <AlertTriangle className="mr-2 h-3.5 w-3.5 text-amber-600" />
                     Apply Penalty
                   </Button>
-                  <div className="border-t border-slate-100 my-1" />
+                  <div className="border-t border-stone-100 my-1" />
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsGuarantorRecoveryOpen(true)}
-                    className="w-full justify-start text-xs font-medium h-9 text-slate-700 hover:text-slate-900"
+                    className="w-full justify-start text-xs h-9 hover:text-stone-900"
                   >
-                    <Users className="mr-2 h-3.5 w-3.5 text-slate-500" />
+                    <Users className="mr-2 h-3.5 w-3.5 text-stone-500" />
                     Recover from Guarantors
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsWriteOffOpen(true)}
-                    className="w-full justify-start text-xs font-medium h-9 text-red-600 hover:text-red-700 hover:bg-red-50"
+                    className="w-full justify-start text-xs h-9 text-red-600 hover:text-red-700 hover:bg-red-50"
                   >
                     <FileX className="mr-2 h-3.5 w-3.5 text-red-600" />
                     Write Off Loan
                   </Button>
-                  <div className="border-t border-slate-100 my-1" />
+                  <div className="border-t border-stone-100 my-1" />
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsResetModalOpen(true)}
-                    className="w-full justify-start text-xs font-medium h-9 text-red-600 hover:text-red-700 hover:bg-red-50"
+                    className="w-full justify-start text-xs h-9 text-red-600 hover:text-red-700 hover:bg-red-50"
                   >
                     <RotateCcw className="mr-2 h-3.5 w-3.5 text-red-600" />
                     Reset Loan Account
@@ -383,28 +383,28 @@ export default function LoanAccountDetail({ params }) {
           <div className="xl:col-span-3 space-y-6 min-w-0">
             
             {/* Financial Overview List View (Replaces cramped cards for clean, responsive layout) */}
-            <Card className="border border-slate-200/80 shadow-sm bg-white overflow-hidden">
-              <CardHeader className="py-3.5 px-4 sm:px-6 bg-slate-50/70 border-b border-slate-100 flex flex-row items-center justify-between">
+            <Card className="border border-stone-200/80 shadow-sm bg-white overflow-hidden">
+              <CardHeader className="py-3.5 px-4 sm:px-6 bg-stone-50/70 border-b border-stone-100 flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-sm font-semibold text-slate-900">
+                  <CardTitle className="text-sm font-semibold text-stone-900">
                     Loan Financial Summary
                   </CardTitle>
-                  <CardDescription className="text-xs text-slate-500">
+                  <CardDescription className="text-xs text-stone-500">
                     Principal debt, obligation balance, fee settlement, and compliance penalties
                   </CardDescription>
                 </div>
               </CardHeader>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-stone-100">
                 
                 {/* Row 1: Outstanding Principal */}
-                <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/40 transition-colors">
+                <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50/40 transition-colors">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 shrink-0 mt-0.5">
+                    <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-600 shrink-0 mt-0.5">
                       <Banknote className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                           Outstanding Principal
                         </span>
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
@@ -412,10 +412,10 @@ export default function LoanAccountDetail({ params }) {
                         </span>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        Initial Disbursed: <span className="font-medium text-slate-700">{formatCurrency(principalAmount)}</span>
+                        Initial Disbursed: <span className="font-medium text-stone-700">{formatCurrency(principalAmount)}</span>
                         {" "}• Paid Principal: <span className="font-medium text-emerald-700">{formatCurrency(totalPrincipalPaid)}</span>
                       </p>
-                      <div className="w-full max-w-md bg-slate-100 rounded-full h-1.5 overflow-hidden mt-1.5">
+                      <div className="w-full max-w-md bg-stone-100 rounded-full h-1.5 overflow-hidden mt-1.5">
                         <div
                           className="bg-emerald-600 h-1.5 rounded-full transition-all duration-500"
                           style={{ width: `${principalProgressPercent}%` }}
@@ -424,7 +424,7 @@ export default function LoanAccountDetail({ params }) {
                     </div>
                   </div>
                   <div className="text-left md:text-right shrink-0 pl-12 md:pl-0">
-                    <p className="text-lg sm:text-xl xl:text-2xl font-bold break-words text-slate-900 tracking-tight">
+                    <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900 tracking-tight">
                       {formatCurrency(outstandingPrincipal)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">Remaining principal to be repaid</p>
@@ -432,25 +432,25 @@ export default function LoanAccountDetail({ params }) {
                 </div>
 
                 {/* Row 2: Outstanding Balance */}
-                <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/40 transition-colors">
+                <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50/40 transition-colors">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="p-2.5 rounded-xl bg-orange-50 text-[var(--accent)] shrink-0 mt-0.5">
+                    <div className="p-2.5 rounded-lg bg-orange-50 text-[var(--accent)] shrink-0 mt-0.5">
                       <TrendingDown className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                           Outstanding Balance
                         </span>
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
                           {progressPercent}% Total Paid
                         </span>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        Accrued Interest: <span className="font-medium text-slate-700">{formatCurrency(totalInterest)}</span>
-                        {" "}• Obligation: <span className="font-medium text-slate-700">{formatCurrency(totalObligation)}</span>
+                        Accrued Interest: <span className="font-medium text-stone-700">{formatCurrency(totalInterest)}</span>
+                        {" "}• Obligation: <span className="font-medium text-stone-700">{formatCurrency(totalObligation)}</span>
                       </p>
-                      <div className="w-full max-w-md bg-slate-100 rounded-full h-1.5 overflow-hidden mt-1.5">
+                      <div className="w-full max-w-md bg-stone-100 rounded-full h-1.5 overflow-hidden mt-1.5">
                         <div
                           className="bg-primary h-1.5 rounded-full transition-all duration-500"
                           style={{ width: `${progressPercent}%` }}
@@ -459,7 +459,7 @@ export default function LoanAccountDetail({ params }) {
                     </div>
                   </div>
                   <div className="text-left md:text-right shrink-0 pl-12 md:pl-0">
-                    <p className="text-lg sm:text-xl xl:text-2xl font-bold break-words text-slate-900 tracking-tight">
+                    <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900 tracking-tight">
                       {formatCurrency(outstandingBalance)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">Remaining principal + accrued interest</p>
@@ -467,21 +467,21 @@ export default function LoanAccountDetail({ params }) {
                 </div>
 
                 {/* Row 3: Processing Fee */}
-                <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/40 transition-colors">
+                <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50/40 transition-colors">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 shrink-0 mt-0.5">
+                    <div className="p-2.5 rounded-lg bg-indigo-50 text-indigo-600 shrink-0 mt-0.5">
                       <Receipt className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                           Processing Fee
                         </span>
                         <Badge
                           variant="outline"
                           className={`text-[10px] font-medium py-0 px-2 shrink-0 ${
                             totalProcessingFee === 0
-                              ? "bg-slate-100 text-slate-600 border-slate-200"
+                              ? "bg-stone-100 text-stone-600 border-stone-200"
                               : pendingProcessingFee === 0
                               ? "bg-green-50 text-green-700 border-green-200"
                               : paidProcessingFee > 0
@@ -501,8 +501,8 @@ export default function LoanAccountDetail({ params }) {
                         </Badge>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        Total Assessed: <span className="font-medium text-slate-700">{formatCurrency(totalProcessingFee)}</span>
-                        {" "}• Paid: <span className="font-medium text-slate-700">{formatCurrency(paidProcessingFee)}</span>
+                        Total Assessed: <span className="font-medium text-stone-700">{formatCurrency(totalProcessingFee)}</span>
+                        {" "}• Paid: <span className="font-medium text-stone-700">{formatCurrency(paidProcessingFee)}</span>
                       </p>
                     </div>
                   </div>
@@ -514,7 +514,7 @@ export default function LoanAccountDetail({ params }) {
                           setRepaymentType("Processing Fee Payment");
                           setIsPaymentModalOpen(true);
                         }}
-                        className="h-8 text-xs bg-amber-600 hover:bg-amber-700 text-white font-medium shadow-sm transition-all"
+                        className="h-8 text-xs bg-amber-600 hover:bg-amber-700 text-white"
                       >
                         Pay Fee ({formatCurrency(pendingProcessingFee)})
                       </Button>
@@ -525,7 +525,7 @@ export default function LoanAccountDetail({ params }) {
                       </div>
                     )}
                     <div className="text-left md:text-right">
-                      <p className="text-lg sm:text-xl xl:text-2xl font-bold break-words text-slate-900 tracking-tight">
+                      <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900 tracking-tight">
                         {formatCurrency(totalProcessingFee)}
                       </p>
                       <p className="text-[11px] text-muted-foreground">Assessed fee</p>
@@ -535,18 +535,18 @@ export default function LoanAccountDetail({ params }) {
 
                 {/* Row 4: Loan Penalties */}
                 <div className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors ${
-                  penaltiesOwed > 0 ? "bg-red-50/30 hover:bg-red-50/50" : "hover:bg-slate-50/40"
+                  penaltiesOwed > 0 ? "bg-red-50/30 hover:bg-red-50/50" : "hover:bg-stone-50/40"
                 }`}>
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className={`p-2.5 rounded-xl shrink-0 mt-0.5 ${
-                      penaltiesOwed > 0 ? "bg-red-100 text-red-600" : "bg-slate-100 text-slate-500"
+                    <div className={`p-2.5 rounded-lg shrink-0 mt-0.5 ${
+                      penaltiesOwed > 0 ? "bg-red-100 text-red-600" : "bg-stone-100 text-stone-500"
                     }`}>
                       <AlertTriangle className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`text-xs font-semibold uppercase tracking-wider ${
-                          penaltiesOwed > 0 ? "text-red-700" : "text-slate-600"
+                          penaltiesOwed > 0 ? "text-red-700" : "text-stone-600"
                         }`}>
                           Loan Penalties
                         </span>
@@ -555,22 +555,22 @@ export default function LoanAccountDetail({ params }) {
                           className={`text-[10px] font-medium py-0 px-2 shrink-0 ${
                             penaltiesOwed > 0
                               ? "bg-red-100 text-red-700 border-red-200"
-                              : "bg-slate-100 text-slate-700 border-slate-200"
+                              : "bg-stone-100 text-stone-700 border-stone-200"
                           }`}
                         >
                           {penaltiesOwed > 0 ? "Outstanding" : "Zero Penalties"}
                         </Badge>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        Rate: <span className="font-medium text-slate-700">{loan.product_details?.interest_rate}% {loan.product_details?.interest_period || "Monthly"}</span>
-                        {" "}• Method: <span className="font-medium text-slate-700">{loan.product_details?.interest_method || "Reducing"}</span>
-                        {" "}• Status: <span className="font-medium text-slate-700">{penaltiesOwed > 0 ? `${penalties?.length || 0} active assessment(s)` : "No default penalties"}</span>
+                        Rate: <span className="font-medium text-stone-700">{loan.product_details?.interest_rate}% {loan.product_details?.interest_period || "Monthly"}</span>
+                        {" "}• Method: <span className="font-medium text-stone-700">{loan.product_details?.interest_method || "Reducing"}</span>
+                        {" "}• Status: <span className="font-medium text-stone-700">{penaltiesOwed > 0 ? `${penalties?.length || 0} active assessment(s)` : "No default penalties"}</span>
                       </p>
                     </div>
                   </div>
                   <div className="text-left md:text-right shrink-0 pl-12 md:pl-0">
-                    <p className={`text-lg sm:text-xl xl:text-2xl font-bold break-words tracking-tight ${
-                      penaltiesOwed > 0 ? "text-red-600" : "text-slate-900"
+                    <p className={`text-lg sm:text-xl xl:text-2xl font-semibold break-words tracking-tight ${
+                      penaltiesOwed > 0 ? "text-red-600" : "text-stone-900"
                     }`}>
                       {formatCurrency(penaltiesOwed)}
                     </p>
@@ -582,43 +582,43 @@ export default function LoanAccountDetail({ params }) {
             </Card>
 
             {/* Tabbed Navigation Interface for Account Tables (Replaces Long Scroll) */}
-            <Card className="border border-slate-200 shadow-sm bg-white overflow-hidden">
+            <Card className="border border-stone-200 shadow-sm bg-white overflow-hidden">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 
                 {/* Well-Spaced Action Tabs */}
-                <div className="border-b border-slate-100 bg-slate-50/60 p-3 sm:p-4">
-                  <TabsList className="bg-transparent border-0 p-0 h-auto w-full flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <div className="border-b border-stone-100 bg-stone-50/60 p-3 sm:p-4">
+                  <TabsList className="h-auto flex flex-wrap items-center gap-2 sm:gap-2.5">
                     <TabsTrigger
                       value="schedule"
-                      className="h-10 px-4 rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:text-slate-900 data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:border-primary data-[state=active]:shadow-sm flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap"
+                      className="border-stone-200 transition-all hover:bg-stone-50 hover:text-stone-900 data-[state=active]:border-primary flex items-center gap-2 sm:text-sm whitespace-nowrap"
                     >
                       <Calendar className="h-4 w-4" />
                       <span>Amortization Schedule</span>
-                      <span className="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 data-[state=active]:bg-white/20 data-[state=active]:text-white">
+                      <span className="ml-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 data-[state=active]:bg-white/20 data-[state=active]:text-white">
                         {loan.projection_snapshot?.schedule?.length || 0}
                       </span>
                     </TabsTrigger>
 
                     <TabsTrigger
                       value="repayments"
-                      className="h-10 px-4 rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:text-slate-900 data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:border-primary data-[state=active]:shadow-sm flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap"
+                      className="border-stone-200 transition-all hover:bg-stone-50 hover:text-stone-900 data-[state=active]:border-primary flex items-center gap-2 sm:text-sm whitespace-nowrap"
                     >
                       <History className="h-4 w-4" />
                       <span>Repayments & GL</span>
-                      <span className="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 data-[state=active]:bg-white/20 data-[state=active]:text-white">
+                      <span className="ml-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 data-[state=active]:bg-white/20 data-[state=active]:text-white">
                         {loan.loan_payments?.length || 0}
                       </span>
                     </TabsTrigger>
 
                     <TabsTrigger
                       value="penalties"
-                      className="h-10 px-4 rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:text-slate-900 data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:border-primary data-[state=active]:shadow-sm flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap"
+                      className="border-stone-200 transition-all hover:bg-stone-50 hover:text-stone-900 data-[state=active]:border-primary flex items-center gap-2 sm:text-sm whitespace-nowrap"
                     >
                       <AlertTriangle className="h-4 w-4" />
                       <span>Penalties</span>
                       {penalties?.length > 0 && (
-                        <span className={`ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          penaltiesOwed > 0 ? "bg-red-100 text-red-700 data-[state=active]:bg-red-200/40 data-[state=active]:text-white" : "bg-slate-100 text-slate-700 data-[state=active]:bg-white/20 data-[state=active]:text-white"
+                        <span className={`ml-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                          penaltiesOwed > 0 ? "bg-red-100 text-red-700 data-[state=active]:bg-red-200/40 data-[state=active]:text-white" : "bg-stone-100 text-stone-700 data-[state=active]:bg-white/20 data-[state=active]:text-white"
                         }`}>
                           {penalties.length}
                         </span>
@@ -627,11 +627,11 @@ export default function LoanAccountDetail({ params }) {
 
                     <TabsTrigger
                       value="disbursements"
-                      className="h-10 px-4 rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:text-slate-900 data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:border-primary data-[state=active]:shadow-sm flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap"
+                      className="border-stone-200 transition-all hover:bg-stone-50 hover:text-stone-900 data-[state=active]:border-primary flex items-center gap-2 sm:text-sm whitespace-nowrap"
                     >
                       <Banknote className="h-4 w-4" />
                       <span>Disbursements</span>
-                      <span className="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 data-[state=active]:bg-white/20 data-[state=active]:text-white">
+                      <span className="ml-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 data-[state=active]:bg-white/20 data-[state=active]:text-white">
                         {loan.disbursements?.length || 0}
                       </span>
                     </TabsTrigger>
@@ -640,19 +640,19 @@ export default function LoanAccountDetail({ params }) {
 
                 {/* Tab 1: Amortization Schedule */}
                 <TabsContent value="schedule" className="m-0 p-0 focus-visible:outline-none">
-                  <div className="p-4 bg-slate-50/40 border-b text-xs text-muted-foreground">
+                  <div className="p-4 bg-stone-50/40 border-b text-xs text-muted-foreground">
                     {loan.product_details?.interest_method === "Flat"
                       ? "Flat-rate amortization: Interest is charged on original principal. Balance column indicates total outstanding debt."
                       : "Reducing balance amortization: Interest is assessed on remaining principal each period. Balance column shows remaining principal balance."}
                   </div>
                   <div className="overflow-x-auto w-full -mx-0">
                     <Table className="min-w-[600px]">
-                      <TableHeader className="bg-slate-50/70">
+                      <TableHeader className="bg-stone-50/70">
                         <TableRow>
                           <TableHead>Due Date</TableHead>
                           <TableHead>Principal Due</TableHead>
                           <TableHead>Interest Due</TableHead>
-                          <TableHead className="font-semibold text-primary">Total Due</TableHead>
+                          <TableHead className="text-primary">Total Due</TableHead>
                           <TableHead>Principal Paid</TableHead>
                           <TableHead>Interest Paid</TableHead>
                           <TableHead>Status</TableHead>
@@ -662,7 +662,7 @@ export default function LoanAccountDetail({ params }) {
                       <TableBody>
                         {loan.projection_snapshot?.schedule?.length > 0 ? (
                           loan.projection_snapshot.schedule.map((item, i) => (
-                            <TableRow key={i} className="hover:bg-slate-50/60 transition-colors">
+                            <TableRow key={i} className="hover:bg-stone-50/60 transition-colors">
                               <TableCell className="whitespace-nowrap text-xs">
                                 {format(new Date(item.due_date), "MMM dd, yyyy")}
                               </TableCell>
@@ -672,7 +672,7 @@ export default function LoanAccountDetail({ params }) {
                               <TableCell className="text-xs">
                                 {formatCurrency(item.interest_due)}
                               </TableCell>
-                              <TableCell className="text-xs font-bold text-slate-900">
+                              <TableCell className="text-xs font-semibold text-stone-900">
                                 {formatCurrency(item.total_due)}
                               </TableCell>
                               <TableCell className="text-xs text-green-700 font-medium">
@@ -687,13 +687,13 @@ export default function LoanAccountDetail({ params }) {
                                   className={`text-[10px] py-0 font-medium ${
                                     item.is_paid
                                       ? "bg-green-100 text-green-700 border-green-200"
-                                      : "bg-slate-100 text-slate-600 border-slate-200"
+                                      : "bg-stone-100 text-stone-600 border-stone-200"
                                   }`}
                                 >
                                   {item.is_paid ? "Paid" : "Pending"}
                                 </Badge>
                               </TableCell>
-                              <TableCell className="text-right text-xs font-mono text-slate-700">
+                              <TableCell className="text-right text-xs font-mono text-stone-700">
                                 {formatCurrency(item.balance_after)}
                               </TableCell>
                             </TableRow>
@@ -714,7 +714,7 @@ export default function LoanAccountDetail({ params }) {
                 <TabsContent value="repayments" className="m-0 p-0 focus-visible:outline-none">
                   <div className="overflow-x-auto w-full">
                     <Table className="min-w-[700px]">
-                      <TableHeader className="bg-slate-50/70">
+                      <TableHeader className="bg-stone-50/70">
                         <TableRow>
                           <TableHead>Transaction Date</TableHead>
                           <TableHead>Transaction Ref</TableHead>
@@ -730,11 +730,11 @@ export default function LoanAccountDetail({ params }) {
                           [...loan.loan_payments]
                             .sort((a, b) => new Date(b.transaction_date || b.created_at).getTime() - new Date(a.transaction_date || a.created_at).getTime())
                             .map((payment, i) => (
-                            <TableRow key={i} className="hover:bg-slate-50/60 transition-colors">
+                            <TableRow key={i} className="hover:bg-stone-50/60 transition-colors">
                               <TableCell className="font-medium text-xs whitespace-nowrap">
                                 {payment.transaction_date || (payment.created_at ? new Date(payment.created_at).toLocaleDateString("en-GB") : "-")}
                               </TableCell>
-                              <TableCell className="font-mono text-xs font-medium text-slate-700">
+                              <TableCell className="font-mono text-xs font-medium text-stone-700">
                                 {payment.transaction_code || payment.reference}
                               </TableCell>
                               <TableCell className="text-xs">
@@ -765,7 +765,7 @@ export default function LoanAccountDetail({ params }) {
                                         variant="outline"
                                         onClick={() => handleRetryGL(payment.reference)}
                                         disabled={!!retryingPayments[payment.reference]}
-                                        className="h-6 text-[10px] py-0 px-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
+                                        className="h-6 text-[10px] bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
                                       >
                                         {retryingPayments[payment.reference] ? "Retrying..." : "Retry GL"}
                                       </Button>
@@ -773,7 +773,7 @@ export default function LoanAccountDetail({ params }) {
                                   )
                                 )}
                               </TableCell>
-                              <TableCell className="text-right font-bold text-slate-900 text-xs">
+                              <TableCell className="text-right font-semibold text-stone-900 text-xs">
                                 {formatCurrency(payment.amount)}
                               </TableCell>
                               <TableCell className="text-right">
@@ -807,21 +807,21 @@ export default function LoanAccountDetail({ params }) {
 
                 {/* Tab 3: Loan Penalties */}
                 <TabsContent value="penalties" className="m-0 p-0 focus-visible:outline-none">
-                  <div className="p-3 bg-slate-50/60 border-b flex justify-between items-center">
+                  <div className="p-3 bg-stone-50/60 border-b flex justify-between items-center">
                     <p className="text-xs text-muted-foreground">
                       Administrative late penalties applied to overdue installments.
                     </p>
                     <Button
                       size="sm"
                       onClick={() => setIsPenaltyModalOpen(true)}
-                      className="bg-primary hover:bg-[var(--primary-hover)] text-white text-xs h-8"
+                      className="text-xs h-8"
                     >
                       <Plus className="mr-1.5 h-3.5 w-3.5" /> Apply Penalty
                     </Button>
                   </div>
                   <div className="overflow-x-auto w-full">
                     <Table className="min-w-[700px]">
-                      <TableHeader className="bg-slate-50/70">
+                      <TableHeader className="bg-stone-50/70">
                         <TableRow>
                           <TableHead>Date / Code</TableHead>
                           <TableHead>Installment</TableHead>
@@ -836,7 +836,7 @@ export default function LoanAccountDetail({ params }) {
                       <TableBody>
                         {penalties?.length > 0 ? (
                           penalties.map((penalty, i) => (
-                            <TableRow key={i} className="hover:bg-slate-50/60 transition-colors">
+                            <TableRow key={i} className="hover:bg-stone-50/60 transition-colors">
                               <TableCell>
                                 <div className="flex flex-col gap-0.5">
                                   <span className="text-xs font-medium">{format(new Date(penalty.created_at), "MMM d, yyyy")}</span>
@@ -852,10 +852,10 @@ export default function LoanAccountDetail({ params }) {
                               <TableCell className="text-xs text-green-700">
                                 {formatCurrency(penalty.amount_paid)}
                               </TableCell>
-                              <TableCell className="font-bold text-xs text-amber-700">
+                              <TableCell className="font-semibold text-xs text-amber-700">
                                 {formatCurrency(penalty.balance)}
                               </TableCell>
-                              <TableCell className="text-xs text-slate-600">
+                              <TableCell className="text-xs text-stone-600">
                                 {penalty.charged_by}
                               </TableCell>
                               <TableCell>
@@ -864,7 +864,7 @@ export default function LoanAccountDetail({ params }) {
                                   className={`text-[10px] py-0 ${
                                     penalty.status === "Pending" ? "bg-amber-100 text-amber-700 border-amber-200" :
                                     penalty.status === "Paid" ? "bg-green-100 text-green-700 border-green-200" :
-                                    "bg-slate-100 text-slate-700 border-slate-200"
+                                    "bg-stone-100 text-stone-700 border-stone-200"
                                   }`}
                                 >
                                   {penalty.status}
@@ -902,7 +902,7 @@ export default function LoanAccountDetail({ params }) {
                 <TabsContent value="disbursements" className="m-0 p-0 focus-visible:outline-none">
                   <div className="overflow-x-auto w-full">
                     <Table className="min-w-[600px]">
-                      <TableHeader className="bg-slate-50/70">
+                      <TableHeader className="bg-stone-50/70">
                         <TableRow>
                           <TableHead>Disbursement Date</TableHead>
                           <TableHead>Payment Method</TableHead>
@@ -921,7 +921,7 @@ export default function LoanAccountDetail({ params }) {
                                 (t) => t.disbursement === d.reference || t.reference === d.reference || (t.top_up_amount === d.amount && t.status === "Disbursed")
                               );
                               return (
-                                <TableRow key={i} className="hover:bg-slate-50/60 transition-colors">
+                                <TableRow key={i} className="hover:bg-stone-50/60 transition-colors">
                                   <TableCell className="font-medium text-xs">
                                     {d.transaction_date || (d.created_at ? new Date(d.created_at).toLocaleDateString("en-GB") : "-")}
                                   </TableCell>
@@ -938,14 +938,14 @@ export default function LoanAccountDetail({ params }) {
                                         d.transaction_status === "Completed"
                                           ? "bg-green-50 text-green-700 border-green-200"
                                           : d.transaction_status === "Cancelled" || d.transaction_status === "Reversed"
-                                          ? "bg-slate-100 text-slate-600 border-slate-200"
+                                          ? "bg-stone-100 text-stone-600 border-stone-200"
                                           : "bg-amber-50 text-amber-700 border-amber-200"
                                       }`}
                                     >
                                       {d.transaction_status}
                                     </Badge>
                                   </TableCell>
-                                  <TableCell className="text-right font-bold text-slate-900 text-xs">
+                                  <TableCell className="text-right font-semibold text-stone-900 text-xs">
                                     {formatCurrency(d.amount)}
                                   </TableCell>
                                   <TableCell className="text-right">
@@ -957,13 +957,13 @@ export default function LoanAccountDetail({ params }) {
                                           setSelectedTopUpForReversal(matchingTopUp);
                                           setIsReverseTopUpModalOpen(true);
                                         }}
-                                        className="h-7 text-[11px] text-amber-700 hover:text-amber-800 hover:bg-amber-50 gap-1 border-amber-200 font-medium"
+                                        className="h-7 text-[11px] text-amber-700 hover:text-amber-800 hover:bg-amber-50 gap-1 border-amber-200"
                                       >
                                         <Undo2 className="h-3 w-3" />
                                         Reverse
                                       </Button>
                                     ) : (
-                                      <span className="text-slate-400 text-xs">-</span>
+                                      <span className="text-stone-400 text-xs">-</span>
                                     )}
                                   </TableCell>
                                 </TableRow>
@@ -1013,16 +1013,16 @@ export default function LoanAccountDetail({ params }) {
                 ) : payoffQuote ? (
                   <div className="space-y-2.5">
                     <div className="flex justify-between text-xs">
-                      <span className="text-slate-500">Principal to Clear</span>
-                      <span className="font-semibold text-slate-800">{formatCurrency(payoffQuote.principal_to_clear)}</span>
+                      <span className="text-stone-500">Principal to Clear</span>
+                      <span className="font-semibold text-stone-800">{formatCurrency(payoffQuote.principal_to_clear)}</span>
                     </div>
                     <div className="flex justify-between text-xs">
-                      <span className="text-slate-500">Accrued Interest</span>
-                      <span className="font-semibold text-slate-800">{formatCurrency(payoffQuote.interest_to_recognize)}</span>
+                      <span className="text-stone-500">Accrued Interest</span>
+                      <span className="font-semibold text-stone-800">{formatCurrency(payoffQuote.interest_to_recognize)}</span>
                     </div>
                     <div className="flex justify-between text-xs">
-                      <span className="text-slate-500">Unpaid Fees</span>
-                      <span className="font-semibold text-slate-800">{formatCurrency(payoffQuote.unpaid_fees)}</span>
+                      <span className="text-stone-500">Unpaid Fees</span>
+                      <span className="font-semibold text-stone-800">{formatCurrency(payoffQuote.unpaid_fees)}</span>
                     </div>
                     {penaltiesOwed > 0 && (
                       <div className="flex justify-between text-xs">
@@ -1039,7 +1039,7 @@ export default function LoanAccountDetail({ params }) {
                         <p className="text-xs font-semibold text-green-900">Settlement Total</p>
                         <p className="text-[10px] text-muted-foreground">Excluding unpaid penalties</p>
                       </div>
-                      <span className="text-lg font-bold text-green-800 font-mono">
+                      <span className="text-lg font-semibold text-green-800 font-mono">
                         {formatCurrency(payoffQuote.total_payoff_amount)}
                       </span>
                     </div>
@@ -1051,7 +1051,7 @@ export default function LoanAccountDetail({ params }) {
                           <p className="text-xs font-semibold text-purple-900">Full Clearance</p>
                           <p className="text-[10px] text-purple-700">Settlement + all penalties</p>
                         </div>
-                        <span className="text-base font-bold text-purple-800 font-mono">
+                        <span className="text-base font-semibold text-purple-800 font-mono">
                           {formatCurrency(parseFloat(payoffQuote.total_payoff_amount) + penaltiesOwed)}
                         </span>
                       </div>
@@ -1063,7 +1063,7 @@ export default function LoanAccountDetail({ params }) {
                         setRepaymentType("Clearance Repayment");
                         setIsPaymentModalOpen(true);
                       }}
-                      className="w-full mt-3 bg-green-700 hover:bg-green-800 text-white text-xs h-9 font-medium shadow-sm"
+                      className="w-full mt-3 bg-green-700 hover:bg-green-800 text-white text-xs h-9"
                     >
                       Clear Loan Account
                     </Button>
@@ -1077,10 +1077,10 @@ export default function LoanAccountDetail({ params }) {
             </Card>
 
             {/* Loan Account Metadata Card */}
-            <Card className="border border-slate-200 shadow-sm bg-white">
-              <CardHeader className="pb-3 border-b border-slate-100">
-                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-slate-800">
-                  <FileText className="h-4 w-4 text-slate-500" /> Account Terms
+            <Card className="border border-stone-200 shadow-sm bg-white">
+              <CardHeader className="pb-3 border-b border-stone-100">
+                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-stone-800">
+                  <FileText className="h-4 w-4 text-stone-500" /> Account Terms
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 pt-3">
@@ -1088,46 +1088,46 @@ export default function LoanAccountDetail({ params }) {
                   <span className="text-muted-foreground">
                     {loan.onboarding_method === "balance_forward" ? "Principal at cut-off" : "Original Principal"}
                   </span>
-                  <span className="font-semibold text-slate-800">{formatCurrency(principalAmount)}</span>
+                  <span className="font-semibold text-stone-800">{formatCurrency(principalAmount)}</span>
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">Outstanding Principal</span>
-                  <span className="font-bold text-emerald-700">{formatCurrency(outstandingPrincipal)}</span>
+                  <span className="font-semibold text-emerald-700">{formatCurrency(outstandingPrincipal)}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">Start Date</span>
-                  <span className="font-medium text-slate-800">{loan.start_date || "N/A"}</span>
+                  <span className="font-medium text-stone-800">{loan.start_date || "N/A"}</span>
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">Maturity Date</span>
-                  <span className="font-medium text-slate-800">{loan.end_date || "N/A"}</span>
+                  <span className="font-medium text-stone-800">{loan.end_date || "N/A"}</span>
                 </div>
                 {loan.onboarding_method && (
                   <>
                     <Separator />
                     <div className="flex justify-between text-xs">
                       <span className="text-muted-foreground">Onboarded by</span>
-                      <span className="font-medium text-slate-800">
+                      <span className="font-medium text-stone-800">
                         {{ full_history: "Full history", paid_to_date: "Paid to date", balance_forward: "Balance forward" }[loan.onboarding_method]}
                       </span>
                     </div>
                     {loan.cut_off_date && (
                       <div className="flex justify-between text-xs">
                         <span className="text-muted-foreground">Cut-off date</span>
-                        <span className="font-medium text-slate-800">{loan.cut_off_date}</span>
+                        <span className="font-medium text-stone-800">{loan.cut_off_date}</span>
                       </div>
                     )}
                     {loan.opening_principal && loan.onboarding_method !== "balance_forward" && (
                       <div className="flex justify-between text-xs">
                         <span className="text-muted-foreground">Principal at cut-off</span>
-                        <span className="font-medium text-slate-800">{formatCurrency(loan.opening_principal)}</span>
+                        <span className="font-medium text-stone-800">{formatCurrency(loan.opening_principal)}</span>
                       </div>
                     )}
                     {loan.original_principal && (
                       <div className="flex justify-between text-xs">
                         <span className="text-muted-foreground">Original loan (reference)</span>
-                        <span className="font-medium text-slate-800">
+                        <span className="font-medium text-stone-800">
                           {formatCurrency(loan.original_principal)}{loan.original_start_date ? ` on ${loan.original_start_date}` : ""}
                         </span>
                       </div>
@@ -1137,22 +1137,22 @@ export default function LoanAccountDetail({ params }) {
                 <Separator />
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">Interest Rate</span>
-                  <span className="font-medium text-slate-800">
+                  <span className="font-medium text-stone-800">
                     {loan.product_details?.interest_rate || loan.interest_rate}% {loan.product_details?.interest_period || "p.a."}
                   </span>
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">Total Obligation</span>
-                  <span className="font-semibold text-slate-900">{formatCurrency(loan.total_loan_amount)}</span>
+                  <span className="font-semibold text-stone-900">{formatCurrency(loan.total_loan_amount)}</span>
                 </div>
               </CardContent>
             </Card>
 
             {/* Borrower Card */}
-            <Card className="border border-slate-200 shadow-sm bg-white">
-              <CardHeader className="pb-3 border-b border-slate-100">
-                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-slate-800">
-                  <User className="h-4 w-4 text-slate-500" /> Borrower Profile
+            <Card className="border border-stone-200 shadow-sm bg-white">
+              <CardHeader className="pb-3 border-b border-stone-100">
+                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-stone-800">
+                  <User className="h-4 w-4 text-stone-500" /> Borrower Profile
                 </CardTitle>
               </CardHeader>
               <CardContent className="pt-3">
@@ -1161,7 +1161,7 @@ export default function LoanAccountDetail({ params }) {
                     <User className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm text-slate-900 truncate">{loan.member}</p>
+                    <p className="font-semibold text-sm text-stone-900 truncate">{loan.member}</p>
                     <p className="text-xs text-muted-foreground">Member #{member_no}</p>
                     <Link
                       href={`/sacco-admin/members/${member_no}`}

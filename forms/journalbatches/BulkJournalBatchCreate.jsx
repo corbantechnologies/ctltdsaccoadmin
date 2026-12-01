@@ -127,12 +127,12 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
       <div className="flex items-center justify-between border-b pb-4">
         <div>
           <h2 className="text-lg font-semibold text-[var(--accent)]">Multi-Batch Journal Entry</h2>
-          <p className="text-sm text-slate-500 font-medium">Manually compose multiple balanced journal batches.</p>
+          <p className="text-sm text-stone-500 font-medium">Manually compose multiple balanced journal batches.</p>
         </div>
         <Button 
           variant="outline" 
           onClick={() => setBatches([{ ...emptyBatch }])} 
-          className="text-xs font-bold border-slate-200"
+          className="text-xs"
         >
           Reset All
         </Button>
@@ -142,22 +142,22 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
         {batches.map((batch, bIndex) => {
           const balance = calculateBalance(batch.entries);
           return (
-            <div key={bIndex} className="relative bg-white rounded border shadow-sm hover:shadow-md transition-all overflow-hidden">
+            <div key={bIndex} className="relative bg-white rounded border shadow-sm hover:shadow-sm transition-all overflow-hidden">
               {/* Batch Header */}
-              <div className={`p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b ${balance.isBalanced ? 'bg-emerald-50/50' : 'bg-slate-50/50'}`}>
+              <div className={`p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b ${balance.isBalanced ? 'bg-emerald-50/50' : 'bg-stone-50/50'}`}>
                 <div className="flex items-center gap-3">
-                  <div className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold ${balance.isBalanced ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'}`}>
+                  <div className={`w-6 h-6 rounded flex items-center justify-center text-xs font-semibold ${balance.isBalanced ? 'bg-emerald-600 text-white' : 'bg-stone-800 text-white'}`}>
                     {bIndex + 1}
                   </div>
                   <div className="space-y-0.5">
-                    <p className="text-sm font-bold text-slate-900">Batch Configuration</p>
+                    <p className="text-sm font-semibold text-stone-900">Batch Configuration</p>
                     <div className="flex items-center gap-2">
                         {balance.isBalanced ? (
-                            <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 uppercase tracking-widest bg-white px-2 py-0.5 rounded shadow-sm">
+                            <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-600 uppercase tracking-widest bg-white px-2 py-0.5 rounded shadow-sm">
                                 <CheckCircle2 className="w-3 h-3" /> Balanced
                             </span>
                         ) : (
-                            <span className="flex items-center gap-1 text-[10px] font-bold text-rose-600 uppercase tracking-widest bg-white px-2 py-0.5 rounded shadow-sm">
+                            <span className="flex items-center gap-1 text-[10px] font-semibold text-rose-600 uppercase tracking-widest bg-white px-2 py-0.5 rounded shadow-sm">
                                 <AlertCircle className="w-3 h-3" /> Unbalanced ({balance.difference}) 
                             </span>
                         )}
@@ -169,7 +169,7 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                     type="button" 
                     variant="ghost" 
                     onClick={() => removeBatch(bIndex)}
-                    className="h-8 w-8 text-slate-400 hover:text-rose-600"
+                    className="h-8 w-8 text-stone-400 hover:text-rose-600"
                   >
                     <Trash2 className="w-4 h-4" />
                   </Button>
@@ -179,41 +179,41 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
               <div className="p-6 space-y-6">
                 <div className="flex flex-col md:flex-row gap-4">
                   <div className="space-y-1.5 flex-1">
-                    <Label className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Batch Description</Label>
+                    <Label className="text-[10px] uppercase text-stone-400 tracking-wider">Batch Description</Label>
                     <Input 
                       placeholder="e.g. Monthly Payroll - April 2024"
                       value={batch.description}
                       onChange={(e) => handleBatchChange(bIndex, "description", e.target.value)}
-                      className="h-10 text-sm font-medium border-slate-200"
+                      className="text-sm font-medium"
                     />
                   </div>
                   <div className="space-y-1.5 w-full md:w-1/3">
-                    <Label className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Posting Date</Label>
+                    <Label className="text-[10px] uppercase text-stone-400 tracking-wider">Posting Date</Label>
                     <Input 
                       type="date"
                       value={batch.posting_date}
                       onChange={(e) => handleBatchChange(bIndex, "posting_date", e.target.value)}
-                      className="h-10 text-sm font-medium border-slate-200"
+                      className="text-sm font-medium"
                     />
                   </div>
                 </div>
                   
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Ledger Entries</Label>
+                  <Label className="text-[10px] uppercase text-stone-400 tracking-wider">Ledger Entries</Label>
                   <div className="border rounded divide-y overflow-hidden">
-                    <div className="grid grid-cols-12 gap-0 bg-slate-50 border-b">
-                        <div className="col-span-6 px-4 py-2 text-[10px] font-bold text-slate-500 uppercase">Account</div>
-                        <div className="col-span-3 px-4 py-2 text-[10px] font-bold text-slate-500 uppercase text-right">Debit</div>
-                        <div className="col-span-3 px-4 py-2 text-[10px] font-bold text-slate-500 uppercase text-right">Credit</div>
+                    <div className="grid grid-cols-12 gap-0 bg-stone-50 border-b">
+                        <div className="col-span-6 px-4 py-2 text-[10px] font-semibold text-stone-500 uppercase">Account</div>
+                        <div className="col-span-3 px-4 py-2 text-[10px] font-semibold text-stone-500 uppercase text-right">Debit</div>
+                        <div className="col-span-3 px-4 py-2 text-[10px] font-semibold text-stone-500 uppercase text-right">Credit</div>
                     </div>
                     {batch.entries.map((entry, eIndex) => (
-                      <div key={eIndex} className="grid grid-cols-12 gap-2 p-3 bg-white group hover:bg-slate-50 transition-colors items-center">
+                      <div key={eIndex} className="grid grid-cols-12 gap-2 p-3 bg-white group hover:bg-stone-50 transition-colors items-center">
                         <div className="col-span-6 flex gap-2 items-center">
                             {batch.entries.length > 2 && (
                                 <button 
                                     type="button"
                                     onClick={() => removeEntry(bIndex, eIndex)}
-                                    className="opacity-0 group-hover:opacity-100 p-1 text-slate-300 hover:text-rose-600 transition-all font-bold"
+                                    className="opacity-0 group-hover:opacity-100 p-1 text-stone-300 hover:text-rose-600 transition-all font-semibold"
                                 >
                                     <X className="w-4 h-4" />
                                 </button>
@@ -221,7 +221,7 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                             <select
                                 value={entry.account}
                                 onChange={(e) => handleEntryChange(bIndex, eIndex, "account", e.target.value)}
-                                className="w-full bg-transparent border-none text-sm font-semibold outline-none focus:ring-0 cursor-pointer"
+                                className="w-full cursor-pointer px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                 disabled={isLoadingGL}
                             >
                                 <option value="">Select Account...</option>
@@ -237,7 +237,7 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                                 placeholder="0.00"
                                 value={entry.debit}
                                 onChange={(e) => handleEntryChange(bIndex, eIndex, "debit", e.target.value)}
-                                className="w-full bg-transparent text-right border-none text-sm font-bold font-mono outline-none focus:ring-0"
+                                className="w-full text-right font-mono px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                             />
                         </div>
                         <div className="col-span-3">
@@ -247,7 +247,7 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                                 placeholder="0.00"
                                 value={entry.credit}
                                 onChange={(e) => handleEntryChange(bIndex, eIndex, "credit", e.target.value)}
-                                className="w-full bg-transparent text-right border-none text-sm font-bold font-mono outline-none focus:ring-0"
+                                className="w-full text-right font-mono px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                             />
                         </div>
                       </div>
@@ -255,7 +255,7 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                     <button 
                         type="button"
                         onClick={() => addEntry(bIndex)}
-                        className="w-full py-3 bg-slate-50/50 hover:bg-slate-50 text-[11px] font-bold text-[var(--accent)] uppercase tracking-wider transition-all"
+                        className="w-full py-3 bg-stone-50/50 hover:bg-stone-50 text-[11px] font-semibold text-[var(--accent)] uppercase tracking-wider transition-all"
                     >
                         <Plus className="w-3 h-3 inline mr-1" /> Add Entry Line
                     </button>
@@ -265,12 +265,12 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                 {/* Batch Totals */}
                 <div className="flex justify-end gap-12 pt-4 px-4 border-t border-dashed">
                     <div className="text-right space-y-1">
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Debit</p>
-                        <p className="text-sm font-bold font-mono text-slate-900">KES {balance.totalDebit}</p>
+                        <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Total Debit</p>
+                        <p className="text-sm font-semibold font-mono text-stone-900">KES {balance.totalDebit}</p>
                     </div>
                     <div className="text-right space-y-1">
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Credit</p>
-                        <p className="text-sm font-bold font-mono text-slate-900">KES {balance.totalCredit}</p>
+                        <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Total Credit</p>
+                        <p className="text-sm font-semibold font-mono text-stone-900">KES {balance.totalCredit}</p>
                     </div>
                 </div>
               </div>
@@ -283,15 +283,15 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                 type="button"
                 variant="outline"
                 onClick={addBatch}
-                className="w-full md:w-auto border-dashed border-2 py-6 px-12 text-[var(--accent)] font-bold border-slate-200 hover:border-[var(--accent)] transition-all bg-white"
+                className="w-full md:w-auto border-dashed border-2 text-[var(--accent)] hover:border-[var(--accent)] bg-white"
             >
                 <Plus className="w-4 h-4 mr-2" /> Add Another Batch
             </Button>
             
-            <Button 
+            <Button variant="outline" 
                 type="submit"
                 disabled={loading}
-                className="w-full md:w-auto bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-16 h-14 rounded font-bold shadow-xl shadow-rose-100 transition-all"
+                className="w-full md:w-auto shadow-rose-100"
             >
                 {loading ? "Processing..." : "Commit All Batches"}
             </Button>

@@ -47,67 +47,67 @@ export default function JournalBatchDetails({ isOpen, onClose, batch, refetch })
                 <div className="flex items-center justify-between p-6 border-b bg-white">
                     <div className="space-y-1">
                         <div className="flex items-center gap-3">
-                            <h2 className="text-xl font-bold text-slate-900">
+                            <h2 className="text-xl font-semibold text-stone-900">
                                 Batch Details: {batch.code}
                             </h2>
-                            <Badge variant={batch.posted ? "success" : "secondary"} className="text-[10px] font-bold h-5 uppercase tracking-wider">
+                            <Badge variant={batch.posted ? "success" : "secondary"} className="text-[10px] h-5 tracking-wider">
                                 {batch.posted ? "Posted" : "Draft"}
                             </Badge>
                         </div>
-                        <p className="text-sm text-slate-500 font-medium">
+                        <p className="text-sm text-stone-500 font-medium">
                             {batch.description}
                         </p>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400 font-medium uppercase tracking-tight italic">
-                            <span>Reference: <span className="text-slate-600 not-italic font-bold">{batch.reference}</span></span>
-                            <span>Posting Date: <span className="text-slate-600 not-italic font-bold">{batch.posting_date}</span></span>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-stone-400 font-medium uppercase tracking-tight italic">
+                            <span>Reference: <span className="text-stone-600 not-italic font-semibold">{batch.reference}</span></span>
+                            <span>Posting Date: <span className="text-stone-600 not-italic font-semibold">{batch.posting_date}</span></span>
                         </div>
                     </div>
                     <Button
                         variant="ghost"
                         size="icon"
                         onClick={onClose}
-                        className="h-10 w-10 rounded hover:bg-slate-100 transition-colors"
+                        className="w-10 transition-colors"
                     >
-                        <X className="h-5 w-5 text-slate-500" />
+                        <X className="h-5 w-5 text-stone-500" />
                     </Button>
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 overflow-y-auto p-0 scrollbar-thin scrollbar-thumb-slate-200">
+                <div className="flex-1 overflow-y-auto p-0 scrollbar-thin scrollbar-thumb-stone-200">
                     <Table>
-                        <TableHeader className="sticky top-0 bg-slate-50 z-10 shadow-sm">
+                        <TableHeader className="sticky top-0 bg-stone-50 z-10 shadow-sm">
                             <TableRow className="border-b-0">
-                                <TableHead className="text-xs font-bold text-slate-900">ENTRY CODE</TableHead>
-                                <TableHead className="text-xs font-bold text-slate-900">ACCOUNT</TableHead>
-                                <TableHead className="text-xs font-bold text-slate-900 text-right">DEBIT</TableHead>
-                                <TableHead className="text-xs font-bold text-slate-900 text-right">CREDIT</TableHead>
+                                <TableHead className="text-xs">ENTRY CODE</TableHead>
+                                <TableHead className="text-xs">ACCOUNT</TableHead>
+                                <TableHead className="text-xs text-right">DEBIT</TableHead>
+                                <TableHead className="text-xs text-right">CREDIT</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {batch.entries?.map((entry, idx) => (
                                 <TableRow
                                     key={entry.id || entry.reference}
-                                    className={`${idx % 2 === 0 ? "bg-white" : "bg-slate-50/30"} hover:bg-slate-50 transition-colors border-b-slate-100`}
+                                    className={`${idx % 2 === 0 ? "bg-white" : "bg-stone-50/30"} hover:bg-stone-50 transition-colors border-b-stone-100`}
                                 >
-                                    <TableCell className="text-xs font-bold text-slate-600 font-mono">{entry.code}</TableCell>
+                                    <TableCell className="text-xs font-semibold text-stone-600 font-mono">{entry.code}</TableCell>
                                     <TableCell className="">
-                                        <div className="font-bold text-slate-900 text-sm whitespace-nowrap">{entry.account}</div>
-                                        <div className="text-[10px] text-slate-500 font-mono flex items-center gap-1.5 mt-0.5">
-                                            <span className="w-1 h-1 rounded bg-slate-300"></span>
+                                        <div className="font-semibold text-stone-900 text-sm whitespace-nowrap">{entry.account}</div>
+                                        <div className="text-[10px] text-stone-500 font-mono flex items-center gap-1.5 mt-0.5">
+                                            <span className="w-1 h-1 rounded bg-stone-300"></span>
                                             {entry.account_details?.code || "No account code"}
                                         </div>
                                     </TableCell>
-                                    <TableCell className="text-right font-mono text-slate-900 font-bold">
+                                    <TableCell className="text-right font-mono text-stone-900 font-semibold">
                                         {Number(entry.debit) > 0 ? Number(entry.debit).toLocaleString(undefined, { minimumFractionDigits: 2 }) : "-"}
                                     </TableCell>
-                                    <TableCell className="text-right font-mono text-slate-900 font-bold">
+                                    <TableCell className="text-right font-mono text-stone-900 font-semibold">
                                         {Number(entry.credit) > 0 ? Number(entry.credit).toLocaleString(undefined, { minimumFractionDigits: 2 }) : "-"}
                                     </TableCell>
                                 </TableRow>
                             ))}
                             {(!batch.entries || batch.entries.length === 0) && (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="h-32 text-center text-slate-500 italic">
+                                    <TableCell colSpan={4} className="h-32 text-center text-stone-500 italic">
                                         No entries found in this batch.
                                     </TableCell>
                                 </TableRow>
@@ -119,12 +119,12 @@ export default function JournalBatchDetails({ isOpen, onClose, batch, refetch })
                 {/* Footer */}
 
                 
-                <div className="bg-slate-50/80 p-4 border-t flex justify-end gap-3">
+                <div className="bg-stone-50/80 p-4 border-t flex justify-end gap-3">
                     {!batch.posted && (
-                        <Button
+                        <Button variant="outline"
                             onClick={handlePost}
                             disabled={loading}
-                            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold h-9 px-8 rounded text-xs transition-all active:scale-95"
+                            className="h-9 text-xs active:scale-95"
                         >
                             {loading ? "Posting..." : "Post Batch"}
                         </Button>
@@ -132,7 +132,7 @@ export default function JournalBatchDetails({ isOpen, onClose, batch, refetch })
                     <Button
                         onClick={onClose}
                         variant="outline"
-                        className="border-slate-200 text-slate-600 font-bold h-9 px-6 rounded text-xs"
+                        className="text-stone-600 h-9 text-xs"
                     >
                         Close
                     </Button>

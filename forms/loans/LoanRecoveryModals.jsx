@@ -23,7 +23,7 @@ import {
 import { formatCurrency } from "@/lib/utils";
 
 const inputClass =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]";
+  "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]";
 const today = () => new Date().toISOString().slice(0, 10);
 const apiError = (err, fallback) => err?.response?.data?.detail || fallback;
 
@@ -83,36 +83,36 @@ export function GuarantorRecoveryModal({ isOpen, onClose, loan, onDone }) {
         {error ? (
           <p className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>
         ) : !plan ? (
-          <div className="flex items-center gap-2 text-sm text-slate-500">
+          <div className="flex items-center gap-2 text-sm text-stone-500">
             <Loader2 className="h-4 w-4 animate-spin" /> Working out what each guarantor would pay...
           </div>
         ) : (
           <div className="space-y-3 text-sm">
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-md bg-slate-50 p-2">
-                <p className="text-xs text-slate-500">Loan needs</p>
+              <div className="rounded-md bg-stone-50 p-2">
+                <p className="text-xs text-stone-500">Loan needs</p>
                 <p className="font-semibold">{formatCurrency(plan.amount_needed)}</p>
               </div>
               <div className="rounded-md bg-emerald-50 p-2">
-                <p className="text-xs text-slate-500">Guarantors can cover</p>
+                <p className="text-xs text-stone-500">Guarantors can cover</p>
                 <p className="font-semibold">{formatCurrency(plan.total_recoverable)}</p>
               </div>
               <div className="rounded-md bg-amber-50 p-2">
-                <p className="text-xs text-slate-500">Still short</p>
+                <p className="text-xs text-stone-500">Still short</p>
                 <p className="font-semibold">{formatCurrency(plan.shortfall)}</p>
               </div>
             </div>
             {plan.guarantors.length === 0 ? (
-              <p className="text-slate-500">This loan has no accepted guarantees.</p>
+              <p className="text-stone-500">This loan has no accepted guarantees.</p>
             ) : (
               <div className="divide-y rounded-md border">
                 {plan.guarantors.map((g) => (
                   <div key={g.guarantee_reference} className="flex items-center justify-between gap-3 p-2">
                     <div className="min-w-0">
                       <p className="font-medium truncate">
-                        {g.member_name} {g.is_borrower && <span className="text-xs text-slate-500">(borrower)</span>}
+                        {g.member_name} {g.is_borrower && <span className="text-xs text-stone-500">(borrower)</span>}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-stone-500">
                         {g.member_no} · guaranteed {formatCurrency(g.guaranteed_amount)} · savings{" "}
                         {formatCurrency(g.savings_available)}
                       </p>
@@ -123,11 +123,11 @@ export function GuarantorRecoveryModal({ isOpen, onClose, loan, onDone }) {
               </div>
             )}
             <label className="block">
-              <span className="text-xs font-medium text-slate-600">Recovery date</span>
+              <span className="text-xs font-medium text-stone-600">Recovery date</span>
               <input type="date" className={inputClass} value={date} onChange={(e) => setDate(e.target.value)} />
             </label>
             {Number(plan.shortfall) > 0 && (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Whatever is still short stays on the loan. You can write it off afterwards.
               </p>
             )}
@@ -203,7 +203,7 @@ export function WriteOffModal({ isOpen, onClose, loan, onDone }) {
             </p>
           </div>
           <label className="block">
-            <span className="text-xs font-medium text-slate-600">Reason (required)</span>
+            <span className="text-xs font-medium text-stone-600">Reason (required)</span>
             <textarea
               rows={3}
               className={inputClass}
@@ -213,7 +213,7 @@ export function WriteOffModal({ isOpen, onClose, loan, onDone }) {
             />
           </label>
           <label className="block">
-            <span className="text-xs font-medium text-slate-600">Write-off date</span>
+            <span className="text-xs font-medium text-stone-600">Write-off date</span>
             <input type="date" className={inputClass} value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
         </div>
@@ -221,7 +221,7 @@ export function WriteOffModal({ isOpen, onClose, loan, onDone }) {
           <Button variant="outline" onClick={onClose} disabled={busy}>
             Cancel
           </Button>
-          <Button onClick={submit} disabled={busy} className="bg-red-600 hover:bg-red-700 text-white">
+          <Button variant="destructive" onClick={submit} disabled={busy}>
             {busy ? "Writing off..." : "Write off"}
           </Button>
         </DialogFooter>
@@ -282,11 +282,11 @@ export function WrittenOffRecoveryModal({ isOpen, onClose, loan, onDone }) {
         </DialogHeader>
         <div className="space-y-3 text-sm">
           <label className="block">
-            <span className="text-xs font-medium text-slate-600">Amount (KES)</span>
+            <span className="text-xs font-medium text-stone-600">Amount (KES)</span>
             <input type="number" min="1" step="0.01" className={inputClass} value={amount} onChange={(e) => setAmount(e.target.value)} />
           </label>
           <label className="block">
-            <span className="text-xs font-medium text-slate-600">Received into</span>
+            <span className="text-xs font-medium text-stone-600">Received into</span>
             <select className={inputClass} value={method} onChange={(e) => setMethod(e.target.value)}>
               <option value="">Select payment account</option>
               {accounts.map((p) => (
@@ -297,11 +297,11 @@ export function WrittenOffRecoveryModal({ isOpen, onClose, loan, onDone }) {
             </select>
           </label>
           <label className="block">
-            <span className="text-xs font-medium text-slate-600">Date</span>
+            <span className="text-xs font-medium text-stone-600">Date</span>
             <input type="date" className={inputClass} value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
           <label className="block">
-            <span className="text-xs font-medium text-slate-600">Note (optional)</span>
+            <span className="text-xs font-medium text-stone-600">Note (optional)</span>
             <input className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Auctioneer proceeds" />
           </label>
         </div>

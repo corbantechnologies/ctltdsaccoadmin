@@ -73,12 +73,12 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-xl text-[var(--accent)]">Batch Setup Saving Products</h2>
-                    <p className="text-sm text-gray-500">Define interest rates and guarantee rules for new deposit products.</p>
+                    <p className="text-sm text-stone-500">Define interest rates and guarantee rules for new deposit products.</p>
                     <Button
                         type="button"
                         variant="outline"
                         onClick={() => setTypes([{ ...emptyType }])}
-                        className="text-xs h-8 border-slate-200 mt-3"
+                        className="text-xs h-8 mt-3"
                     >
                         Clear
                     </Button>
@@ -90,7 +90,7 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
                     {types.map((type, index) => (
                         <div
                             key={index}
-                            className="p-5 border border-slate-100 rounded bg-white shadow-sm hover:shadow-md transition-all relative group border-l-4 border-l-emerald-500"
+                            className="p-5 border border-stone-100 rounded bg-white shadow-sm hover:shadow-sm transition-all relative group border-l-4 border-l-emerald-500"
                         >
                             <div className="flex justify-between items-center mb-4">
                                 <span className="text-[10px] font-semibold px-2 py-0.5 bg-emerald-50 rounded text-emerald-600 uppercase tracking-widest">
@@ -110,33 +110,33 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
 
                             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                                 <div className="space-y-1.5 col-span-1 md:col-span-1">
-                                    <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Product Name</Label>
+                                    <Label className="text-[10px] uppercase tracking-wider text-stone-400">Product Name</Label>
                                     <Input
                                         placeholder="e.g. Fixed Deposit"
                                         value={type.name}
                                         onChange={(e) => handleInputChange(index, "name", e.target.value)}
-                                        className="h-10 text-sm border-slate-200 focus:border-emerald-500 font-medium"
+                                        className="text-sm font-medium"
                                     />
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Interest rate (%)</Label>
+                                    <Label className="text-[10px] uppercase tracking-wider text-stone-400">Interest rate (%)</Label>
                                     <Input
                                         type="number"
                                         placeholder="5.5"
                                         step="0.01"
                                         value={type.interest_rate}
                                         onChange={(e) => handleInputChange(index, "interest_rate", e.target.value)}
-                                        className="h-10 text-sm border-slate-200 focus:border-emerald-500 font-bold"
+                                        className="text-sm font-semibold"
                                     />
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ledger Entry (GL)</Label>
+                                    <Label className="text-[10px] uppercase tracking-wider text-stone-400">Ledger Entry (GL)</Label>
                                     <select
                                         value={type.gl_account}
                                         onChange={(e) => handleInputChange(index, "gl_account", e.target.value)}
-                                        className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm transition-colors bg-white h-10 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                                        className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Link to GL Ledger --</option>
@@ -157,7 +157,7 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
                                             onChange={(e) => handleInputChange(index, "can_guarantee", e.target.checked)}
                                             className="w-4 h-4 accent-emerald-600"
                                         />
-                                        <Label htmlFor={`guarantee-${index}`} className="text-xs cursor-pointer font-bold text-emerald-800">Can Guarantee Loans</Label>
+                                        <Label htmlFor={`guarantee-${index}`} className="text-xs cursor-pointer text-emerald-800">Can Guarantee Loans</Label>
                                     </div>
                                 </div>
                             </div>
@@ -169,7 +169,7 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
                             type="button"
                             variant="outline"
                             onClick={addType}
-                            className="w-full border-dashed border-2 border-slate-200 text-slate-400 hover:text-emerald-600 hover:border-emerald-600 hover:bg-emerald-50 flex items-center justify-center gap-2 py-5 text-xs font-bold transition-all rounded"
+                            className="w-full border-dashed border-2 text-stone-400 hover:text-emerald-600 hover:border-emerald-600 hover:bg-emerald-50 flex items-center justify-center gap-2 text-xs"
                         >
                             <Plus className="w-4 h-4" /> Define Another Savings Account Type
                         </Button>
@@ -179,7 +179,7 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
                 <div className="flex justify-end pt-4">
                     <Button
                         type="submit"
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white px-12 h-12 flex items-center gap-2 font-bold shadow-lg shadow-emerald-100 rounded"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-2 shadow-emerald-100"
                         disabled={loading || isLoadingGL}
                     >
                         {loading ? "Registering..." : <><Save className="w-4 h-4" /> Save Batch</>}

@@ -65,7 +65,7 @@ export default function ReversePaymentModal({ isOpen, onClose, refetch, paymentR
           <DialogTitle className="text-red-600">Reverse Transaction</DialogTitle>
           <DialogDescription>
             This will post mirror contra-entries to the general ledger to reverse the transaction{" "}
-            <span className="font-semibold text-slate-800 font-mono">{paymentRef}</span>
+            <span className="font-semibold text-stone-800 font-mono">{paymentRef}</span>
             {amount !== null && (
               <>
                 {" "}of amount <span className="font-semibold text-red-600 font-mono">{amount.toLocaleString()} KES</span>
@@ -107,7 +107,7 @@ export default function ReversePaymentModal({ isOpen, onClose, refetch, paymentR
           {({ loading: formikLoading }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="reason" className="text-black">
+                <Label htmlFor="reason">
                   Reason for Reversal
                 </Label>
                 <Field
@@ -124,7 +124,7 @@ export default function ReversePaymentModal({ isOpen, onClose, refetch, paymentR
                 <Button variant="outline" type="button" onClick={onClose} disabled={loading}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={loading} className="bg-red-600 hover:bg-red-700 text-white">
+                <Button variant="destructive" type="submit" disabled={loading}>
                   {loading ? "Reversing..." : "Confirm Reversal"}
                 </Button>
               </DialogFooter>

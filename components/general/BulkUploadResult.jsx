@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 // dates in the computer's own format when the file is saved; the API reads them.
 export function BulkUploadDateHint() {
     return (
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[11px] text-stone-500">
             Dates can be DD/MM/YYYY (e.g. 31/01/2026) or YYYY-MM-DD (e.g. 2026-01-31). Dates changed by Excel are fine.
             A date like 05/03/2026 is read as 5 March.
         </p>
@@ -54,18 +54,18 @@ export default function BulkUploadResult({ result }) {
     const failed = result.error_count || 0;
     return (
         <div className={`rounded border p-4 text-sm space-y-2 ${failed ? "border-amber-200 bg-amber-50" : "border-emerald-200 bg-emerald-50"}`}>
-            <p className="font-semibold text-slate-800">
+            <p className="font-semibold text-stone-800">
                 {result.success_count || 0} saved, {failed} failed
             </p>
             {errors.length > 0 && (
-                <ul className="list-disc pl-5 space-y-1 text-slate-700 max-h-64 overflow-y-auto break-words">
+                <ul className="list-disc pl-5 space-y-1 text-stone-700 max-h-64 overflow-y-auto break-words">
                     {errors.map((item, i) => (
                         <li key={i}>{describe(item)}</li>
                     ))}
                 </ul>
             )}
             {failed > errors.length && (
-                <p className="text-xs text-slate-500">Showing the first {errors.length} problems.</p>
+                <p className="text-xs text-stone-500">Showing the first {errors.length} problems.</p>
             )}
         </div>
     );

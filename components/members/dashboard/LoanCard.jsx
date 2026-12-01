@@ -9,19 +9,19 @@ const LoanCard = ({ loan, memberPath }) => {
 
   return (
     <Link href={`/${memberPath}/loans/${loan?.reference}`}>
-      <div className="flex flex-col space-y-3 p-4 border border-slate-100 bg-white rounded hover:shadow-sm transition-shadow cursor-pointer mb-2">
+      <div className="flex flex-col space-y-3 p-4 border border-stone-100 bg-white rounded hover:shadow-sm transition-shadow cursor-pointer mb-2">
         <div className="flex justify-between items-center">
-          <span className="font-medium text-sm text-gray-900">
+          <span className="font-medium text-sm text-stone-900">
             {loan.product} Loan
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 uppercase tracking-wide border border-emerald-100/50">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 uppercase tracking-wide border border-emerald-100/50">
             {loan.status}
           </span>
         </div>
         <div className="flex justify-between items-end">
           <div>
             <p className="text-xs text-muted-foreground mb-0.5">Outstanding Balance</p>
-            <p className="font-bold text-gray-900">
+            <p className="font-semibold text-stone-900">
               {formatCurrency(loan.outstanding_balance)}
             </p>
             <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
@@ -30,7 +30,7 @@ const LoanCard = ({ loan, memberPath }) => {
           </div>
           <div className="text-right">
             <p className="text-xs text-muted-foreground mb-0.5">Due Date</p>
-            <p className="text-sm text-gray-700 font-medium">
+            <p className="text-sm text-stone-700 font-medium">
               {nextDueDate
                 ? format(new Date(nextDueDate), "MMM dd, yyyy")
                 : "N/A"}

@@ -51,9 +51,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -129,28 +129,28 @@ export default function AccountingPage() {
     const totalPages = Math.ceil(totalEntries / 10); // Assuming page_size=10
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6 w-full max-w-[100vw] overflow-x-hidden">
+        <div className="space-y-6 w-full overflow-x-hidden">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+                    <h1 className="text-xl font-semibold tracking-tight text-stone-900 flex items-center gap-2">
                         <BookOpen className="w-6 h-6 text-[var(--accent)]" />
                         Accounting Dashboard
                     </h1>
-                    <p className="text-slate-500 text-sm">
+                    <p className="text-stone-500 text-sm">
                         Manage General Ledger, Journal Batches and Entries
                     </p>
                 </div>
                 <div className="flex gap-2">
                     {activeTab === "gl-accounts" && (
-                        <Button
+                        <Button variant="outline"
                             onClick={() => setCreateGLOpen(true)}
-                            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center gap-2"
+                            className="flex items-center gap-2"
                         >
                             <Plus className="w-4 h-4" />
                             New GL Account
                         </Button>
                     )}
-                    {/* <Button variant="outline" className="flex items-center gap-2 border-slate-300">
+                    {/* <Button variant="outline" className="flex items-center gap-2">
                         <Download className="w-4 h-4" />
                         Export
                     </Button> */}
@@ -184,7 +184,7 @@ export default function AccountingPage() {
                                 </div>
                                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
                                     <div className="relative w-full sm:w-auto">
-                                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
+                                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-stone-500" />
                                         <Input
                                             placeholder="Search GL accounts..."
                                             className="pl-9 w-full sm:w-[250px] h-9 text-xs"
@@ -205,31 +205,31 @@ export default function AccountingPage() {
                                 <TableSkeleton rows={5} cols={5} />
                             ) : filteredGLAccounts?.length > 0 ? (
                                 <Table>
-                                    <TableHeader className="sticky top-0 bg-slate-50 z-10 shadow-sm">
+                                    <TableHeader className="sticky top-0 bg-stone-50 z-10 shadow-sm">
                                         <TableRow className="border-b-0">
-                                            <TableHead className="font-semibold text-xs">ACCOUNT NAME</TableHead>
-                                            <TableHead className="font-semibold text-xs">CODE</TableHead>
-                                            <TableHead className="font-semibold text-xs">CATEGORY</TableHead>
-                                            <TableHead className="font-semibold text-xs">BALANCE</TableHead>
-                                            <TableHead className="font-semibold text-xs">ACTION</TableHead>
+                                            <TableHead className="text-xs">ACCOUNT NAME</TableHead>
+                                            <TableHead className="text-xs">CODE</TableHead>
+                                            <TableHead className="text-xs">CATEGORY</TableHead>
+                                            <TableHead className="text-xs">BALANCE</TableHead>
+                                            <TableHead className="text-xs">ACTION</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {filteredGLAccounts.map((acc) => (
-                                            <TableRow key={acc.id || acc.reference} className="hover:bg-slate-50/50 transition-colors">
-                                                <TableCell className="font-medium text-slate-700">{acc.name}</TableCell>
-                                                <TableCell className="text-slate-500 font-mono">{acc.code}</TableCell>
+                                            <TableRow key={acc.id || acc.reference} className="hover:bg-stone-50/50 transition-colors">
+                                                <TableCell className="font-medium text-stone-700">{acc.name}</TableCell>
+                                                <TableCell className="text-stone-500 font-mono">{acc.code}</TableCell>
                                                 <TableCell>
-                                                    <Badge variant="outline" className="capitalize text-[10px] font-semibold">
+                                                    <Badge variant="outline" className="capitalize text-[10px]">
                                                         {acc.category?.toLowerCase()}
                                                     </Badge>
                                                 </TableCell>
-                                                <TableCell className="font-semibold text-slate-900 font-mono">
+                                                <TableCell className="font-semibold text-stone-900 font-mono">
                                                     KES {Number(acc.balance).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                 </TableCell>
                                                 <TableCell>
                                                     <Link href={`/sacco-admin/accounting/${acc.reference}`} target="_blank">
-                                                        <Button variant="ghost" size="sm" className="text-[var(--accent)] hover:bg-[var(--accent)]/10 flex items-center gap-1 font-semibold group">
+                                                        <Button variant="ghost" size="sm" className="text-[var(--accent)] flex items-center gap-1 group">
                                                             <Eye className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
                                                             View
                                                         </Button>
@@ -241,7 +241,7 @@ export default function AccountingPage() {
                                 </Table>
                             ) : (
                                 <div className="p-12 text-center">
-                                    <p className="text-slate-500 italic">No GL accounts found.</p>
+                                    <p className="text-stone-500 italic">No GL accounts found.</p>
                                 </div>
                             )}
                         </CardContent>
@@ -261,7 +261,7 @@ export default function AccountingPage() {
                                     {batchViewMode === "list" && (
                                         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 w-full xl:w-auto">
                                             <div className="relative w-full sm:w-auto">
-                                                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
+                                                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-stone-500" />
                                                 <Input
                                                     placeholder="Search batches..."
                                                     className="pl-9 w-full sm:w-[180px] h-9 text-xs"
@@ -283,7 +283,7 @@ export default function AccountingPage() {
                                                         setBatchCurrentPage(1);
                                                     }}
                                                 />
-                                                <span className="text-xs text-slate-500 shrink-0">to</span>
+                                                <span className="text-xs text-stone-500 shrink-0">to</span>
                                                 <Input
                                                     type="date"
                                                     title="To Date"
@@ -307,22 +307,22 @@ export default function AccountingPage() {
                                             )}
                                         </div>
                                     )}
-                                    <div className="flex bg-slate-100 p-1 rounded w-full sm:w-fit xl:ml-auto overflow-x-auto no-scrollbar justify-start items-center">
+                                    <div className="flex bg-stone-100 p-1 rounded w-full sm:w-fit xl:ml-auto overflow-x-auto no-scrollbar justify-start items-center">
                                         <button
                                             onClick={() => setBatchViewMode("list")}
-                                        className={`whitespace-nowrap px-4 py-1.5 text-xs font-semibold rounded transition-all ${batchViewMode === "list" ? "bg-white text-[var(--accent)] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+                                        className={`whitespace-nowrap px-4 py-1.5 text-xs font-semibold rounded transition-all ${batchViewMode === "list" ? "bg-white text-[var(--accent)] shadow-sm" : "text-stone-500 hover:text-stone-700"}`}
                                     >
                                         List View
                                     </button>
                                     <button
                                         onClick={() => setBatchViewMode("form")}
-                                        className={`whitespace-nowrap px-4 py-1.5 text-xs font-semibold rounded transition-all ${batchViewMode === "form" ? "bg-white text-[var(--accent)] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+                                        className={`whitespace-nowrap px-4 py-1.5 text-xs font-semibold rounded transition-all ${batchViewMode === "form" ? "bg-white text-[var(--accent)] shadow-sm" : "text-stone-500 hover:text-stone-700"}`}
                                     >
                                         Bulk Form
                                     </button>
                                     <button
                                         onClick={() => setBatchViewMode("upload")}
-                                        className={`whitespace-nowrap px-4 py-1.5 text-xs font-semibold rounded transition-all ${batchViewMode === "upload" ? "bg-white text-[var(--accent)] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+                                        className={`whitespace-nowrap px-4 py-1.5 text-xs font-semibold rounded transition-all ${batchViewMode === "upload" ? "bg-white text-[var(--accent)] shadow-sm" : "text-stone-500 hover:text-stone-700"}`}
                                     >
                                         Bulk Upload
                                     </button>
@@ -337,26 +337,26 @@ export default function AccountingPage() {
                                 <>
                                     {totalBatchCount > 0 ? (
                                         <Table>
-                                            <TableHeader className="sticky top-0 bg-slate-50 z-10 shadow-sm">
+                                            <TableHeader className="sticky top-0 bg-stone-50 z-10 shadow-sm">
                                                 <TableRow className="border-b-0">
-                                                    <TableHead className="font-semibold text-xs">BATCH CODE</TableHead>
-                                                    <TableHead className="font-semibold text-xs">DESCRIPTION</TableHead>
-                                                    <TableHead className="font-semibold text-xs">POSTING DATE</TableHead>
-                                                    <TableHead className="font-semibold text-xs">STATUS</TableHead>
-                                                    <TableHead className="font-semibold text-xs text-right">ENTRIES</TableHead>
-                                                    <TableHead className="font-semibold text-xs text-right">ACTION</TableHead>
+                                                    <TableHead className="text-xs">BATCH CODE</TableHead>
+                                                    <TableHead className="text-xs">DESCRIPTION</TableHead>
+                                                    <TableHead className="text-xs">POSTING DATE</TableHead>
+                                                    <TableHead className="text-xs">STATUS</TableHead>
+                                                    <TableHead className="text-xs text-right">ENTRIES</TableHead>
+                                                    <TableHead className="text-xs text-right">ACTION</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
                                                 {journalBatches.map((batch) => (
-                                                    <TableRow key={batch.id || batch.reference} className="hover:bg-slate-50/50 transition-colors">
-                                                        <TableCell className="font-semibold text-slate-700">{batch.code}</TableCell>
-                                                        <TableCell className="text-slate-500 max-w-xs truncate">{batch.description}</TableCell>
-                                                        <TableCell className="text-slate-500">
+                                                    <TableRow key={batch.id || batch.reference} className="hover:bg-stone-50/50 transition-colors">
+                                                        <TableCell className="font-semibold text-stone-700">{batch.code}</TableCell>
+                                                        <TableCell className="text-stone-500 max-w-xs truncate">{batch.description}</TableCell>
+                                                        <TableCell className="text-stone-500">
                                                             {batch.posting_date ? format(new Date(batch.posting_date), "MMM d, yyyy") : "-"}
                                                         </TableCell>
                                                         <TableCell>
-                                                            <Badge variant={batch.posted ? "success" : "secondary"} className="text-[10px] font-semibold">
+                                                            <Badge variant={batch.posted ? "success" : "secondary"} className="text-[10px]">
                                                                 {batch.posted ? "Posted" : "Draft"}
                                                             </Badge>
                                                         </TableCell>
@@ -379,7 +379,7 @@ export default function AccountingPage() {
                                             </TableBody>
                                         </Table>
                                     ) : (
-                                        <div className="p-12 text-center text-slate-500 italic">No journal batches available.</div>
+                                        <div className="p-12 text-center text-stone-500 italic">No journal batches available.</div>
                                     )}
                                 </>
                             ) : null}
@@ -409,9 +409,9 @@ export default function AccountingPage() {
 
                         {/* Pagination Controls for Batches */}
                         {batchViewMode === "list" && totalBatchCount > 0 && (
-                            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-slate-200">
-                                <div className="text-sm text-slate-500 font-medium">
-                                    Showing <span className="text-slate-900">{journalBatches.length}</span> of <span className="text-slate-900">{totalBatchCount}</span> batches
+                            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-stone-200">
+                                <div className="text-sm text-stone-500 font-medium">
+                                    Showing <span className="text-stone-900">{journalBatches.length}</span> of <span className="text-stone-900">{totalBatchCount}</span> batches
                                 </div>
                                 <div className="flex items-center gap-2 order-1 sm:order-2">
                                     <Button
@@ -419,12 +419,12 @@ export default function AccountingPage() {
                                         size="sm"
                                         disabled={batchCurrentPage === 1}
                                         onClick={() => setBatchCurrentPage(p => Math.max(1, p - 1))}
-                                        className="h-8 px-2"
+                                        className="h-8"
                                     >
                                         <ChevronLeft className="w-4 h-4 mr-1" />
                                         Prev
                                     </Button>
-                                    <div className="flex items-center px-4 text-xs font-semibold text-slate-700 bg-white border rounded h-8">
+                                    <div className="flex items-center px-4 text-xs font-semibold text-stone-700 bg-white border rounded h-8">
                                         Page {batchCurrentPage} of {totalBatchPages}
                                     </div>
                                     <Button
@@ -432,7 +432,7 @@ export default function AccountingPage() {
                                         size="sm"
                                         disabled={batchCurrentPage >= totalBatchPages}
                                         onClick={() => setBatchCurrentPage(p => p + 1)}
-                                        className="h-8 px-2"
+                                        className="h-8"
                                     >
                                         Next
                                         <ChevronRight className="w-4 h-4 ml-1" />
@@ -454,7 +454,7 @@ export default function AccountingPage() {
                                 </div>
                                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mt-4 xl:mt-0 w-full xl:w-auto">
                                     <div className="relative w-full sm:w-auto">
-                                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
+                                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-stone-500" />
                                         <Input
                                             placeholder="Search code or account..."
                                             className="pl-9 w-full sm:w-[160px] h-9 text-xs"
@@ -470,7 +470,7 @@ export default function AccountingPage() {
                                             value={entryDateFrom}
                                             onChange={(e) => setEntryDateFrom(e.target.value)}
                                         />
-                                        <span className="text-xs text-slate-500 shrink-0">to</span>
+                                        <span className="text-xs text-stone-500 shrink-0">to</span>
                                         <Input
                                             type="date"
                                             title="To Date"
@@ -481,7 +481,7 @@ export default function AccountingPage() {
                                     </div>
                                     <Select value={selectedGL} onValueChange={setSelectedGL}>
                                         <SelectTrigger className="w-full sm:w-[150px] h-9 text-xs">
-                                            <Filter className="w-3 h-3 mr-2 text-slate-500 shrink-0" />
+                                            <Filter className="w-3 h-3 mr-2 text-stone-500 shrink-0" />
                                             <SelectValue placeholder="GL Account" className="truncate" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -493,7 +493,7 @@ export default function AccountingPage() {
                                     </Select>
                                     <Select value={selectedBatchFilter} onValueChange={setSelectedBatchFilter}>
                                         <SelectTrigger className="w-full sm:w-[150px] h-9 text-xs">
-                                            <Receipt className="w-3 h-3 mr-2 text-slate-500 shrink-0" />
+                                            <Receipt className="w-3 h-3 mr-2 text-stone-500 shrink-0" />
                                             <SelectValue placeholder="Batch" className="truncate" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -524,29 +524,29 @@ export default function AccountingPage() {
                             ) : entries.length > 0 ? (
                                 <>
                                     <Table>
-                                        <TableHeader className="sticky top-0 bg-slate-50 z-10 shadow-sm">
+                                        <TableHeader className="sticky top-0 bg-stone-50 z-10 shadow-sm">
                                             <TableRow className="border-b-0">
-                                                <TableHead className="font-semibold text-xs">CODE</TableHead>
-                                                <TableHead className="font-semibold text-xs">ACCOUNT</TableHead>
-                                                <TableHead className="font-semibold text-xs text-right">DEBIT</TableHead>
-                                                <TableHead className="font-semibold text-xs text-right">CREDIT</TableHead>
-                                                <TableHead className="font-semibold text-xs">BATCH</TableHead>
-                                                <TableHead className="font-semibold text-xs">POSTING DATE</TableHead>
+                                                <TableHead className="text-xs">CODE</TableHead>
+                                                <TableHead className="text-xs">ACCOUNT</TableHead>
+                                                <TableHead className="text-xs text-right">DEBIT</TableHead>
+                                                <TableHead className="text-xs text-right">CREDIT</TableHead>
+                                                <TableHead className="text-xs">BATCH</TableHead>
+                                                <TableHead className="text-xs">POSTING DATE</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {entries.map((entry) => (
-                                                <TableRow key={entry.id || entry.reference} className="hover:bg-slate-50/50 transition-colors">
-                                                    <TableCell className="font-medium text-slate-600">{entry.code}</TableCell>
-                                                    <TableCell className="font-semibold text-slate-800">{entry.account}</TableCell>
-                                                    <TableCell className="text-right font-mono text-slate-900 font-semibold">
+                                                <TableRow key={entry.id || entry.reference} className="hover:bg-stone-50/50 transition-colors">
+                                                    <TableCell className="font-medium text-stone-600">{entry.code}</TableCell>
+                                                    <TableCell className="font-semibold text-stone-800">{entry.account}</TableCell>
+                                                    <TableCell className="text-right font-mono text-stone-900 font-semibold">
                                                         {Number(entry.debit) > 0 ? Number(entry.debit).toLocaleString(undefined, { minimumFractionDigits: 2 }) : "-"}
                                                     </TableCell>
-                                                    <TableCell className="text-right font-mono text-slate-900 font-semibold">
+                                                    <TableCell className="text-right font-mono text-stone-900 font-semibold">
                                                         {Number(entry.credit) > 0 ? Number(entry.credit).toLocaleString(undefined, { minimumFractionDigits: 2 }) : "-"}
                                                     </TableCell>
-                                                    <TableCell className="text-slate-500 font-mono text-xs">{entry.batch}</TableCell>
-                                                    <TableCell className="text-slate-500">
+                                                    <TableCell className="text-stone-500 font-mono text-xs">{entry.batch}</TableCell>
+                                                    <TableCell className="text-stone-500">
                                                         {(() => {
                                                             const rawDate = entry.posting_date || entry.batch_details?.posting_date || journalBatches?.find(b => b.code === entry.batch)?.posting_date;
                                                             if (rawDate) {
@@ -561,15 +561,15 @@ export default function AccountingPage() {
                                     </Table>
                                 </>
                             ) : (
-                                <div className="p-12 text-center text-slate-500 italic">No journal entries found matching filters.</div>
+                                <div className="p-12 text-center text-stone-500 italic">No journal entries found matching filters.</div>
                             )}
                         </CardContent>
 
                         {/* Pagination */}
                         {!isLoadingEntries && entries.length > 0 && (
-                            <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t bg-slate-50/30 gap-4 rounded-b">
-                                <p className="text-xs text-slate-500 font-medium order-2 sm:order-1">
-                                    Showing <span className="text-slate-900">{entries.length}</span> of <span className="text-slate-900">{totalEntries}</span> entries
+                            <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-4 border-t bg-stone-50/30 gap-4 rounded-b">
+                                <p className="text-xs text-stone-500 font-medium order-2 sm:order-1">
+                                    Showing <span className="text-stone-900">{entries.length}</span> of <span className="text-stone-900">{totalEntries}</span> entries
                                 </p>
                                 <div className="flex items-center gap-2 order-1 sm:order-2">
                                     <Button
@@ -577,12 +577,12 @@ export default function AccountingPage() {
                                         size="sm"
                                         disabled={page === 1}
                                         onClick={() => setPage(p => Math.max(1, p - 1))}
-                                        className="h-8 px-2"
+                                        className="h-8"
                                     >
                                         <ChevronLeft className="w-4 h-4 mr-1" />
                                         Prev
                                     </Button>
-                                    <div className="flex items-center px-4 text-xs font-semibold text-slate-700 bg-white border rounded h-8">
+                                    <div className="flex items-center px-4 text-xs font-semibold text-stone-700 bg-white border rounded h-8">
                                         Page {page} of {totalPages || 1}
                                     </div>
                                     <Button
@@ -590,7 +590,7 @@ export default function AccountingPage() {
                                         size="sm"
                                         disabled={page >= totalPages}
                                         onClick={() => setPage(p => p + 1)}
-                                        className="h-8 px-2"
+                                        className="h-8"
                                     >
                                         Next
                                         <ChevronRight className="w-4 h-4 ml-1" />

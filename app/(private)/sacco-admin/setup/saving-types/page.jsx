@@ -36,9 +36,9 @@ const TableSkeleton = ({ rows = 5, cols = 5 }) => {
     return (
         <div className="space-y-4 w-full animate-pulse p-4">
             {[...Array(rows)].map((_, i) => (
-                <div key={i} className="flex gap-4 items-center py-2 border-b border-slate-100 last:border-0">
+                <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
-                        <div key={j} className="h-6 bg-slate-100 rounded flex-1" />
+                        <div key={j} className="h-6 bg-stone-100 rounded flex-1" />
                     ))}
                 </div>
             ))}
@@ -60,7 +60,7 @@ export default function SavingTypesSetupPage() {
     const [selectedType, setSelectedType] = useState(null);
 
     return (
-        <div className="min-h-screen bg-gray-50/50 p-4 md:p-6 space-y-6">
+        <div className="w-full space-y-6">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex items-center gap-4">
@@ -68,23 +68,23 @@ export default function SavingTypesSetupPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => router.push("/sacco-admin/setup")}
-                        className="rounded hover:bg-white text-black hover:text-[var(--accent)] transition-colors"
+                        className="hover:bg-white hover:text-[var(--accent)] transition-colors"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </Button>
                     <div>
-                        <h1 className="text-xl  tracking-tight text-slate-900 flex items-center gap-2">
+                        <h1 className="text-xl  tracking-tight text-stone-900 flex items-center gap-2">
                             <PiggyBank className="w-6 h-6 text-[var(--accent)]" /> Savings Product Setup
                         </h1>
-                        <p className="text-black text-sm italic">
+                        <p className="text-stone-900 text-sm italic">
                             Configure deposit types, interest yields, and guarantee permissions.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button
+                    <Button variant="outline"
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs  shadow-sm rounded"
+                        className="text-xs"
                     >
                         <Plus className="w-4 h-4 mr-1.5" /> Define New Product
                     </Button>
@@ -125,14 +125,14 @@ export default function SavingTypesSetupPage() {
                 <TabsContent value="list" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                     <Card className="shadow-sm border-none overflow-hidden rounded">
                         <CardHeader className="bg-white border-b px-6 py-4">
-                            <CardTitle className="text-lg  text-black">Saving Type</CardTitle>
+                            <CardTitle className="text-lg  text-stone-900">Saving Type</CardTitle>
                             <CardDescription className="text-xs">Active Saving Schemes: {savingTypes?.length || 0}</CardDescription>
                         </CardHeader>
                         <CardContent className="p-0">
                             <div className="overflow-x-auto">
                                 <Table>
                                     <TableHeader>
-                                        <TableRow className="bg-slate-50/50">
+                                        <TableRow className="bg-stone-50/50">
                                             <TableHead>Product Name</TableHead>
                                             <TableHead>Interest APY</TableHead>
                                             <TableHead>Guarantee Role</TableHead>
@@ -149,7 +149,7 @@ export default function SavingTypesSetupPage() {
                                             </TableRow>
                                         ) : savingTypes?.length > 0 ? (
                                             savingTypes.map((type) => (
-                                                <TableRow key={type.reference} className="hover:bg-slate-50 transition-colors group border-b border-slate-50">
+                                                <TableRow key={type.reference} className="hover:bg-stone-50 transition-colors group border-b border-stone-50">
                                                     <TableCell>{type.name}</TableCell>
                                                     <TableCell>
                                                         {type.interest_rate}% 
@@ -160,7 +160,7 @@ export default function SavingTypesSetupPage() {
                                                                 <ShieldCheck className="w-3.5 h-3.5" /> Guarantees Loans
                                                             </div>
                                                         ) : (
-                                                            <div className="text-black font-medium text-[10px] uppercase">Standard Only</div>
+                                                            <div className="text-stone-900 font-medium text-[10px] uppercase">Standard Only</div>
                                                         )}
                                                     </TableCell>
                                                     <TableCell>
@@ -170,7 +170,7 @@ export default function SavingTypesSetupPage() {
                                                         <Button
                                                             variant="ghost"
                                                             size="icon"
-                                                            className="h-8 w-8 text-black hover:text-[var(--accent)] hover:bg-white border-transparent hover:border-slate-200 border rounded transition-all"
+                                                            className="h-8 w-8 hover:text-[var(--accent)] hover:bg-white border-transparent hover:border-stone-200 border"
                                                             onClick={() => {
                                                                 setSelectedType(type);
                                                                 setIsUpdateModalOpen(true);
@@ -183,7 +183,7 @@ export default function SavingTypesSetupPage() {
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={5} className="text-center h-48 text-black italic py-12">
+                                                <TableCell colSpan={5} className="text-center h-48 text-stone-900 italic py-12">
                                                     Product List Empty
                                                 </TableCell>
                                             </TableRow>

@@ -119,19 +119,19 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                         <div className="h-12 w-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
                             <CheckCircle2 className="h-6 w-6" />
                         </div>
-                        <DialogTitle className="text-2xl font-bold text-slate-900">
+                        <DialogTitle className="text-2xl font-semibold text-stone-900">
                             Bulk Import Complete!
                         </DialogTitle>
                     </DialogHeader>
 
                     <div className="space-y-4 my-4">
-                        <p className="text-sm text-gray-500 text-center">
+                        <p className="text-sm text-stone-500 text-center">
                             Successfully onboarded <strong>{createdMembers.length}</strong> members. Below are their generated credentials. Please download the CSV file to preserve them.
                         </p>
 
                         <div className="border rounded-lg overflow-hidden max-h-[40vh] overflow-y-auto">
                             <Table>
-                                <TableHeader className="bg-slate-50">
+                                <TableHeader className="bg-stone-50">
                                     <TableRow>
                                         <TableHead>Member No</TableHead>
                                         <TableHead>Name</TableHead>
@@ -156,13 +156,13 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                             type="button"
                             onClick={handleDownloadCSV}
                             variant="outline"
-                            className="border-slate-300 hover:bg-slate-50 text-slate-700 w-full sm:w-auto text-base py-2 px-4"
+                            className="w-full sm:w-auto"
                         >
                             <Download className="w-4 h-4 mr-2" /> Download CSV
                         </Button>
-                        <Button
+                        <Button variant="outline"
                             onClick={handleDone}
-                            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white w-full sm:w-auto text-base py-2 px-4"
+                            className="w-full sm:w-auto"
                         >
                             Done
                         </Button>
@@ -176,19 +176,19 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
         <Dialog open={openModal} onOpenChange={closeModal}>
             <DialogContent className="w-full sm:max-w-xl h-auto p-4 sm:p-6 bg-white shrink-0">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-bold ">
+                    <DialogTitle className="text-2xl font-semibold ">
                         Bulk Upload Members (CSV)
                     </DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-4">
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-stone-500">
                             Upload a CSV file containing member data. Ensure it has the correct headers: first_name, middle_name, last_name, member_no, email, gender, phone, payroll_number (optional). Leave email blank for members without one; they get a temporary password.
                         </p>
 
                         <div
-                            className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center text-center ${file ? "border-green-500 bg-green-50" : "border-gray-300 hover:border-black"
+                            className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center text-center ${file ? "border-green-500 bg-green-50" : "border-stone-300 hover:border-stone-300"
                                 } transition-colors cursor-pointer`}
                             onClick={() => !file && fileInputRef.current?.click()}
                         >
@@ -206,8 +206,8 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                                         <FileUp className="w-8 h-8" />
                                     </div>
                                     <div>
-                                        <p className="font-semibold text-gray-900">{file.name}</p>
-                                        <p className="text-sm text-gray-500">
+                                        <p className="font-semibold text-stone-900">{file.name}</p>
+                                        <p className="text-sm text-stone-500">
                                             {(file.size / 1024).toFixed(2)} KB
                                         </p>
                                     </div>
@@ -225,13 +225,13 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                                 </div>
                             ) : (
                                 <div className="flex flex-col items-center space-y-2">
-                                    <div className="p-3 bg-gray-100 rounded text-gray-500">
+                                    <div className="p-3 bg-stone-100 rounded text-stone-500">
                                         <FileUp className="w-8 h-8" />
                                     </div>
-                                    <p className="font-semibold text-gray-700">
+                                    <p className="font-semibold text-stone-700">
                                         Click to browse 
                                     </p>
-                                    <p className="text-sm text-gray-500">Only CSV files are supported</p>
+                                    <p className="text-sm text-stone-500">Only CSV files are supported</p>
                                 </div>
                             )}
                         </div>
@@ -245,13 +245,13 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
                                 clearFile();
                                 closeModal();
                             }}
-                            className="border-black text-black hover:bg-gray-100 text-base py-2 px-4 w-full sm:w-auto"
+                            className="w-full sm:w-auto"
                         >
                             Cancel
                         </Button>
-                        <Button
+                        <Button variant="outline"
                             type="submit"
-                            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-base py-2 px-4 w-full sm:w-auto"
+                            className="w-full sm:w-auto"
                             disabled={loading || !file}
                         >
                             {loading ? "Uploading..." : "Upload Members"}

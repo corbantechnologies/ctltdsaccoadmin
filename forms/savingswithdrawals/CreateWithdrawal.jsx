@@ -69,14 +69,14 @@ function CreateWithdrawal({ isOpen, onClose, account, refetchAccount }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
-          <p className="text-slate-500">
+        <div className="rounded-lg border border-stone-200 bg-stone-50 p-3 text-sm">
+          <p className="text-stone-500">
             Available to withdraw from {accountNumber}
           </p>
-          <p className="text-lg font-semibold text-slate-900">
+          <p className="text-lg font-semibold text-stone-900">
             {available === null ? "Checking..." : formatKES(available)}
           </p>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-stone-500 mt-1">
             Excludes pending requests, savings held as loan guarantees, and
             saving types marked non-withdrawable in Accounting settings.
           </p>
@@ -141,7 +141,7 @@ function CreateWithdrawal({ isOpen, onClose, account, refetchAccount }) {
           {() => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="amount" className="text-black">
+                <Label htmlFor="amount">
                   Amount (KES)
                 </Label>
                 <Field
@@ -149,7 +149,7 @@ function CreateWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                   type="number"
                   id="amount"
                   name="amount"
-                  className="border-black"
+                  className="border-stone-300"
                   placeholder="Enter amount"
                   required
                   min="1"
@@ -157,14 +157,14 @@ function CreateWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="payment_method" className="text-black">
+                <Label htmlFor="payment_method">
                   Paid from
                 </Label>
                 <Field
                   as="select"
                   id="payment_method"
                   name="payment_method"
-                  className="w-full border border-black rounded px-3 py-2 text-base bg-white"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base bg-white"
                   disabled={isLoadingPayment}
                   required
                 >
@@ -179,7 +179,7 @@ function CreateWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                 </Field>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description" className="text-black">
+                <Label htmlFor="description">
                   Note (optional)
                 </Label>
                 <Field
@@ -187,17 +187,17 @@ function CreateWithdrawal({ isOpen, onClose, account, refetchAccount }) {
                   id="description"
                   name="description"
                   rows={2}
-                  className="w-full border border-black rounded px-3 py-2 text-base"
+                  className="w-full border border-stone-300 rounded px-3 py-2 text-base"
                   placeholder="e.g. Cheque no. 1042"
                 />
               </div>
 
               <DialogFooter>
-                <Button
+                <Button variant="outline"
                   type="submit"
                   size="sm"
                   disabled={loading || available === 0}
-                  className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm sm:text-base py-2 px-3 sm:px-4 w-full sm:w-auto"
+                  className="text-sm w-full sm:w-auto"
                 >
                   {loading ? "Saving..." : "Record withdrawal"}
                 </Button>

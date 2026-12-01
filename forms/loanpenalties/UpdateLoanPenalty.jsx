@@ -85,16 +85,16 @@ function UpdateLoanPenalty({ isOpen, onClose, refetchLoan, penalty }) {
           {({ values, setFieldValue }) => (
             <Form className="space-y-4">
               <div className="space-y-2">
-                <Label className="text-black">
-                  Penalty Code: <span className="font-mono font-bold">{penalty.penalty_code}</span>
+                <Label>
+                  Penalty Code: <span className="font-mono font-semibold">{penalty.penalty_code}</span>
                 </Label>
                 <div className="pt-2">
-                  <Label className="text-black">
-                    Current Status: <span className="font-bold">{penalty.status}</span>
+                  <Label>
+                    Current Status: <span className="font-semibold">{penalty.status}</span>
                   </Label>
                 </div>
                 <div className="pt-2">
-                  <Label htmlFor="status" className="text-black">
+                  <Label htmlFor="status">
                     New Status
                   </Label>
                   <Select
@@ -102,7 +102,7 @@ function UpdateLoanPenalty({ isOpen, onClose, refetchLoan, penalty }) {
                     onValueChange={(value) => setFieldValue("status", value)}
                     disabled={!canWaive}
                   >
-                    <SelectTrigger className="border-black w-full">
+                    <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -123,7 +123,6 @@ function UpdateLoanPenalty({ isOpen, onClose, refetchLoan, penalty }) {
                   type="button"
                   variant="outline"
                   onClick={onClose}
-                  className="border-black text-black hover:bg-gray-100"
                 >
                   Cancel
                 </Button>
@@ -131,7 +130,6 @@ function UpdateLoanPenalty({ isOpen, onClose, refetchLoan, penalty }) {
                   type="submit"
                   size="sm"
                   disabled={loading || !canWaive}
-                  className="bg-primary hover:bg-[var(--primary-hover)] text-white"
                 >
                   {loading ? "Updating..." : "Update Status"}
                 </Button>

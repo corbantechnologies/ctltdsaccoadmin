@@ -38,7 +38,7 @@ export default function DynamicAttributeFields({
 
   return (
     <div className="space-y-4 col-span-full pt-2">
-      <h3 className="text-sm font-semibold text-slate-700 border-b pb-1">
+      <h3 className="text-sm font-semibold text-stone-700 border-b pb-1">
         Additional Details
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -61,7 +61,7 @@ export default function DynamicAttributeFields({
 
           return (
             <div key={fieldName} className="space-y-2">
-              <Label htmlFor={`custom_${fieldName}`} className="text-sm font-medium text-slate-800">
+              <Label htmlFor={`custom_${fieldName}`} className="text-sm font-medium text-stone-800">
                 {label} {isRequired && <span className="text-red-500">*</span>}
               </Label>
 
@@ -72,7 +72,7 @@ export default function DynamicAttributeFields({
                   value={currentValue}
                   onChange={handleChange}
                   disabled={isReadOnly}
-                  className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:outline-none bg-white disabled:bg-slate-100 disabled:text-slate-500"
+                  className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                 >
                   <option value="">Select {label}</option>
                   {(field.options || []).map((opt) => (
@@ -90,7 +90,7 @@ export default function DynamicAttributeFields({
                   value={currentValue}
                   onChange={handleChange}
                   disabled={isReadOnly}
-                  className="border-slate-300 rounded text-sm py-2 disabled:bg-slate-100 disabled:text-slate-500"
+                  className="text-sm disabled:bg-stone-100 disabled:text-stone-500"
                 />
               )}
             </div>

@@ -136,7 +136,7 @@ function MonthEnd() {
                 </TableBody>
               </Table>
               <details>
-                <summary className="cursor-pointer text-sm font-medium text-slate-700">
+                <summary className="cursor-pointer text-sm font-medium text-stone-700">
                   Loans in arrears ({ageing.details.filter((d) => d.days_in_arrears > 0).length})
                 </summary>
                 <Table>
@@ -157,7 +157,7 @@ function MonthEnd() {
                         <TableRow key={d.loan_account}>
                           <TableCell className="font-mono text-xs">{d.loan_account}</TableCell>
                           <TableCell>
-                            {d.member_name} <span className="text-slate-400">({d.member_no})</span>
+                            {d.member_name} <span className="text-stone-400">({d.member_no})</span>
                           </TableCell>
                           <TableCell>{d.product}</TableCell>
                           <TableCell className="text-right">{d.days_in_arrears}</TableCell>
@@ -242,7 +242,7 @@ function MonthEnd() {
 function Stat({ label, value }) {
   return (
     <div className="rounded border bg-white p-3">
-      <p className="text-xs text-slate-500">{label}</p>
+      <p className="text-xs text-stone-500">{label}</p>
       <p className="text-lg font-semibold">{value}</p>
     </div>
   );

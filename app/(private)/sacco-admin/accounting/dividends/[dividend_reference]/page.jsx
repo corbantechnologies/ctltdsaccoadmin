@@ -73,7 +73,7 @@ function DividendDetail() {
         <Stat label="Withholding tax" value={money(d.total_tax)} />
         <Stat label="Net to members" value={money(d.total_net)} />
       </div>
-      <Card className="shadow-md">
+      <Card className="shadow-sm">
         <CardContent className="p-0">
           {!lines?.length ? (
             <Empty>No qualifying members.</Empty>
@@ -94,7 +94,7 @@ function DividendDetail() {
                 {lines.map((l) => (
                   <TableRow key={l.account_number}>
                     <TableCell>
-                      {l.member_name} <span className="text-slate-400">({l.member_no})</span>
+                      {l.member_name} <span className="text-stone-400">({l.member_no})</span>
                     </TableCell>
                     <TableCell className="font-mono text-xs">{l.account_number}</TableCell>
                     <TableCell className="text-right">{money(l.qualifying_balance)}</TableCell>
@@ -118,7 +118,7 @@ function DividendDetail() {
 function Stat({ label, value }) {
   return (
     <div className="rounded border bg-white p-3">
-      <p className="text-xs text-slate-500">{label}</p>
+      <p className="text-xs text-stone-500">{label}</p>
       <p className="text-lg font-semibold">{value}</p>
     </div>
   );

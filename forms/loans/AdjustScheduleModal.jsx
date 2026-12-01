@@ -77,9 +77,9 @@ export default function AdjustScheduleModal({ isOpen, onClose, refetchLoan, loan
             <Form className="space-y-4">
               {!isReducing && (
                 <div className="space-y-2">
-                  <Label className="text-black">Adjustment Mode</Label>
+                  <Label>Adjustment Mode</Label>
                   <select
-                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60"
                     value={values.mode}
                     onChange={(e) => setFieldValue("mode", e.target.value)}
                   >
@@ -91,7 +91,7 @@ export default function AdjustScheduleModal({ isOpen, onClose, refetchLoan, loan
 
               {(isReducing || values.mode === "term") ? (
                 <div className="space-y-2">
-                  <Label htmlFor="new_term_months" className="text-black">
+                  <Label htmlFor="new_term_months">
                     New Term (Months)
                   </Label>
                   <Field
@@ -101,12 +101,12 @@ export default function AdjustScheduleModal({ isOpen, onClose, refetchLoan, loan
                     name="new_term_months"
                     placeholder="Enter new term in months"
                     required
-                    className="border-black"
+                    className="border-stone-300"
                   />
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <Label htmlFor="new_monthly_payment" className="text-black">
+                  <Label htmlFor="new_monthly_payment">
                     New Monthly Payment (KES)
                   </Label>
                   <Field
@@ -116,14 +116,14 @@ export default function AdjustScheduleModal({ isOpen, onClose, refetchLoan, loan
                     name="new_monthly_payment"
                     placeholder="Enter new target monthly payment"
                     required
-                    className="border-black"
+                    className="border-stone-300"
                   />
                 </div>
               )}
 
               {/* Reschedule date — anchor for new schedule. Pre-filled with last payment date. */}
               <div className="space-y-2">
-                <Label htmlFor="reschedule_date" className="text-black font-semibold">
+                <Label htmlFor="reschedule_date">
                   Effective Reschedule Date (Last Payment Date)
                 </Label>
                 <Field
@@ -131,9 +131,9 @@ export default function AdjustScheduleModal({ isOpen, onClose, refetchLoan, loan
                   type="date"
                   id="reschedule_date"
                   name="reschedule_date"
-                  className="border-black"
+                  className="border-stone-300"
                 />
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-stone-500">
                   The first new installment falls one period after this date.
                   {lastPaymentDate
                     ? ` Pre-filled with last payment date (${lastPaymentDate}).`
@@ -145,7 +145,7 @@ export default function AdjustScheduleModal({ isOpen, onClose, refetchLoan, loan
                 <Button variant="outline" type="button" onClick={onClose} disabled={loading}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={loading} className="bg-primary hover:bg-[var(--primary-hover)] text-white">
+                <Button type="submit" disabled={loading}>
                   {loading ? "Adjusting..." : "Adjust Schedule"}
                 </Button>
               </DialogFooter>

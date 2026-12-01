@@ -64,7 +64,7 @@ export default function TrialBalance() {
                                 </TableCell>
                             </TableRow>
                         ))}
-                        <TableRow className="font-bold bg-muted/70">
+                        <TableRow className="font-semibold bg-muted/70">
                             <TableCell colSpan={2}>Grand Total</TableCell>
                             <TableCell className="text-right">{formatCurrency(totals.total_debit)}</TableCell>
                             <TableCell className="text-right">{formatCurrency(totals.total_credit)}</TableCell>
