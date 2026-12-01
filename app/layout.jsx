@@ -6,18 +6,22 @@ import { Toaster } from "react-hot-toast";
 import { Theme } from "@radix-ui/themes";
 import { Analytics } from "@vercel/analytics/next";
 import { loadSaccoSettings, getSaccoConfig } from "@/lib/sacco-settings-server";
+import { PORTAL_LABEL, displayShortName, describe } from "@/lib/sacco-config";
 import SaccoSettingsProvider from "@/providers/SaccoSettingsProvider";
 
 export async function generateMetadata() {
   const SACCO_CONFIG = await getSaccoConfig();
+  const icon = SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl;
+  const title = `${SACCO_CONFIG.name} ${PORTAL_LABEL}`;
+  const description = describe(SACCO_CONFIG);
   return {
-    title: SACCO_CONFIG.name,
-    description: SACCO_CONFIG.tagline,
-    icons: {
-      icon: SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl,
-      shortcut: SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl,
-      apple: SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl,
-    },
+    title: { default: title, template: `%s | ${SACCO_CONFIG.name}` },
+    description,
+    applicationName: SACCO_CONFIG.name,
+    openGraph: { title, description, siteName: SACCO_CONFIG.name, type: "website" },
+    twitter: { card: "summary", title, description },
+    appleWebApp: { capable: true, title: displayShortName(SACCO_CONFIG), statusBarStyle: "default" },
+    icons: { icon, shortcut: icon, apple: icon },
   };
 }
 
@@ -37,17 +41,11 @@ export default async function RootLayout({ children }) {
       '--admin-ring': SACCO_CONFIG.primaryColor,
     }}>
       <head>
-        <title>{SACCO_CONFIG.name}</title>
-        <meta name="description" content={SACCO_CONFIG.tagline} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <link rel="icon" href={SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl} />
-        <link rel="shortcut icon" href={SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl} />
-        <link rel="apple-touch-icon" href={SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl} />
+
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="theme-color" content={SACCO_CONFIG.primaryColor} />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content={SACCO_CONFIG.shortName} />
+
       </head>
       <body>
         <SaccoSettingsProvider settings={settings}>

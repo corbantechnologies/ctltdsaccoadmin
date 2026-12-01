@@ -1,11 +1,12 @@
 import { getSaccoConfig } from "@/lib/sacco-settings-server";
+import { displayShortName, describe } from "@/lib/sacco-config";
 
 export default async function manifest() {
   const SACCO_CONFIG = await getSaccoConfig();
   return {
     name: SACCO_CONFIG.name,
-    short_name: SACCO_CONFIG.shortName,
-    description: SACCO_CONFIG.tagline,
+    short_name: displayShortName(SACCO_CONFIG),
+    description: describe(SACCO_CONFIG),
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
@@ -14,12 +15,10 @@ export default async function manifest() {
       {
         src: SACCO_CONFIG.logoSmallUrl,
         sizes: "192x192",
-        type: "image/png",
       },
       {
         src: SACCO_CONFIG.logoUrl,
         sizes: "512x512",
-        type: "image/png",
       },
     ],
   };
