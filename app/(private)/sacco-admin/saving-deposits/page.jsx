@@ -140,20 +140,12 @@ export default function SavingDepositsPage() {
 
                 {/* Bulk Upload Tab */}
                 <TabsContent value="bulk-upload" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <Card className="shadow-sm border-none bg-white rounded p-6">
-                        <CardContent className="p-0">
-                            <BulkSavingDepositUploadCreate onBatchSuccess={refetch} />
-                        </CardContent>
-                    </Card>
+                    <BulkSavingDepositUploadCreate onBatchSuccess={refetch} />
                 </TabsContent>
 
                 {/* Bulk Edit Upload Tab */}
                 <TabsContent value="bulk-edit-upload" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <Card className="shadow-sm border-none bg-white rounded p-6">
-                        <CardContent className="p-0">
-                            <BulkSavingDepositEditUpload onBatchSuccess={refetch} />
-                        </CardContent>
-                    </Card>
+                    <BulkSavingDepositEditUpload onBatchSuccess={refetch} />
                 </TabsContent>
 
                 {/* All Deposits Tab */}

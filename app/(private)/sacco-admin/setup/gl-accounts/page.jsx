@@ -208,11 +208,7 @@ export default function GLAccountsSetupPage() {
 
                 {/* Bulk Upload Tab */}
                 <TabsContent value="bulk-upload" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <Card className="shadow-sm border-none bg-white rounded p-8">
-                        <CardContent className="p-0">
-                            <BulkGLAccountUploadCreate onBatchSuccess={refetch} />
-                        </CardContent>
-                    </Card>
+                    <BulkGLAccountUploadCreate onBatchSuccess={refetch} />
                 </TabsContent>
             </Tabs>
 

@@ -13,6 +13,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { createBulkMembersUpload } from "@/services/members";
 import { FileUp, X, CheckCircle2, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { CsvFilePicker } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import {
@@ -176,68 +177,21 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
         <Dialog open={openModal} onOpenChange={closeModal}>
             <DialogContent className="w-full sm:max-w-xl h-auto p-4 sm:p-6 bg-white shrink-0">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-semibold ">
+                    <DialogTitle className="text-lg font-semibold">
                         Bulk Upload Members (CSV)
                     </DialogTitle>
                 </DialogHeader>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-4">
                         <p className="text-sm text-stone-500">
                             Upload a CSV file containing member data. Ensure it has the correct headers: first_name, middle_name, last_name, member_no, email, gender, phone, payroll_number (optional). Leave email blank for members without one; they get a temporary password.
                         </p>
 
-                        <div
-                            className={`border-2 border-dashed rounded p-8 flex flex-col items-center justify-center text-center ${file ? "border-green-500 bg-green-50" : "border-stone-300 hover:border-stone-300"
-                                } transition-colors cursor-pointer`}
-                            onClick={() => !file && fileInputRef.current?.click()}
-                        >
-                            <Input
-                                type="file"
-                                accept=".csv"
-                                ref={fileInputRef}
-                                onChange={handleFileChange}
-                                className="hidden"
-                            />
-
-                            {file ? (
-                                <div className="flex flex-col items-center space-y-2">
-                                    <div className="p-3 bg-green-100 rounded text-green-600">
-                                        <FileUp className="w-8 h-8" />
-                                    </div>
-                                    <div>
-                                        <p className="font-semibold text-stone-900">{file.name}</p>
-                                        <p className="text-sm text-stone-500">
-                                            {(file.size / 1024).toFixed(2)} KB
-                                        </p>
-                                    </div>
-                                    <Button
-                                        type="button"
-                                        variant="ghost"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            clearFile();
-                                        }}
-                                        className="text-red-500 hover:text-red-700 hover:bg-red-50 mt-2"
-                                    >
-                                        <X className="w-4 h-4 mr-2" /> Remove File
-                                    </Button>
-                                </div>
-                            ) : (
-                                <div className="flex flex-col items-center space-y-2">
-                                    <div className="p-3 bg-stone-100 rounded text-stone-500">
-                                        <FileUp className="w-8 h-8" />
-                                    </div>
-                                    <p className="font-semibold text-stone-700">
-                                        Click to browse 
-                                    </p>
-                                    <p className="text-sm text-stone-500">Only CSV files are supported</p>
-                                </div>
-                            )}
-                        </div>
+                        <CsvFilePicker file={file} inputRef={fileInputRef} onFileChange={handleFileChange} onClear={clearFile} />
                     </div>
 
-                    <DialogFooter className="flex flex-col sm:flex-row gap-3 mt-6">
+                    <DialogFooter className="flex flex-col sm:flex-row gap-3">
                         <Button
                             type="button"
                             variant="outline"
