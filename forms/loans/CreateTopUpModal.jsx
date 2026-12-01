@@ -277,10 +277,15 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                       </p>
                     </div>
                     <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs">
-                      <span className="text-slate-500 text-[11px]">Total Future Interest</span>
+                      <span className="text-slate-500 text-[11px]">Total Interest</span>
                       <p className="font-semibold text-slate-800 text-sm mt-0.5">
                         {formatCurrency(preview.new_total_interest)}
                       </p>
+                      {Number(preview.carried_interest) > 0 && (
+                        <span className="text-[10px] text-slate-500">
+                          incl. {formatCurrency(preview.carried_interest)} old interest
+                        </span>
+                      )}
                     </div>
                     <div className="bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs col-span-2 sm:col-span-1">
                       <span className="text-slate-500 text-[11px]">Total Repayable</span>
@@ -289,6 +294,28 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
                       </p>
                     </div>
                   </div>
+
+                  {/* Flat rate: old unpaid interest is carried, never dropped */}
+                  {Number(preview.carried_interest) > 0 && (
+                    <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-2.5 text-[11px] text-sky-900 space-y-1">
+                      <p className="font-semibold">Owed straight after this top-up</p>
+                      <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 tabular-nums">
+                        <span>Principal still owed on the old loan</span>
+                        <span className="text-right">{formatCurrency(Number(preview.new_consolidated_principal) - Number(preview.top_up_amount))}</span>
+                        <span>Old interest still owed (flat rate, carried over)</span>
+                        <span className="text-right">{formatCurrency(preview.carried_interest)}</span>
+                        <span>Top-up cash</span>
+                        <span className="text-right">{formatCurrency(preview.top_up_amount)}</span>
+                        <span className="font-semibold border-t border-sky-200 pt-0.5">Total owed now</span>
+                        <span className="text-right font-semibold border-t border-sky-200 pt-0.5">
+                          {formatCurrency(Number(preview.current_remaining_debt) + Number(preview.top_up_amount))}
+                        </span>
+                      </div>
+                      <p className="text-sky-800/80">
+                        The old interest is spread over the new instalments as interest. It is not added to principal, so no new interest is charged on it.
+                      </p>
+                    </div>
+                  )}
 
                   {/* Processing Fee Notice */}
                   <div className="flex items-start gap-2 text-[11px] bg-amber-50/70 border border-amber-200/80 rounded-lg p-2.5 text-amber-900">
