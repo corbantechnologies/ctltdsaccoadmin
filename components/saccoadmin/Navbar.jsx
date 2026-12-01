@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
+import SupportCount from "@/components/support/SupportCount";
 import React, { useState, useEffect, createContext, useContext } from "react";
 
 // ─── Sidebar Context ──────────────────────────────────────────────────────────
@@ -50,6 +51,7 @@ export function SidebarProvider({ children }) {
 // Built when the menu renders, so it follows the SACCO Settings switches.
 const getMenuLinks = () => [
   { label: "Dashboard", href: "/sacco-admin/dashboard" },
+  { label: "Support Desk", href: "/sacco-admin/support", count: true },
   {
     label: "Members",
     href: "/sacco-admin/members",
@@ -172,10 +174,11 @@ const NavItem = ({ link, setIsMenuOpen }) => {
   return (
     <Link
       href={link.href}
-      className="block px-4 py-2.5 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[var(--accent)] rounded transition-colors dark:text-slate-200"
+      className="flex items-center px-4 py-2.5 text-[14px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[var(--accent)] rounded transition-colors dark:text-slate-200"
       onClick={handleClick}
     >
       {link.label}
+      {link.count && <SupportCount />}
     </Link>
   );
 };
