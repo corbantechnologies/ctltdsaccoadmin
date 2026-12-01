@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadLoanApplications, downloadLoanApplicationsTemplate } from "@/services/loanapplications";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
+import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 
@@ -67,99 +68,17 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
     };
 
     return (
-        <div className="max-w-xl mx-auto space-y-6 py-4">
-            <div className="text-center space-y-3">
-                <h2 className="text-2xl font-semibold text-stone-900 tracking-tight">Bulk Upload Loan Applications</h2>
-                <p className="text-stone-500 text-base max-w-2xl mx-auto">
-                    Export the template, fill it with member loan application details, and upload here to onboard multiple loans at once.
-                </p>
-            </div>
-
-            <div className="bg-stone-50 rounded p-2 border border-stone-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
-                <div className="flex items-center gap-6">
-                    <div className="bg-white p-2 rounded shadow-sm border border-stone-100">
-                        <Download className="w-8 h-8 text-[var(--primary)]" />
-                    </div>
-                    <div>
-                        <p className="text-base text-stone-800 tracking-tight">Application Template</p>
-                        <p className="text-sm text-stone-500 font-medium">Download the standard CSV template with required columns.</p>
-                    </div>
-                </div>
-                <Button
-                    variant="outline"
-                    onClick={handleDownloadTemplate}
-                    className="bg-[var(--primary)]"
-                >
-                    Get Template
-                </Button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-                <div
-                    className={`border-4 border-dashed rounded p-6 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
-                        ? "border-green-500 bg-green-50/30"
-                        : "border-stone-200 bg-white hover:border-[var(--primary)] hover:bg-stone-50/50"
-                        }`}
-                    onClick={() => !file && fileInputRef.current?.click()}
-                >
-                    <Input
-                        type="file"
-                        accept=".csv"
-                        ref={fileInputRef}
-                        onChange={handleFileChange}
-                        className="hidden"
-                    />
-
-                    {file ? (
-                        <div className="flex flex-col items-center space-y-6 animate-in fade-in zoom-in-95">
-                            <div className="p-6 bg-green-600 rounded text-white shadow-xl ring-8 ring-green-50">
-                                <FileCheck className="w-8 h-8" />
-                            </div>
-                            <div className="space-y-2">
-                                <p className="font-semibold text-lg text-stone-900 tracking-tight">{file.name}</p>
-                                <p className="text-sm text-green-600 font-semibold uppercase tracking-widest">
-                                    {(file.size / 1024).toFixed(2)} KB • DATA READY FOR UPLOAD
-                                </p>
-                            </div>
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    clearFile();
-                                }}
-                                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 mt-2"
-                            >
-                                <X className="w-5 h-5 mr-2" /> Reset Selection
-                            </Button>
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-center space-y-6">
-                            <div className="p-4 bg-stone-50 rounded text-[var(--primary)]/20 border-4 border-white shadow-inner">
-                                <FileUp className="w-8 h-8" />
-                            </div>
-                            <div className="space-y-3">
-                                <p className="font-semibold text-lg text-stone-800 tracking-tight">
-                                    Upload Completed CSV
-                                </p>
-                                <p className="text-base text-stone-400 font-medium">
-                                    Click to select or drop your file here
-                                </p>
-                            </div>
-                        </div>
-                    )}
-                </div>
-                <div className="flex justify-center pt-2">
-                    <Button
-                        type="submit"
-                        className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white shadow-[var(--primary)]/20 active:scale-95 disabled:opacity-30"
-                        disabled={loading || !file}
-                    >
-                        {loading ? "Processing Upload..." : "Start Batch Upload"}
-                    </Button>
-                </div>
-            </form>
-        </div>
+        <CsvUploadCard
+            title="Import loan applications"
+            description="Export the template, fill it with member loan application details, and upload here to onboard multiple loans at once."
+            onTemplate={handleDownloadTemplate}
+            file={file}
+            inputRef={fileInputRef}
+            onFileChange={handleFileChange}
+            onClear={clearFile}
+            onSubmit={handleSubmit}
+            loading={loading}
+        ></CsvUploadCard>
     );
 }
 

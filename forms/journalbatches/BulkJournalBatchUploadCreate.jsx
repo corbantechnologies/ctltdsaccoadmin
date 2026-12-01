@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadJournalBatches, downloadJournalBatchesTemplate } from "@/services/journalbatches";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
+import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import BulkUploadResult, { BulkUploadDateHint, hasBulkCounts, toastBulkResult } from "@/components/general/BulkUploadResult";
@@ -78,103 +79,20 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
     };
 
     return (
-        <div className="max-w-3xl mx-auto space-y-8 py-4">
-            <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-[var(--accent)]">Bulk Journal Batches (CSV)</h2>
-                <p className="text-stone-500 text-sm max-w-lg mx-auto">
-                    Import multiple transaction batches at once using a CSV manifest.
-                </p>
-            </div>
-
-            <div className="bg-rose-50 rounded p-6 border border-rose-100 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-                <div className="flex items-center gap-4">
-                    <div className="bg-white p-3 rounded shadow-sm border border-rose-50">
-                        <Download className="w-6 h-6 text-[var(--accent)]" />
-                    </div>
-                    <div>
-                        <p className="text-sm font-semibold text-stone-800 uppercase tracking-tighter">Batch Template</p>
-                        <p className="text-[11px] text-stone-500 font-medium italic">Standard CSV format for journals.</p>
-                    </div>
-                </div>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleDownloadTemplate}
-                    className="border-[var(--accent)] text-[var(--accent)] transition-colors"
-                >
-                    Get Template
-                </Button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-                <div
-                    className={`border-2 border-dashed rounded-[2rem] p-16 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
-                        ? "border-[var(--accent)] bg-rose-50/20"
-                        : "border-stone-200 bg-white hover:border-[var(--accent)] hover:bg-rose-50/5"
-                        }`}
-                    onClick={() => !file && fileInputRef.current?.click()}
-                >
-                    <Input
-                        type="file"
-                        accept=".csv"
-                        ref={fileInputRef}
-                        onChange={handleFileChange}
-                        className="hidden"
-                    />
-
-                    {file ? (
-                        <div className="flex flex-col items-center space-y-4 animate-in fade-in zoom-in-95 font-medium">
-                            <div className="p-5 bg-[var(--accent)] rounded text-white shadow-lg ring-4 ring-rose-50">
-                                <FileCheck className="w-10 h-10" />
-                            </div>
-                            <div className="space-y-1">
-                                <p className="font-semibold text-xl text-stone-900 tracking-tight">{file.name}</p>
-                                <p className="text-[12px] text-[var(--accent)] font-semibold uppercase tracking-[0.2em]">
-                                    {(file.size / 1024).toFixed(2)} KB • READY FOR PROCESSING
-                                </p>
-                            </div>
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    clearFile();
-                                }}
-                                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 h-9 mt-4"
-                            >
-                                <X className="w-4 h-4 mr-1" /> Reset
-                            </Button>
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-center space-y-5">
-                            <div className="p-6 bg-stone-50 rounded text-rose-300 border-2 border-white shadow-sm">
-                                <FileUp className="w-12 h-12" />
-                            </div>
-                            <div className="space-y-2">
-                                <p className="font-semibold text-xl text-stone-800 tracking-tight font-semibold">
-                                    Drop Batch Manifest
-                                </p>
-                                <p className="text-sm text-stone-400 font-medium font-semibold uppercase tracking-widest">
-                                    Click here to upload your CSV file
-                                </p>
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                <div className="flex justify-center pt-2">
-                    <Button variant="outline"
-                        type="submit"
-                        className="shadow-rose-100 active:scale-95 disabled:opacity-30"
-                        disabled={loading || !file}
-                    >
-                        {loading ? "Processing Batch..." : "Execute Bulk Import"}
-                    </Button>
-                </div>
-            </form>
+        <CsvUploadCard
+            title="Import journal batches"
+            description="Import multiple transaction batches at once using a CSV manifest."
+            onTemplate={handleDownloadTemplate}
+            file={file}
+            inputRef={fileInputRef}
+            onFileChange={handleFileChange}
+            onClear={clearFile}
+            onSubmit={handleSubmit}
+            loading={loading}
+        >
             <BulkUploadDateHint />
             <BulkUploadResult result={result} />
-        </div>
+        </CsvUploadCard>
     );
 }
 

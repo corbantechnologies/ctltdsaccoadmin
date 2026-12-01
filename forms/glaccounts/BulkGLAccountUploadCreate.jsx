@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadGLAccounts, downloadGLAccountsTemplate } from "@/services/glaccounts";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
+import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 
@@ -67,101 +68,17 @@ function BulkGLAccountUpload({ onBatchSuccess }) {
     };
 
     return (
-        <div className="max-w-3xl mx-auto space-y-8 py-4">
-            <div className="text-center space-y-2">
-                <h2 className="text-2xl font-semibold text-stone-900 text-[var(--accent)]">Bulk Upload GL Accounts</h2>
-                <p className="text-stone-500 text-sm max-w-md mx-auto">
-                    Import multiple General Ledger accounts at once using a CSV file.
-                </p>
-            </div>
-
-            <div className="bg-stone-50 rounded p-6 border border-stone-100 space-y-4">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="bg-white p-2 rounded shadow-sm">
-                            <Download className="w-5 h-5 text-[var(--accent)]" />
-                        </div>
-                        <div>
-                            <p className="text-sm font-semibold text-stone-800">CSV Template</p>
-                            <p className="text-xs text-stone-500">Download the required structure before uploading.</p>
-                        </div>
-                    </div>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={handleDownloadTemplate}
-                        className="border-[var(--accent)] text-[var(--accent)]"
-                    >
-                        Download Template
-                    </Button>
-                </div>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-                <div
-                    className={`border-2 border-dashed rounded p-12 flex flex-col items-center justify-center text-center transition-all cursor-pointer ${file
-                        ? "border-green-500 bg-green-50/50"
-                        : "border-stone-200 bg-stone-50/30 hover:border-[var(--accent)] hover:bg-stone-50"
-                        }`}
-                    onClick={() => !file && fileInputRef.current?.click()}
-                >
-                    <Input
-                        type="file"
-                        accept=".csv"
-                        ref={fileInputRef}
-                        onChange={handleFileChange}
-                        className="hidden"
-                    />
-
-                    {file ? (
-                        <div className="flex flex-col items-center space-y-4">
-                            <div className="p-4 bg-green-100 rounded text-green-600 shadow-sm animate-in zoom-in">
-                                <FileCheck className="w-10 h-10" />
-                            </div>
-                            <div>
-                                <p className="font-semibold text-lg text-stone-900">{file.name}</p>
-                                <p className="text-sm text-stone-500 font-mono uppercase tracking-wider">
-                                    {(file.size / 1024).toFixed(2)} KB • READY TO UPLOAD
-                                </p>
-                            </div>
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    clearFile();
-                                }}
-                                className="text-red-500 hover:text-red-700 hover:bg-red-50"
-                            >
-                                <X className="w-4 h-4 mr-2" /> Change Selection
-                            </Button>
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-center space-y-4">
-                            <div className="p-4 bg-white rounded text-stone-400 shadow-sm border border-stone-100">
-                                <FileUp className="w-10 h-10" />
-                            </div>
-                            <div className="space-y-1">
-                                <p className="font-semibold text-lg text-stone-800">
-                                    Click to browse 
-                                </p>
-                                <p className="text-sm text-stone-500">Only CSV files are supported for bulk processing</p>
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                <div className="flex justify-center">
-                    <Button variant="outline"
-                        type="submit"
-                        className="shadow-[var(--accent)]/20 active:scale-95 disabled:opacity-50"
-                        disabled={loading || !file}
-                    >
-                        {loading ? "Uploading Data..." : "Start Import"}
-                    </Button>
-                </div>
-            </form>
-        </div>
+        <CsvUploadCard
+            title="Import GL accounts"
+            description="Import multiple General Ledger accounts at once using a CSV file."
+            onTemplate={handleDownloadTemplate}
+            file={file}
+            inputRef={fileInputRef}
+            onFileChange={handleFileChange}
+            onClear={clearFile}
+            onSubmit={handleSubmit}
+            loading={loading}
+        ></CsvUploadCard>
     );
 }
 

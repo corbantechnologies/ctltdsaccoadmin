@@ -211,11 +211,7 @@ export default function LoanProductsSetupPage() {
 
                 {/* Bulk Upload Tab */}
                 <TabsContent value="bulk-upload" className="animate-in fade-in zoom-in-95 duration-200">
-                    <Card className="shadow-sm border-none bg-white rounded p-8">
-                        <CardContent className="p-0">
-                            <BulkLoanProductUploadCreate onBatchSuccess={refetch} />
-                        </CardContent>
-                    </Card>
+                    <BulkLoanProductUploadCreate onBatchSuccess={refetch} />
                 </TabsContent>
             </Tabs>
 
