@@ -36,6 +36,7 @@ import {
   SlidersHorizontal,
   Tags,
   UploadCloud,
+  UserCog,
   UserPlus,
   UserRound,
   Users,
@@ -44,6 +45,7 @@ import {
   X as XIcon,
 } from "lucide-react";
 import SupportCount from "@/components/support/SupportCount";
+import { canOpen, useAccess } from "@/lib/access";
 
 // ─── Sidebar state (hidden on wide screens, remembered in this browser) ───────
 export const SidebarContext = createContext({ isCollapsed: false, toggle: () => {} });
@@ -124,6 +126,7 @@ const getSections = () => [
     section: "Setup",
     items: [
       { label: "SACCO Profile & Settings", href: "/sacco-admin/sacco-profile", icon: Building2 },
+      { label: "Staff & Roles", href: "/sacco-admin/staff", icon: UserCog },
       { label: "Onboarding", href: "/sacco-admin/onboarding", icon: UserPlus, exact: true },
       { label: "Platform Setup", href: "/sacco-admin/setup", icon: Wrench, exact: true },
     ],
@@ -152,7 +155,11 @@ function Nav({ onNavigate }) {
       try { localStorage.setItem(FOLDED_KEY, JSON.stringify(next)); } catch {}
       return next;
     });
-  const sections = getSections();
+  const access = useAccess();
+  // Staff users see only the pages their role allows.
+  const sections = getSections()
+    .map((s) => ({ ...s, items: s.items.filter((i) => canOpen(access, i.href)) }))
+    .filter((s) => s.items.length > 0);
   const all = sections.flatMap((s) => s.items);
   // The longest matching address wins, so "Loans" isn't lit up on "Loan Products".
   const active = all
@@ -193,6 +200,7 @@ function Nav({ onNavigate }) {
 
 function UserMenu() {
   const { data } = useSession();
+  const access = useAccess();
   const [open, setOpen] = useState(false);
   const box = useRef(null);
   useEffect(() => {
@@ -221,10 +229,18 @@ function UserMenu() {
           <div className="border-b border-stone-100 px-3 py-2">
             <p className="truncate text-sm font-medium text-stone-900">{name}</p>
             <p className="truncate text-xs text-stone-500">{user.member_no}{user.email ? ` · ${user.email}` : ""}</p>
+            {access.isStaff && (
+              <p className="mt-1 truncate text-xs text-stone-500">
+                Staff · {access.role || "No role"}
+                {access.expiresOn ? ` · until ${new Date(access.expiresOn).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}` : ""}
+              </p>
+            )}
           </div>
-          <Link href="/sacco-admin/personal" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded px-3 py-2 text-sm text-stone-700 hover:bg-stone-100">
-            <UserRound className="h-4 w-4" /> My profile
-          </Link>
+          {!access.isStaff && (
+            <Link href="/sacco-admin/personal" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded px-3 py-2 text-sm text-stone-700 hover:bg-stone-100">
+              <UserRound className="h-4 w-4" /> My profile
+            </Link>
+          )}
           <Link href="/sacco-admin/settings" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded px-3 py-2 text-sm text-stone-700 hover:bg-stone-100">
             <Settings className="h-4 w-4" /> Account settings
           </Link>
@@ -238,6 +254,7 @@ function UserMenu() {
 }
 
 function Brand() {
+  const { isStaff } = useAccess();
   const logo = SACCO_CONFIG.logoSmallUrl || SACCO_CONFIG.logoUrl;
   return (
     <Link href="/sacco-admin/dashboard" className="flex min-w-0 items-center gap-2">
@@ -246,8 +263,29 @@ function Brand() {
         <img src={logo} alt="" className="h-7 w-7 shrink-0 rounded object-contain" />
       )}
       <span className="truncate text-[15px] font-semibold text-stone-900">{SACCO_CONFIG.shortName || SACCO_CONFIG.name}</span>
-      <span className="shrink-0 rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600 max-sm:hidden">Admin</span>
+      <span className="shrink-0 rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600 max-sm:hidden">{isStaff ? "Staff" : "Admin"}</span>
     </Link>
+  );
+}
+
+// ─── Pages a staff user's role doesn't cover ─────────────────────────────────
+function PageGuard({ children }) {
+  const pathname = usePathname() || "";
+  const access = useAccess();
+  if (access.loading || canOpen(access, pathname)) return children;
+  return (
+    <div className="w-full">
+      <div className="rounded-lg border border-stone-200 bg-white px-6 py-12 text-center shadow-sm">
+        <ShieldCheck className="mx-auto h-8 w-8 text-stone-300" />
+        <p className="mt-3 font-medium text-stone-800">Your role doesn&apos;t include this page</p>
+        <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
+          You&apos;re signed in as staff ({access.role || "no role"}). Ask your SACCO admin if you need access to this part of the portal.
+        </p>
+        <Link href="/sacco-admin/dashboard" className="mt-5 inline-flex rounded-md border border-stone-200 px-3 py-1.5 text-sm text-stone-700 hover:bg-stone-50">
+          Go to the dashboard
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -290,7 +328,9 @@ export default function SaccoAdminNavbar({ children }) {
             </aside>
           </div>
         )}
-        <main className="min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 print:p-0">{children}</main>
+        <main className="min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 print:p-0">
+          <PageGuard>{children}</PageGuard>
+        </main>
       </div>
     </>
   );

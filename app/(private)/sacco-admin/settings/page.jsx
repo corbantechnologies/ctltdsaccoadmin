@@ -30,6 +30,8 @@ import {
 } from "@/components/ui/breadcrumb";
 import UpdateAccount from "@/forms/member/UpdateAccount";
 import ChangePassword from "@/forms/member/ChangePassword";
+import StaffAccount from "@/components/staff/StaffAccount";
+import { useAccess } from "@/lib/access";
 import NextOfKinTable from "@/components/nextofkin/NextOfKinTable";
 import NextOfKinFormDialog from "@/forms/nextofkin/NextOfKinFormDialog";
 
@@ -386,4 +388,10 @@ function AccountSettings() {
   );
 }
 
-export default AccountSettings;
+// Staff users (bookkeepers, auditors) aren't members: no savings or next of kin.
+function AccountSettingsPage() {
+  const { isStaff } = useAccess();
+  return isStaff ? <StaffAccount /> : <AccountSettings />;
+}
+
+export default AccountSettingsPage;

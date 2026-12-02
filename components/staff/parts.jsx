@@ -1,0 +1,75 @@
+"use client";
+
+import { Badge } from "@/components/ui/badge";
+
+// Mirrors AREAS in the API (accounts/staff.py). `pages` are where each area
+// lives in this portal, for the staff home page.
+export const AREAS = [
+  { key: "members", label: "Members", view: "See the members list and member profiles.", manage: "Add and edit members, reset passwords, send activation links.",
+    pages: [{ label: "Members", href: "/sacco-admin/members" }] },
+  { key: "savings", label: "Savings", view: "See savings accounts, deposits and withdrawals.", manage: "Record deposits, approve withdrawals, bulk uploads, savings types.",
+    pages: [{ label: "Savings accounts", href: "/sacco-admin/saving-accounts" }, { label: "Deposits", href: "/sacco-admin/saving-deposits" }] },
+  { key: "fees", label: "Fees", view: "See fee accounts and fee payments.", manage: "Record fee payments, bulk uploads, fee types.",
+    pages: [{ label: "Fee accounts", href: "/sacco-admin/fee-payments" }] },
+  { key: "loans", label: "Loans", view: "See loans, applications, repayments and guarantors.", manage: "Approve and disburse loans, record repayments, onboard existing loans, loan products.",
+    pages: [{ label: "Loans", href: "/sacco-admin/loans" }, { label: "Loan applications", href: "/sacco-admin/loan-applications" }] },
+  { key: "accounting", label: "Accounting", view: "See GL accounts, journals, transactions and upload history.", manage: "Post journals, reversals, month-end, periods, dividends, payment accounts.",
+    pages: [{ label: "Accounting", href: "/sacco-admin/accounting" }, { label: "Transactions", href: "/sacco-admin/transactions" }] },
+  { key: "reports", label: "Reports", view: "Run financial reports and statements.", manage: null,
+    pages: [{ label: "Reports", href: "/sacco-admin/reports" }] },
+  { key: "support", label: "Support desk", view: "Read support tickets.", manage: "Reply to, assign and close tickets.",
+    pages: [{ label: "Support desk", href: "/sacco-admin/support" }] },
+  { key: "audit", label: "Audit log", view: "See who did what in the admin portal.", manage: null,
+    pages: [] },
+];
+
+export const inputClass =
+  "h-9 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-200";
+
+export const labelClass = "mb-1 block text-sm font-medium text-stone-700";
+
+export function formatDate(value) {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+export function formatDateTime(value) {
+  if (!value) return "";
+  const d = new Date(value);
+  return d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+const STATUS = {
+  active: { label: "Active", variant: "success" },
+  invited: { label: "Invite sent", variant: "info" },
+  expired: { label: "Access ended", variant: "warning" },
+  off: { label: "Switched off", variant: "secondary" },
+};
+
+export function StaffStatusBadge({ status }) {
+  const s = STATUS[status] || { label: status, variant: "secondary" };
+  return <Badge variant={s.variant}>{s.label}</Badge>;
+}
+
+/** "Savings: change · Loans: view" */
+export function permissionSummary(permissions = []) {
+  return AREAS.map((a) => {
+    if (permissions.includes(`${a.key}.manage`)) return `${a.label}: change`;
+    if (permissions.includes(`${a.key}.view`)) return `${a.label}: view`;
+    return null;
+  }).filter(Boolean);
+}
+
+export function errorText(error, fallback = "Something went wrong. Try again.") {
+  const data = error?.response?.data;
+  if (!data) return fallback;
+  if (typeof data === "string") return fallback;
+  if (data.detail) return String(data.detail);
+  const first = Object.entries(data)[0];
+  if (!first) return fallback;
+  const [field, value] = first;
+  const msg = Array.isArray(value) ? value[0] : String(value);
+  return field === "non_field_errors" ? msg : `${field.replace(/_/g, " ")}: ${msg}`;
+}
