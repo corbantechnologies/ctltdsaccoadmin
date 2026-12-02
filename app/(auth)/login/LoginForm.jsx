@@ -50,7 +50,7 @@ function LoginForm() {
         if (session?.user?.is_superuser === true || session?.user?.is_staff === true) {
           toast?.error("Superuser account. Redirecting to Superuser Portal...");
           redirectExternal(process.env.NEXT_PUBLIC_SUPERUSER_URL, "/login");
-        } else if (session?.user?.is_sacco_admin === true) {
+        } else if (session?.user?.is_sacco_admin === true || session?.user?.user_type === "staff") {
           toast?.success("Login successful! Redirecting...");
           router.push("/sacco-admin/dashboard");
         } else {

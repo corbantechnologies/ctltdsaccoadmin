@@ -60,6 +60,8 @@ import { downloadAccountsListCSV } from "@/services/transactions";
 import toast from "react-hot-toast";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import CreateFeeTypeModal from "@/forms/feetypes/CreateFeeType";
+import StaffHome from "@/components/staff/StaffHome";
+import { useAccess } from "@/lib/access";
 
 const TableSkeleton = ({ rows = 5, cols = 4 }) => {
   return (
@@ -93,7 +95,13 @@ const TableSkeleton = ({ rows = 5, cols = 4 }) => {
   );
 };
 
-export default function SaccoAdminDashboard() {
+// Staff users get a short home page listing what their role opens.
+export default function DashboardPage() {
+  const { isStaff } = useAccess();
+  return isStaff ? <StaffHome /> : <SaccoAdminDashboard />;
+}
+
+function SaccoAdminDashboard() {
   const token = useAxiosAuth();
   const { data: myself, isLoading: isLoadingMyself } = useFetchMember();
   const {
