@@ -31,6 +31,11 @@ export function PriorityBadge({ ticket }) {
   return <Pill className={PRIORITY_TONE[ticket.priority]}>{ticket.priority_label}</Pill>;
 }
 
+/** Tickets sent from the login page by someone who could not sign in. */
+export function LoginPagePill() {
+  return <Pill className="bg-rose-50 text-rose-700">Can&apos;t sign in</Pill>;
+}
+
 export function Pill({ className = "", children }) {
   return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${className}`}>{children}</span>;
 }
