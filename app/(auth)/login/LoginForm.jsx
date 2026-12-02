@@ -155,6 +155,13 @@ function LoginForm() {
           </Button>
         </form>
 
+        <div className="rounded-md border border-stone-200 bg-stone-50/80 px-3 py-2.5 text-center text-sm text-stone-600">
+          Can&apos;t sign in?{" "}
+          <a href="/get-help" className="font-semibold text-primary hover:text-accent hover:underline">
+            Get help from the SACCO office
+          </a>
+        </div>
+
         <div className="text-center pt-2">
           <p className="text-xs text-stone-400">Secure Access • {SACCO_CONFIG.name}</p>
         </div>

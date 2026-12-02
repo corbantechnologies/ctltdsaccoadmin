@@ -10,8 +10,56 @@ import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchTicket, useSupportOptions } from "@/hooks/support/actions";
 import { replyToTicket, updateTicket } from "@/services/support";
-import { SACCO_CONFIG } from "@/lib/sacco-config";
-import { IS_STAFF_PORTAL, PriorityBadge, StatusBadge, SUPPORT_BASE, errorText, fullDate, inputClass } from "./parts";
+import { PORTAL, SACCO_CONFIG } from "@/lib/sacco-config";
+import { IS_STAFF_PORTAL, LoginPagePill, PriorityBadge, StatusBadge, SUPPORT_BASE, errorText, fullDate, inputClass } from "./parts";
+
+const MEMBERS_BASE = { admin: "/sacco-admin/members", superuser: "/superuser/members" }[PORTAL];
+
+// Login-page tickets: what the person typed, and the member account it points to.
+function LoginPageContact({ ticket }) {
+  const match = ticket.matched_member;
+  return (
+    <div className="space-y-3 rounded-lg border border-rose-200 bg-white p-4 text-sm shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold text-stone-900">Could not sign in</h2>
+        <LoginPagePill />
+      </div>
+      <p className="text-xs text-stone-500">
+        Sent from the {ticket.portal || "member"}{" "}portal&apos;s login page, without signing in. Check who it is before changing anything.
+      </p>
+      <div className="space-y-1">
+        <p className="text-xs font-medium text-stone-500">They typed</p>
+        <p className="text-stone-900">{ticket.raised_by_name}</p>
+        {ticket.raised_by_member_no && <p className="text-stone-600">Member no. {ticket.raised_by_member_no}</p>}
+        {ticket.raised_by_phone && <p className="text-stone-600"><a className="hover:underline" href={`tel:${ticket.raised_by_phone}`}>{ticket.raised_by_phone}</a></p>}
+        {ticket.raised_by_email
+          ? <p className="break-all text-stone-600"><a className="hover:underline" href={`mailto:${ticket.raised_by_email}`}>{ticket.raised_by_email}</a></p>
+          : <p className="text-stone-500">No email given: call them, replies can&apos;t be emailed.</p>}
+      </div>
+      <div className="space-y-1 border-t border-stone-100 pt-3">
+        <p className="text-xs font-medium text-stone-500">Matching member</p>
+        {match?.found ? (
+          <>
+            <p className="text-stone-900">
+              {MEMBERS_BASE && match.member_no
+                ? <Link className="hover:underline" href={`${MEMBERS_BASE}/${encodeURIComponent(match.member_no)}`}>{match.name}</Link>
+                : match.name}
+            </p>
+            <p className="text-stone-600">Member no. {match.member_no}</p>
+            <p className="break-all text-stone-600">{match.email || <span className="text-amber-700">No email on the account</span>}</p>
+            {match.phone && <p className="text-stone-600">{match.phone}</p>}
+            {!match.is_active && <p className="text-red-700">This account is inactive.</p>}
+          </>
+        ) : (
+          <p className="text-amber-700">No member matches these details. Call them to confirm who they are.</p>
+        )}
+      </div>
+      <p className="border-t border-stone-100 pt-3 text-xs text-stone-500">
+        Common fixes: correct their email on the member page (Actions, Member No. &amp; Email), then send the activation link again.
+      </p>
+    </div>
+  );
+}
 
 export default function TicketView({ number }) {
   const token = useAxiosAuth();
@@ -67,7 +115,8 @@ export default function TicketView({ number }) {
       </div>
     );
 
-  const isRequester = !staff || ticket.portal !== "member";
+  const fromLoginPage = ticket.source === "login_page";
+  const isRequester = !staff || (!fromLoginPage && ticket.portal !== "member");
   const closed = ["resolved", "closed"].includes(ticket.status);
 
   return (
@@ -78,6 +127,7 @@ export default function TicketView({ number }) {
           <h1 className="break-words text-xl font-semibold text-stone-900">{ticket.subject}</h1>
           <p className="mt-1 text-sm text-stone-600">
             <span className="font-mono text-xs">{ticket.number}</span> · {ticket.category_label} · opened {fullDate(ticket.created_at)}
+            {fromLoginPage && " · from the login page"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -108,7 +158,7 @@ export default function TicketView({ number }) {
           </ul>
           <form onSubmit={send} className="space-y-2 border-t border-stone-100 p-4">
             <textarea required rows={4} maxLength={5000} value={body} onChange={(e) => setBody(e.target.value)} className={inputClass}
-              placeholder={internal ? "A note only staff see" : staff && !isRequester ? "Reply to the member (also emailed to them)" : closed ? "Write to open this request again" : "Write a reply"} />
+              placeholder={internal ? "A note only staff see" : fromLoginPage ? (ticket.raised_by_email ? "Reply by email (they can't sign in to read it here)" : "No email given: add a note of your call instead") : staff && !isRequester ? "Reply to the member (also emailed to them)" : closed ? "Write to open this request again" : "Write a reply"} />
             {error && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
             <div className="flex flex-wrap items-center justify-between gap-2">
               {staff ? (
@@ -159,7 +209,9 @@ export default function TicketView({ number }) {
               </label>
             </div>
           )}
-          {staff ? (
+          {staff && fromLoginPage ? (
+            <LoginPageContact ticket={ticket} />
+          ) : staff ? (
             <div className="space-y-1 rounded-lg border border-stone-200 bg-white p-4 text-sm shadow-sm">
               <h2 className="mb-2 text-sm font-semibold text-stone-900">Raised by</h2>
               <p className="text-stone-900">{ticket.raised_by_name}</p>

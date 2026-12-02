@@ -8,12 +8,13 @@ import { LifeBuoy, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useFetchTickets, useSupportSummary } from "@/hooks/support/actions";
 import { SACCO_CONFIG } from "@/lib/sacco-config";
-import { IS_STAFF_PORTAL, PriorityBadge, StatusBadge, SUPPORT_BASE, inputClass, timeAgo } from "./parts";
+import { IS_STAFF_PORTAL, LoginPagePill, PriorityBadge, StatusBadge, SUPPORT_BASE, inputClass, timeAgo } from "./parts";
 
 const STAFF_VIEWS = [
   { key: "active", label: "Active", params: { status: "active" } },
   { key: "mine", label: "Assigned to me", params: { status: "active", mine: "1" } },
   { key: "unassigned", label: "Unassigned", params: { status: "active", unassigned: "1" } },
+  { key: "login", label: "Can't sign in", params: { status: "active", source: "login_page" } },
   { key: "waiting", label: "Waiting for member", params: { status: "waiting" } },
   { key: "resolved", label: "Resolved", params: { status: "resolved" } },
   { key: "raised", label: "Raised by me", params: { raised_by_me: "1" } },
@@ -55,7 +56,7 @@ export default function TicketList() {
           <h1 className="text-xl font-semibold text-stone-900">{staff ? "Support desk" : "Support"}</h1>
           <p className="mt-1 max-w-2xl text-sm text-stone-600">
             {staff
-              ? "Issues members log in the member portal. Reply here; members get your reply by email too."
+              ? "Issues members log in the member portal, and requests from people who can't sign in. Reply here; they get your reply by email too."
               : `Log an issue for ${SACCO_CONFIG.name} and follow the replies here.`}
           </p>
         </div>
@@ -67,6 +68,16 @@ export default function TicketList() {
       </div>
 
       {staff && <Tiles summary={summary} />}
+      {staff && summary?.login_page > 0 && view !== "login" && (
+        <button type="button" onClick={() => setView("login")}
+          className="mb-4 flex w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-left text-sm text-rose-800 hover:bg-rose-100">
+          <span className="font-medium">
+            {summary.login_page === 1 ? "1 person can't sign in." : `${summary.login_page} people can't sign in.`}
+          </span>
+          <span>They asked for help from the login page. Show them</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      )}
       {!staff && summary?.needs_reply > 0 && (
         <p className="mb-4 rounded-md border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-800">
           {summary.needs_reply === 1 ? "One of your requests needs your reply." : `${summary.needs_reply} of your requests need your reply.`}
@@ -86,7 +97,7 @@ export default function TicketList() {
             </div>
             <div className="relative w-full lg:max-w-sm">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ticket, subject, member name or number" className={`${inputClass} pl-9`} />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ticket, subject, name, number or phone" className={`${inputClass} pl-9`} />
             </div>
           </div>
         )}
@@ -124,7 +135,10 @@ export default function TicketList() {
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">
                       <Link href={`${SUPPORT_BASE}/${t.number}`} className="text-stone-900 hover:underline">{t.number}</Link>
                     </td>
-                    <td className="min-w-[16rem] px-4 py-3 text-stone-900">{t.subject}</td>
+                    <td className="min-w-[16rem] px-4 py-3 text-stone-900">
+                      {t.subject}
+                      {staff && t.source === "login_page" && <span className="ml-2 align-middle"><LoginPagePill /></span>}
+                    </td>
                     {staff && (
                       <td className="whitespace-nowrap px-4 py-3">
                         <span className="text-stone-900">{t.raised_by_name}</span>
