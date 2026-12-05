@@ -2,6 +2,7 @@
 
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import React, { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -71,6 +72,10 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
                   />
                   <Label htmlFor="is_sacco_admin" className="font-medium cursor-pointer">SACCO Admin</Label>
                 </div>
+                <p className="rounded-md bg-stone-50 px-3 py-2 text-xs text-stone-600">
+                  Need a bookkeeper, auditor or Corban onboarding helper? They are staff, not members. Add them under{" "}
+                  <Link href="/sacco-admin/staff" className="underline" onClick={onClose}>Staff &amp; roles</Link>.
+                </p>
               </div>
 
               <DialogFooter>

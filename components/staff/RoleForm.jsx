@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchRole } from "@/hooks/staff/actions";
 import { createRole, deleteRole, updateRole } from "@/services/staff";
-import { AREAS, errorText, inputClass, labelClass } from "./parts";
+import { STAFF_BASE, AREAS, errorText, inputClass, labelClass } from "./parts";
 
 const levelsFrom = (permissions = []) =>
   Object.fromEntries(
@@ -42,7 +42,7 @@ export default function RoleForm({ id }) {
 
   const done = () => {
     queryClient.invalidateQueries({ queryKey: ["staff-roles"] });
-    router.push("/sacco-admin/staff?tab=roles");
+    router.push(`${STAFF_BASE}?tab=roles`);
   };
 
   const save = async (e) => {
@@ -79,7 +79,7 @@ export default function RoleForm({ id }) {
 
   return (
     <SubPage
-      backHref="/sacco-admin/staff?tab=roles"
+      backHref={`${STAFF_BASE}?tab=roles`}
       backLabel="Staff & roles"
       title={editing ? role.name : "New role"}
       description={editing ? `${role.staff_count} staff ${role.staff_count === 1 ? "user has" : "users have"} this role.` : "Choose what staff with this role can see and change."}
@@ -150,7 +150,7 @@ export default function RoleForm({ id }) {
 
         <div className="flex flex-wrap items-center gap-2">
           <Button type="submit" disabled={saving}>{saving ? "Saving..." : editing ? "Save role" : "Add role"}</Button>
-          <Button type="button" variant="outline" className="bg-white" onClick={() => router.push("/sacco-admin/staff?tab=roles")}>Cancel</Button>
+          <Button type="button" variant="outline" className="bg-white" onClick={() => router.push(`${STAFF_BASE}?tab=roles`)}>Cancel</Button>
           {editing && (
             <Button type="button" variant="outline" className="ml-auto bg-white text-red-600 hover:bg-red-50" onClick={remove} disabled={saving || role.staff_count > 0}
               title={role.staff_count > 0 ? "Give its staff another role first" : undefined}>

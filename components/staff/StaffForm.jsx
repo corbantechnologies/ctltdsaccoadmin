@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { Mail, UserCog, UserPlus } from "lucide-react";
@@ -11,8 +11,17 @@ import SubPage from "@/components/general/SubPage";
 import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchRoles, useFetchStaffUser } from "@/hooks/staff/actions";
-import { createStaff, resendStaffInvite, updateStaff } from "@/services/staff";
-import { StaffStatusBadge, errorText, formatDateTime, inputClass, labelClass, permissionSummary } from "./parts";
+import { createRole, createStaff, resendStaffInvite, updateStaff } from "@/services/staff";
+import { ONBOARDING_ROLE, STAFF_BASE, StaffStatusBadge, errorText, formatDateTime, inputClass, labelClass, permissionSummary } from "./parts";
+
+// Placeholder value in the role list when the onboarding role doesn't exist yet.
+const NEW_ONBOARDING_ROLE = "__onboarding__";
+
+const inDays = (n) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+};
 
 const EMPTY = { first_name: "", last_name: "", email: "", phone: "", job_title: "", member_no: "", staff_role: "", staff_access_expires_on: "" };
 
@@ -36,6 +45,20 @@ export default function StaffForm({ id }) {
   const { data: existing, isLoading } = useFetchStaffUser(id);
   const [values, setValues] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
+  const search = useSearchParams();
+  const onboarding = !editing && search.get("onboarding") === "1";
+  const onboardingRole = roles.find((r) => r.name.toLowerCase() === ONBOARDING_ROLE.name.toLowerCase());
+
+  // "Give onboarding access": pick the onboarding role and end access in 30 days.
+  useEffect(() => {
+    if (!onboarding || rolesLoading) return;
+    setValues((v) => ({
+      ...v,
+      staff_role: v.staff_role || (onboardingRole ? onboardingRole.id : NEW_ONBOARDING_ROLE),
+      job_title: v.job_title || "Onboarding support, Corban Technologies",
+      staff_access_expires_on: v.staff_access_expires_on || inDays(30),
+    }));
+  }, [onboarding, rolesLoading, onboardingRole]);
 
   useEffect(() => {
     if (existing) {
@@ -47,7 +70,7 @@ export default function StaffForm({ id }) {
   }, [existing]);
 
   const set = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }));
-  const role = roles.find((r) => r.id === values.staff_role);
+  const role = values.staff_role === NEW_ONBOARDING_ROLE ? ONBOARDING_ROLE : roles.find((r) => r.id === values.staff_role);
 
   const payload = () => ({
     ...values,
@@ -66,12 +89,14 @@ export default function StaffForm({ id }) {
         await updateStaff(id, payload(), token);
         toast.success("Saved.");
       } else {
-        const created = await createStaff(payload(), token);
+        const body = payload();
+        if (body.staff_role === NEW_ONBOARDING_ROLE) body.staff_role = (await createRole(ONBOARDING_ROLE, token)).id;
+        const created = await createStaff(body, token);
         toast.success(created.invite_sent ? `Added. Invite sent to ${created.email}.` : "Added, but the invite email could not be sent. Send it again from their page.");
       }
       queryClient.invalidateQueries({ queryKey: ["staff"] });
       queryClient.invalidateQueries({ queryKey: ["staff-roles"] });
-      router.push("/sacco-admin/staff");
+      router.push(`${STAFF_BASE}`);
     } catch (err) {
       toast.error(errorText(err));
     } finally {
@@ -106,10 +131,10 @@ export default function StaffForm({ id }) {
 
   return (
     <SubPage
-      backHref="/sacco-admin/staff"
+      backHref={`${STAFF_BASE}`}
       backLabel="Staff & roles"
-      title={editing ? `${existing.first_name} ${existing.last_name}` : "Add staff"}
-      description={editing ? `Login ID ${existing.member_no}` : "They get an email to set a password, then sign in to this portal with their login ID."}
+      title={editing ? `${existing.first_name} ${existing.last_name}` : onboarding ? "Give onboarding access" : "Add staff"}
+      description={editing ? `Login ID ${existing.member_no}` : onboarding ? "For Corban Technologies staff helping to set up the SACCO. They get an email to set a password, then sign in to the admin portal. Access ends on the date below." : "They get an email to set a password, then sign in to this portal with their login ID."}
       icon={editing ? UserCog : UserPlus}
     >
       <form onSubmit={save} className="grid gap-4 xl:grid-cols-3">
@@ -131,10 +156,11 @@ export default function StaffForm({ id }) {
           <div className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
             <p className="mb-4 text-sm font-medium text-stone-900">Access</p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Role" hint={<Link href="/sacco-admin/staff?tab=roles" className="hover:underline">Manage roles</Link>}>
+              <Field label="Role" hint={<Link href={`${STAFF_BASE}?tab=roles`} className="hover:underline">Manage roles</Link>}>
                 <select required value={values.staff_role} onChange={set("staff_role")} className={inputClass} disabled={rolesLoading}>
                   <option value="">Choose a role</option>
                   {roles.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                  {onboarding && !onboardingRole && <option value={NEW_ONBOARDING_ROLE}>{ONBOARDING_ROLE.name} (new role, made when you save)</option>}
                 </select>
               </Field>
               <Field label="Access ends (optional)" hint="Good for auditors. After this day they can't sign in.">
@@ -153,7 +179,7 @@ export default function StaffForm({ id }) {
 
           <div className="flex flex-wrap items-center gap-2">
             <Button type="submit" disabled={saving}>{saving ? "Saving..." : editing ? "Save changes" : "Add and send invite"}</Button>
-            <Button type="button" variant="outline" className="bg-white" onClick={() => router.push("/sacco-admin/staff")}>Cancel</Button>
+            <Button type="button" variant="outline" className="bg-white" onClick={() => router.push(`${STAFF_BASE}`)}>Cancel</Button>
           </div>
         </div>
 
@@ -176,7 +202,7 @@ export default function StaffForm({ id }) {
               </div>
               <p className="mt-3 text-xs text-stone-500">Switching off signs them out at once. Their history stays in the activity log.</p>
             </div>
-            <Link href={`/sacco-admin/staff?tab=activity`} className="block text-sm text-stone-600 hover:underline">See staff activity</Link>
+            <Link href={`${STAFF_BASE}?tab=activity`} className="block text-sm text-stone-600 hover:underline">See staff activity</Link>
           </div>
         )}
       </form>

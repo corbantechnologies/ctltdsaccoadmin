@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { Repeat, Search } from "lucide-react";
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchRoles } from "@/hooks/staff/actions";
 import { convertMember, previewConvert } from "@/services/staff";
-import { errorText, inputClass, labelClass } from "./parts";
+import { STAFF_BASE, errorText, inputClass, labelClass } from "./parts";
 
 /**
  * For someone (often a bookkeeper) who was onboarded as a member by mistake.
@@ -22,7 +22,8 @@ export default function ConvertMember() {
   const token = useAxiosAuth();
   const queryClient = useQueryClient();
   const { data: roles = [] } = useFetchRoles();
-  const [memberNo, setMemberNo] = useState("");
+  const search = useSearchParams();
+  const [memberNo, setMemberNo] = useState(search.get("member_no") || "");
   const [preview, setPreview] = useState(null);
   const [looking, setLooking] = useState(false);
   const [role, setRole] = useState("");
@@ -30,18 +31,30 @@ export default function ConvertMember() {
   const [expires, setExpires] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const look = async (e) => {
-    e.preventDefault();
+  const check = async (no) => {
     setLooking(true);
     setPreview(null);
     try {
-      setPreview(await previewConvert(memberNo.trim(), token));
+      setPreview(await previewConvert(no.trim(), token));
     } catch (err) {
       toast.error(errorText(err));
     } finally {
       setLooking(false);
     }
   };
+
+  const look = (e) => {
+    e.preventDefault();
+    check(memberNo);
+  };
+
+  // Opened from a member's page ("Make this person staff"): check them at once.
+  const tokenReady = !!token?.headers?.Authorization && !/undefined|null/.test(token.headers.Authorization);
+  const fromMember = search.get("member_no");
+  useEffect(() => {
+    if (fromMember && tokenReady) check(fromMember);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fromMember, tokenReady]);
 
   const convert = async () => {
     if (!role) return toast.error("Choose a role.");
@@ -54,7 +67,7 @@ export default function ConvertMember() {
       toast.success(`${staff.first_name} is now staff. They sign in with ${staff.member_no} and their current password.`);
       queryClient.invalidateQueries({ queryKey: ["staff"] });
       queryClient.invalidateQueries({ queryKey: ["members"] });
-      router.push(`/sacco-admin/staff/${staff.id}`);
+      router.push(`${STAFF_BASE}/${staff.id}`);
     } catch (err) {
       toast.error(errorText(err));
       setSaving(false);
@@ -63,7 +76,7 @@ export default function ConvertMember() {
 
   return (
     <SubPage
-      backHref="/sacco-admin/staff"
+      backHref={`${STAFF_BASE}`}
       backLabel="Staff & roles"
       title="Turn a member account into staff"
       description="For staff, such as a bookkeeper, who were added as members by mistake."

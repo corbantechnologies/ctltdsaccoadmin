@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Plus, Search, ShieldCheck, UserCog, UserPlus, Repeat } from "lucide-react";
+import { Plus, Search, ShieldCheck, UserCog, UserPlus, Repeat, LifeBuoy } from "lucide-react";
 
 import PageActions from "@/components/general/PageActions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useFetchRoles, useFetchStaff, useFetchStaffActivity } from "@/hooks/staff/actions";
-import { StaffStatusBadge, formatDate, formatDateTime, inputClass, permissionSummary } from "./parts";
+import { STAFF_BASE, StaffStatusBadge, formatDate, formatDateTime, inputClass, permissionSummary } from "./parts";
 
 const TABLE =
   "w-full text-left text-sm [&_td:not(:first-child)]:border-l [&_td]:border-stone-100 [&_th:not(:first-child)]:border-l [&_th]:border-stone-200";
@@ -60,7 +60,7 @@ function StaffTab() {
         <Empty icon={UserCog} title={staff.length ? "No one matches" : "No staff yet"}
           body={staff.length ? "Try another search." : "Add bookkeepers, auditors and other staff who aren't members. They sign in here and see only what their role allows."}
           action={!staff.length && (
-            <Link href="/sacco-admin/staff/new" className="inline-flex items-center gap-1.5 rounded-md bg-stone-900 px-3 py-2 text-sm font-medium text-white hover:bg-stone-800">
+            <Link href={`${STAFF_BASE}/new`} className="inline-flex items-center gap-1.5 rounded-md bg-stone-900 px-3 py-2 text-sm font-medium text-white hover:bg-stone-800">
               <Plus className="h-4 w-4" /> Add staff
             </Link>
           )} />
@@ -79,9 +79,9 @@ function StaffTab() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {rows.map((s) => (
-                <tr key={s.id} className="cursor-pointer hover:bg-stone-50" onClick={() => router.push(`/sacco-admin/staff/${s.id}`)}>
+                <tr key={s.id} className="cursor-pointer hover:bg-stone-50" onClick={() => router.push(`${STAFF_BASE}/${s.id}`)}>
                   <td className="whitespace-nowrap px-4 py-3">
-                    <Link href={`/sacco-admin/staff/${s.id}`} className="font-medium text-stone-900 hover:underline">{s.first_name} {s.last_name}</Link>
+                    <Link href={`${STAFF_BASE}/${s.id}`} className="font-medium text-stone-900 hover:underline">{s.first_name} {s.last_name}</Link>
                     <span className="block text-xs text-stone-500">{[s.job_title, s.email].filter(Boolean).join(" · ")}</span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-stone-700">{s.member_no}</td>
@@ -118,9 +118,9 @@ function RolesTab() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {roles.map((r) => (
-                <tr key={r.id} className="cursor-pointer hover:bg-stone-50" onClick={() => router.push(`/sacco-admin/staff/roles/${r.id}`)}>
+                <tr key={r.id} className="cursor-pointer hover:bg-stone-50" onClick={() => router.push(`${STAFF_BASE}/roles/${r.id}`)}>
                   <td className="whitespace-nowrap px-4 py-3">
-                    <Link href={`/sacco-admin/staff/roles/${r.id}`} className="font-medium text-stone-900 hover:underline">{r.name}</Link>
+                    <Link href={`${STAFF_BASE}/roles/${r.id}`} className="font-medium text-stone-900 hover:underline">{r.name}</Link>
                     {r.description && <span className="block text-xs text-stone-500">{r.description}</span>}
                   </td>
                   <td className="min-w-[18rem] px-4 py-3 text-stone-600">
@@ -220,10 +220,11 @@ export default function StaffPage() {
         <div className="flex flex-wrap items-center gap-2">
           <PageActions
             items={[
-              { label: "Add staff", description: "Invite someone by email.", icon: UserPlus, href: "/sacco-admin/staff/new" },
-              { label: "Turn a member account into staff", description: "For staff who were added as members by mistake.", icon: Repeat, href: "/sacco-admin/staff/convert" },
+              { label: "Add staff", description: "Invite someone by email.", icon: UserPlus, href: `${STAFF_BASE}/new` },
+              { label: "Turn a member account into staff", description: "For staff who were added as members by mistake.", icon: Repeat, href: `${STAFF_BASE}/convert` },
+              { label: "Give onboarding access", description: "For Corban Technologies staff helping set up the SACCO, with an end date.", icon: LifeBuoy, href: `${STAFF_BASE}/new?onboarding=1` },
               null,
-              { label: "New role", description: "Choose what a role can see and change.", icon: ShieldCheck, href: "/sacco-admin/staff/roles/new" },
+              { label: "New role", description: "Choose what a role can see and change.", icon: ShieldCheck, href: `${STAFF_BASE}/roles/new` },
             ]}
           />
         </div>

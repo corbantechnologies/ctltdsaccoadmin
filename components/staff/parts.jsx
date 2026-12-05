@@ -73,3 +73,13 @@ export function errorText(error, fallback = "Something went wrong. Try again.") 
   const msg = Array.isArray(value) ? value[0] : String(value);
   return field === "non_field_errors" ? msg : `${field.replace(/_/g, " ")}: ${msg}`;
 }
+
+/** Where the Staff & Roles pages live in this portal. */
+export const STAFF_BASE = "/sacco-admin/staff";
+
+/** Every area at its highest level: for someone helping set the SACCO up. */
+export const ONBOARDING_ROLE = {
+  name: "Onboarding support",
+  description: "For Corban Technologies staff helping to set up the SACCO. Always give them an end date.",
+  permissions: AREAS.map((a) => (a.manage ? `${a.key}.manage` : `${a.key}.view`)),
+};
