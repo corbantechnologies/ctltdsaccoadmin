@@ -16,8 +16,8 @@ import { STAFF_BASE, errorText, inputClass, labelClass, permissionSummary } from
 
 /**
  * Give a member a staff role while they stay a member. Their savings, loans
- * and fees don't change. In the member portal they are still a member; in
- * the admin portal they see only what the role allows.
+ * and fees don't change. Like SACCO admins, they then use the admin portal
+ * only: their own records under "Me", staff work as the role allows.
  */
 export default function GrantAccess() {
   const router = useRouter();
@@ -102,8 +102,8 @@ export default function GrantAccess() {
                 <>
                   <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-stone-700">
                     <li>They stay a member. Their savings, loans and fees don&apos;t change.</li>
-                    <li>In the member portal they still see only their own records.</li>
-                    <li>In the admin portal they see only what the role allows. They sign in with the same member number and password.</li>
+                    <li>Like SACCO admins, they use the admin portal from now on. Signing in to the member portal sends them there.</li>
+                    <li>Their own savings and loans are under &quot;Me&quot;. Staff work is limited to what the role allows. Same member number and password.</li>
                     <li>You can take staff access away at any time, and they stay a member.</li>
                   </ul>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -151,7 +151,7 @@ export default function GrantAccess() {
           <p className="font-medium text-stone-800">Three kinds of account</p>
           <ul className="mt-2 space-y-2">
             <li><span className="font-medium text-stone-800">Member:</span> uses the member portal only.</li>
-            <li><span className="font-medium text-stone-800">Member and staff:</span> a member who also works for the SACCO. Member portal as a member, admin portal with a role. Use this page.</li>
+            <li><span className="font-medium text-stone-800">Member and staff:</span> a member who also works for the SACCO. Admin portal only: own records under &quot;Me&quot;, staff work by role. Use this page.</li>
             <li><span className="font-medium text-stone-800">Staff only:</span> works for the SACCO but doesn&apos;t save with it, such as an external auditor or a Corban onboarding helper. <Link href={`${STAFF_BASE}/new`} className="underline">Add staff</Link>.</li>
           </ul>
           <p className="mt-3">

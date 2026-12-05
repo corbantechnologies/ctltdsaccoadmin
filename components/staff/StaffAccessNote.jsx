@@ -28,8 +28,8 @@ export default function StaffAccessNote({ member, canManage = true }) {
           </p>
           {isHybrid ? (
             <p className="text-xs text-stone-600">
-              Also staff{member.staff_role_name ? <> as <span className="font-medium text-stone-800">{member.staff_role_name}</span></> : null}. In the member
-              portal they see only their own records; in the admin portal they see what the role allows.
+              Also staff{member.staff_role_name ? <> as <span className="font-medium text-stone-800">{member.staff_role_name}</span></> : null}. Like SACCO admins, they use the admin portal: their own records under &quot;Me&quot;, and staff work
+              as the role allows.
             </p>
           ) : member.is_sacco_admin ? (
             <p className="text-xs text-stone-600">SACCO admins already see and change everything in the admin portal.</p>

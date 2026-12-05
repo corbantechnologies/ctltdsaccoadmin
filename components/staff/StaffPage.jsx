@@ -258,7 +258,7 @@ function PermissionsTab() {
             <p className="font-medium text-stone-900">Kinds of account</p>
             <ul className="mt-2 space-y-1.5">
               <li><span className="font-medium">Member:</span> member portal only.</li>
-              <li><span className="font-medium">Member and staff:</span> a member who also works for the SACCO. In the member portal they see only their own records. In the admin portal they see what their role allows.</li>
+              <li><span className="font-medium">Member and staff:</span> a member who also works for the SACCO. Like SACCO admins, they use the admin portal only: their own savings and loans under &quot;Me&quot;, and staff work as their role allows.</li>
               <li><span className="font-medium">Staff only:</span> not a member, such as an external auditor or a Corban onboarding helper. Admin portal only.</li>
               <li><span className="font-medium">SACCO admin:</span> sees and changes everything in the admin portal.</li>
             </ul>

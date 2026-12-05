@@ -34,7 +34,28 @@ function handleExpiredSession(error) {
   return Promise.reject(error);
 }
 
+// A member who is also staff ("hybrid") uses this portal for everything. On
+// their own "Me" pages (/sacco-admin/personal) the API must treat them as a
+// member, so they see their own savings and loans whatever their staff role.
+let memberViewOnPersonalPages = false;
+
+export function setMemberViewOnPersonalPages(on) {
+  memberViewOnPersonalPages = !!on;
+}
+
+function addMemberPortal(config) {
+  if (
+    memberViewOnPersonalPages &&
+    typeof window !== "undefined" &&
+    window.location.pathname.startsWith("/sacco-admin/personal")
+  ) {
+    config.params = { ...(config.params || {}), portal: "member" };
+  }
+  return config;
+}
+
 function withSessionHandling(instance) {
+  instance.interceptors.request.use(addMemberPortal);
   instance.interceptors.response.use((response) => response, handleExpiredSession);
   return instance;
 }
