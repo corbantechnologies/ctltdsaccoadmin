@@ -15,6 +15,7 @@ import { addMember } from "@/services/members";
 import { Field, Form, Formik } from "formik";
 import { useRouter, usePathname } from "next/navigation";
 import React, { useState } from "react";
+import Link from "next/link";
 import toast from "react-hot-toast";
 import DynamicAttributeFields from "@/components/members/DynamicAttributeFields";
 import { Copy, Check, CheckCircle } from "lucide-react";
@@ -100,6 +101,10 @@ function CreateMember({ closeModal, openModal }) {
           <DialogTitle className="text-2xl font-semibold ">
             Create New Member
           </DialogTitle>
+          <p className="text-xs text-stone-500">
+            Staff who don&apos;t save with the SACCO (an external auditor, a Corban onboarding helper) aren&apos;t members: add them on{" "}
+            <Link href="/sacco-admin/staff" className="underline" onClick={closeModal}>Staff &amp; roles</Link>. A member who also works for the SACCO is added here, then given staff access from their page.
+          </p>
         </DialogHeader>
 
         <Formik

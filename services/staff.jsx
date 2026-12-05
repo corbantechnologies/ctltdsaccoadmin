@@ -23,3 +23,9 @@ export const deleteRole = async (id, token) => (await apiActions.delete(`${BASE}
 
 export const getStaffActivity = async (params, token) =>
   (await apiActions.get("/api/v1/auditlogs/", { ...token, params: { staff_only: true, page_size: 200, ...params } })).data;
+
+// A member who is also staff ("hybrid"): they keep their member account.
+export const previewGrant = async (memberNo, token) =>
+  (await apiActions.get(`${BASE}/grant/`, { ...token, params: { member_no: memberNo } })).data;
+export const grantStaffAccess = async (values, token) => (await apiActions.post(`${BASE}/grant/`, values, token)).data;
+export const removeStaffAccess = async (id, token) => (await apiActions.post(`${BASE}/${id}/remove-access/`, {}, token)).data;

@@ -50,7 +50,11 @@ function LoginForm() {
         if (session?.user?.is_superuser === true || session?.user?.is_staff === true) {
           toast?.error("Superuser account. Redirecting to Superuser Portal...");
           redirectExternal(process.env.NEXT_PUBLIC_SUPERUSER_URL, "/login");
-        } else if (session?.user?.is_sacco_admin === true || session?.user?.user_type === "staff") {
+        } else if (session?.user?.user_type === "hybrid" && session?.user?.staff_access_problem) {
+          // A member whose staff access has ended can still use the member portal.
+          toast?.error(`${session.user.staff_access_problem} Redirecting to the Member Portal...`);
+          redirectExternal(process.env.NEXT_PUBLIC_MEMBER_URL, "/login");
+        } else if (session?.user?.is_sacco_admin === true || ["staff", "hybrid"].includes(session?.user?.user_type)) {
           toast?.success("Login successful! Redirecting...");
           router.push("/sacco-admin/dashboard");
         } else {

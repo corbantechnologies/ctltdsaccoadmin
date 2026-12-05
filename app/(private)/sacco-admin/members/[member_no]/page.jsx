@@ -51,6 +51,8 @@ import CreateFeePayment from "@/forms/feepayments/CreateFeePayment";
 import ReversePaymentModal from "@/forms/loans/ReversePaymentModal";
 import { Receipt } from "lucide-react";
 import UpdateMemberRole from "@/forms/members/UpdateMemberRole";
+import StaffAccessNote from "@/components/staff/StaffAccessNote";
+import { useAccess } from "@/lib/access";
 import UpdateMemberDetails from "@/forms/members/UpdateMemberDetails";
 import UpdateMemberLogin from "@/forms/members/UpdateMemberLogin";
 import { useFetchLoanProducts } from "@/hooks/loanproducts/actions";
@@ -125,6 +127,7 @@ function MemberDetail() {
   const [loanModal, setLoanModal] = useState(false);
   const [feePaymentModal, setFeePaymentModal] = useState(false);
   const [roleModal, setRoleModal] = useState(false);
+  const access = useAccess();
   const [detailsModal, setDetailsModal] = useState(false);
   const [loginModal, setLoginModal] = useState(false);
   const [isReverseModalOpen, setIsReverseModalOpen] = useState(false);
@@ -282,9 +285,6 @@ function MemberDetail() {
   if (member?.is_member) activeRoles.push("Member");
   if (member?.is_superuser) activeRoles.push("Superuser");
   if (member?.is_sacco_admin) activeRoles.push("SACCO Admin");
-  if (member?.is_sacco_staff) activeRoles.push("SACCO Staff");
-  if (member?.is_treasurer) activeRoles.push("Treasurer");
-  if (member?.is_bookkeeper) activeRoles.push("Bookkeeper");
 
   if (isLoadingMember) {
     return (
@@ -970,6 +970,7 @@ function MemberDetail() {
                     />
                   </div>
                 )}
+                <StaffAccessNote member={member} canManage={!access.isStaff} />
               </CardContent>
             </Card>
 
