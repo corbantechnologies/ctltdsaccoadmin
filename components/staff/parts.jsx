@@ -83,3 +83,56 @@ export const ONBOARDING_ROLE = {
   description: "For Corban Technologies staff helping to set up the SACCO. Always give them an end date.",
   permissions: AREAS.map((a) => (a.manage ? `${a.key}.manage` : `${a.key}.view`)),
 };
+
+/**
+ * The full list of what each permission allows, for the Permissions tab and
+ * the role editor. Mirrors the API's checks in accounts/staff.py.
+ */
+export const PERMISSION_GUIDE = {
+  members: {
+    view: ["Members list and member profiles", "Next of kin", "Member summaries and statements"],
+    manage: ["Add members, one by one or by CSV", "Edit member details", "Reset passwords and send activation links", "Add and edit next of kin"],
+  },
+  savings: {
+    view: ["Savings accounts and balances", "Deposits and withdrawals", "Savings types"],
+    manage: ["Record deposits, one by one or by CSV", "Approve or reject withdrawals", "Create and edit savings types"],
+  },
+  fees: {
+    view: ["Fee accounts and balances", "Fee payments", "Fee types"],
+    manage: ["Record fee payments, one by one or by CSV", "Create and edit fee types"],
+  },
+  loans: {
+    view: ["Loans, schedules and balances", "Loan applications and guarantors", "Repayments, penalties and top-ups", "Loan products"],
+    manage: ["Approve or reject loan applications", "Disburse loans", "Record repayments, penalties and processing fees", "Top up loans", "Onboard existing loans", "Create and edit loan products"],
+  },
+  accounting: {
+    view: ["GL accounts and journals", "Transactions and upload history", "Payment accounts (bank, M-Pesa, cash)"],
+    manage: ["Post journals and reversals", "Month-end, periods and dividends", "Create and edit GL accounts and payment accounts"],
+  },
+  reports: {
+    view: ["Financial reports and statements", "Exports to PDF and Excel"],
+    manage: [],
+  },
+  support: {
+    view: ["Read support tickets"],
+    manage: ["Reply to, assign and close tickets"],
+  },
+  audit: {
+    view: ["The activity log: who did what, and when"],
+    manage: [],
+  },
+};
+
+/** What staff can never do, whatever their role. */
+export const NEVER_FOR_STAFF = [
+  "Change SACCO settings, branding or switches",
+  "Change member registration fields",
+  "Add, change or remove staff and roles",
+  "Make anyone a SACCO admin",
+  "Open or change SACCO admin and other staff accounts",
+  "Use the superuser portal",
+];
+
+export function userTypeLabel(type) {
+  return type === "hybrid" ? "Member and staff" : type === "staff" ? "Staff only" : "Member";
+}

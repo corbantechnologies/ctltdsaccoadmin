@@ -73,8 +73,8 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
                   <Label htmlFor="is_sacco_admin" className="font-medium cursor-pointer">SACCO Admin</Label>
                 </div>
                 <p className="rounded-md bg-stone-50 px-3 py-2 text-xs text-stone-600">
-                  Need a bookkeeper, auditor or Corban onboarding helper? They are staff, not members. Add them under{" "}
-                  <Link href="/sacco-admin/staff" className="underline" onClick={onClose}>Staff &amp; roles</Link>.
+                  Staff access (bookkeeper, auditor and other roles) isn&apos;t set here. Use &quot;Give staff access&quot; on this member&apos;s page, or{" "}
+                  <Link href="/sacco-admin/staff" className="underline" onClick={onClose}>Staff &amp; roles</Link>. A member can be staff too.
                 </p>
               </div>
 

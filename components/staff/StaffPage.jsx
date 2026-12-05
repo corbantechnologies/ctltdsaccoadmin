@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Plus, Search, ShieldCheck, UserCog, UserPlus, Repeat, LifeBuoy } from "lucide-react";
+import { Plus, Search, ShieldCheck, UserCog, UserPlus, Repeat, LifeBuoy, UserCheck, Ban, Eye, Pencil } from "lucide-react";
 
 import PageActions from "@/components/general/PageActions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useFetchRoles, useFetchStaff, useFetchStaffActivity } from "@/hooks/staff/actions";
-import { STAFF_BASE, StaffStatusBadge, formatDate, formatDateTime, inputClass, permissionSummary } from "./parts";
+import { AREAS, NEVER_FOR_STAFF, PERMISSION_GUIDE, STAFF_BASE, StaffStatusBadge, userTypeLabel, formatDate, formatDateTime, inputClass, permissionSummary } from "./parts";
 
 const TABLE =
   "w-full text-left text-sm [&_td:not(:first-child)]:border-l [&_td]:border-stone-100 [&_th:not(:first-child)]:border-l [&_th]:border-stone-200";
@@ -58,7 +58,7 @@ function StaffTab() {
       </div>
       {isLoading ? <Loading /> : isError ? <Failed /> : rows.length === 0 ? (
         <Empty icon={UserCog} title={staff.length ? "No one matches" : "No staff yet"}
-          body={staff.length ? "Try another search." : "Add bookkeepers, auditors and other staff who aren't members. They sign in here and see only what their role allows."}
+          body={staff.length ? "Try another search." : "Give a member staff access, or add staff who aren't members, such as an external auditor. They sign in to the admin portal and see only what their role allows."}
           action={!staff.length && (
             <Link href={`${STAFF_BASE}/new`} className="inline-flex items-center gap-1.5 rounded-md bg-stone-900 px-3 py-2 text-sm font-medium text-white hover:bg-stone-800">
               <Plus className="h-4 w-4" /> Add staff
@@ -71,6 +71,7 @@ function StaffTab() {
               <tr>
                 <th className={TH}>Name</th>
                 <th className={TH}>Login ID</th>
+                <th className={TH}>Account</th>
                 <th className={TH}>Role</th>
                 <th className={TH}>Status</th>
                 <th className={TH}>Access until</th>
@@ -85,6 +86,9 @@ function StaffTab() {
                     <span className="block text-xs text-stone-500">{[s.job_title, s.email].filter(Boolean).join(" · ")}</span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-stone-700">{s.member_no}</td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <span className={`rounded-full px-2 py-0.5 text-xs ${s.user_type === "hybrid" ? "bg-sky-50 text-sky-700" : "bg-stone-100 text-stone-700"}`}>{userTypeLabel(s.user_type)}</span>
+                  </td>
                   <td className="whitespace-nowrap px-4 py-3 text-stone-700">{s.staff_role_name || "–"}</td>
                   <td className="whitespace-nowrap px-4 py-3"><StaffStatusBadge status={s.status} /></td>
                   <td className="whitespace-nowrap px-4 py-3 text-stone-600">{s.staff_access_expires_on ? formatDate(s.staff_access_expires_on) : <span className="text-stone-400">No end date</span>}</td>
@@ -199,7 +203,74 @@ function ActivityTab() {
   );
 }
 
-const TABS = ["staff", "roles", "activity"];
+function PermissionsTab() {
+  return (
+    <div className="space-y-4">
+      <Card>
+        <div className="border-b border-stone-200 px-4 py-3">
+          <p className="text-sm font-medium text-stone-900">What each permission allows</p>
+          <p className="mt-0.5 text-xs text-stone-500">
+            A role gives each area one of three levels: no access, view, or view and change. &quot;View and change&quot; includes everything under view.
+            SACCO admins can do all of this.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className={TABLE}>
+            <thead className={THEAD}>
+              <tr>
+                <th className={TH}>Area</th>
+                <th className={TH}><span className="inline-flex items-center gap-1"><Eye className="h-3.5 w-3.5" /> View lets them see</span></th>
+                <th className={TH}><span className="inline-flex items-center gap-1"><Pencil className="h-3.5 w-3.5" /> View and change also lets them</span></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100 align-top">
+              {AREAS.map((a) => {
+                const g = PERMISSION_GUIDE[a.key] || { view: [a.view], manage: a.manage ? [a.manage] : [] };
+                return (
+                  <tr key={a.key}>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium text-stone-900">{a.label}</td>
+                    <td className="min-w-[16rem] px-4 py-3 text-stone-700">
+                      <ul className="list-disc space-y-0.5 pl-4">{g.view.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </td>
+                    <td className="min-w-[16rem] px-4 py-3 text-stone-700">
+                      {g.manage.length ? (
+                        <ul className="list-disc space-y-0.5 pl-4">{g.manage.map((x) => <li key={x}>{x}</li>)}</ul>
+                      ) : (
+                        <span className="text-stone-400">View only</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <div className="px-4 py-3">
+            <p className="flex items-center gap-1.5 text-sm font-medium text-stone-900"><Ban className="h-4 w-4 text-red-500" /> Staff can never</p>
+            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-stone-700">{NEVER_FOR_STAFF.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+        </Card>
+        <Card>
+          <div className="px-4 py-3 text-sm text-stone-700">
+            <p className="font-medium text-stone-900">Kinds of account</p>
+            <ul className="mt-2 space-y-1.5">
+              <li><span className="font-medium">Member:</span> member portal only.</li>
+              <li><span className="font-medium">Member and staff:</span> a member who also works for the SACCO. In the member portal they see only their own records. In the admin portal they see what their role allows.</li>
+              <li><span className="font-medium">Staff only:</span> not a member, such as an external auditor or a Corban onboarding helper. Admin portal only.</li>
+              <li><span className="font-medium">SACCO admin:</span> sees and changes everything in the admin portal.</li>
+            </ul>
+            <p className="mt-2 text-xs text-stone-500">Everything staff open or change is recorded on the Activity tab.</p>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+const TABS = ["staff", "roles", "permissions", "activity"];
 
 export default function StaffPage() {
   const router = useRouter();
@@ -214,15 +285,17 @@ export default function StaffPage() {
         <div className="min-w-0">
           <h1 className="text-xl font-semibold text-stone-900">Staff & roles</h1>
           <p className="mt-1 max-w-2xl text-sm text-stone-600">
-            People who work for the SACCO but aren&apos;t members, such as bookkeepers and auditors. They sign in to this portal and see only what their role allows.
+            People who work for the SACCO, such as bookkeepers and auditors. They can be members too, or staff only. In this portal they see only what their role allows.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <PageActions
             items={[
-              { label: "Add staff", description: "Invite someone by email.", icon: UserPlus, href: `${STAFF_BASE}/new` },
-              { label: "Turn a member account into staff", description: "For staff who were added as members by mistake.", icon: Repeat, href: `${STAFF_BASE}/convert` },
+              { label: "Give a member staff access", description: "They stay a member, and get a role in the admin portal.", icon: UserCheck, href: `${STAFF_BASE}/grant` },
+              { label: "Add staff (not a member)", description: "Invite someone by email, such as an external auditor.", icon: UserPlus, href: `${STAFF_BASE}/new` },
               { label: "Give onboarding access", description: "For Corban Technologies staff helping set up the SACCO, with an end date.", icon: LifeBuoy, href: `${STAFF_BASE}/new?onboarding=1` },
+              null,
+              { label: "Turn a member account into staff only", description: "For staff added as members by mistake. They stop being a member.", icon: Repeat, href: `${STAFF_BASE}/convert` },
               null,
               { label: "New role", description: "Choose what a role can see and change.", icon: ShieldCheck, href: `${STAFF_BASE}/roles/new` },
             ]}
@@ -234,10 +307,12 @@ export default function StaffPage() {
         <TabsList className="w-fit">
           <TabsTrigger value="staff">Staff</TabsTrigger>
           <TabsTrigger value="roles">Roles</TabsTrigger>
+          <TabsTrigger value="permissions">Permissions</TabsTrigger>
           <TabsTrigger value="activity">Activity</TabsTrigger>
         </TabsList>
         <TabsContent value="staff"><StaffTab /></TabsContent>
         <TabsContent value="roles"><RolesTab /></TabsContent>
+        <TabsContent value="permissions"><PermissionsTab /></TabsContent>
         <TabsContent value="activity">{tab === "activity" && <ActivityTab />}</TabsContent>
       </Tabs>
     </div>

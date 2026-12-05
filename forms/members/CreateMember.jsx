@@ -102,8 +102,8 @@ function CreateMember({ closeModal, openModal }) {
             Create New Member
           </DialogTitle>
           <p className="text-xs text-stone-500">
-            Adding a bookkeeper, auditor or Corban onboarding helper? Don&apos;t add them as a member. Use{" "}
-            <Link href="/sacco-admin/staff" className="underline" onClick={closeModal}>Staff &amp; roles</Link> instead.
+            Staff who don&apos;t save with the SACCO (an external auditor, a Corban onboarding helper) aren&apos;t members: add them on{" "}
+            <Link href="/sacco-admin/staff" className="underline" onClick={closeModal}>Staff &amp; roles</Link>. A member who also works for the SACCO is added here, then given staff access from their page.
           </p>
         </DialogHeader>
 

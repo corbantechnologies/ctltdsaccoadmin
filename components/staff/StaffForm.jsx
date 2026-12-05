@@ -11,8 +11,8 @@ import SubPage from "@/components/general/SubPage";
 import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchRoles, useFetchStaffUser } from "@/hooks/staff/actions";
-import { createRole, createStaff, resendStaffInvite, updateStaff } from "@/services/staff";
-import { ONBOARDING_ROLE, STAFF_BASE, StaffStatusBadge, errorText, formatDateTime, inputClass, labelClass, permissionSummary } from "./parts";
+import { createRole, createStaff, removeStaffAccess, resendStaffInvite, updateStaff } from "@/services/staff";
+import { ONBOARDING_ROLE, STAFF_BASE, userTypeLabel, StaffStatusBadge, errorText, formatDateTime, inputClass, labelClass, permissionSummary } from "./parts";
 
 // Placeholder value in the role list when the onboarding role doesn't exist yet.
 const NEW_ONBOARDING_ROLE = "__onboarding__";
@@ -117,6 +117,21 @@ export default function StaffForm({ id }) {
     }
   };
 
+  const removeAccess = async () => {
+    setSaving(true);
+    try {
+      const r = await removeStaffAccess(id, token);
+      toast.success(r.detail || "Staff access removed.");
+      queryClient.invalidateQueries({ queryKey: ["staff"] });
+      queryClient.invalidateQueries({ queryKey: ["staff-roles"] });
+      queryClient.invalidateQueries({ queryKey: ["members"] });
+      router.push(STAFF_BASE);
+    } catch (err) {
+      toast.error(errorText(err));
+      setSaving(false);
+    }
+  };
+
   const resend = async () => {
     try {
       const r = await resendStaffInvite(id, token);
@@ -147,7 +162,7 @@ export default function StaffForm({ id }) {
               <Field label="Email" hint="The invite and password resets go here."><input required type="email" value={values.email} onChange={set("email")} className={inputClass} /></Field>
               <Field label="Phone (optional)"><input value={values.phone} onChange={set("phone")} className={inputClass} /></Field>
               <Field label="Job title (optional)" hint="For example: External auditor, Bookkeeper."><input value={values.job_title} onChange={set("job_title")} className={inputClass} /></Field>
-              <Field label="Login ID" hint={editing ? "What they type to sign in." : "Leave empty to make one, such as STF26123."}>
+              <Field label="Login ID" hint={editing ? (existing?.user_type === "hybrid" ? "Their member number. They use it for both portals." : "What they type to sign in.") : "Leave empty to make one, such as STF26123."}>
                 <input value={values.member_no} onChange={set("member_no")} placeholder={editing ? "" : "Made for you"} className={`${inputClass} font-mono`} required={editing} />
               </Field>
             </div>
@@ -188,6 +203,7 @@ export default function StaffForm({ id }) {
             <div className="rounded-lg border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
               <p className="mb-3 text-sm font-medium text-stone-900">Status</p>
               <dl className="space-y-2 text-sm">
+                <div className="flex justify-between gap-3"><dt className="text-stone-500">Account</dt><dd className="text-stone-900">{userTypeLabel(existing.user_type)}</dd></div>
                 <div className="flex justify-between gap-3"><dt className="text-stone-500">Status</dt><dd><StaffStatusBadge status={existing.status} /></dd></div>
                 <div className="flex justify-between gap-3"><dt className="text-stone-500">Last sign-in</dt><dd className="text-stone-900">{existing.last_login ? formatDateTime(existing.last_login) : "Never"}</dd></div>
                 <div className="flex justify-between gap-3"><dt className="text-stone-500">Added</dt><dd className="text-stone-900">{formatDateTime(existing.created_at)}</dd></div>
@@ -196,11 +212,21 @@ export default function StaffForm({ id }) {
                 {existing.status === "invited" && (
                   <Button type="button" variant="outline" className="bg-white" onClick={resend}><Mail className="h-4 w-4" /> Send invite again</Button>
                 )}
-                <Button type="button" variant="outline" className={existing.is_active ? "bg-white text-red-600 hover:bg-red-50" : "bg-white"} onClick={toggleActive} disabled={saving}>
-                  {existing.is_active ? "Switch off access" : "Switch access back on"}
-                </Button>
+                {existing.user_type === "hybrid" ? (
+                  <Button type="button" variant="outline" className="bg-white text-red-600 hover:bg-red-50" onClick={removeAccess} disabled={saving}>
+                    Remove staff access
+                  </Button>
+                ) : (
+                  <Button type="button" variant="outline" className={existing.is_active ? "bg-white text-red-600 hover:bg-red-50" : "bg-white"} onClick={toggleActive} disabled={saving}>
+                    {existing.is_active ? "Switch off access" : "Switch access back on"}
+                  </Button>
+                )}
               </div>
-              <p className="mt-3 text-xs text-stone-500">Switching off signs them out at once. Their history stays in the activity log.</p>
+              <p className="mt-3 text-xs text-stone-500">
+                {existing.user_type === "hybrid"
+                  ? "They are also a member. Removing staff access signs them out of this portal; their member account, savings and loans stay as they are."
+                  : "Switching off signs them out at once. Their history stays in the activity log."}
+              </p>
             </div>
             <Link href={`${STAFF_BASE}?tab=activity`} className="block text-sm text-stone-600 hover:underline">See staff activity</Link>
           </div>
