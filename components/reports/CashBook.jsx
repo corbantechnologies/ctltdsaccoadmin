@@ -22,7 +22,11 @@ export default function CashBook() {
     if (isLoading) return <MemberLoadingSpinner />;
     if (error || !data) return <div className="p-12 text-center text-muted-foreground">Unable to load Cash Book</div>;
 
-    const { accounts, total_cash, as_of, note } = data; 
+    const { accounts, total_cash, as_of, note } = data;
+    // Older APIs only send the note; pull the codes out of it.
+    const cashCodes = data.cash_codes
+        || (note?.match(/\d{4,}/g) || []).map((code) => ({ code, name: null, set_up: accounts.some((a) => a.code === code) }));
+    const missing = cashCodes.filter((c) => !c.set_up).length;
 
     return (
         <Card>
@@ -44,6 +48,35 @@ export default function CashBook() {
                 </div>
             </CardHeader>
             <CardContent>
+                {cashCodes.length > 0 && (
+                    <div className="mb-5 rounded-lg border border-stone-200 bg-stone-50 p-4">
+                        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                            <div>
+                                <h3 className="text-sm font-semibold text-stone-900">Cash and bank GL codes</h3>
+                                <p className="text-xs text-stone-500">
+                                    Only these codes count as cash. Use them for cash and bank accounts when onboarding.
+                                </p>
+                            </div>
+                            <span className="text-xs text-stone-600">
+                                {cashCodes.length - missing} of {cashCodes.length} set up
+                            </span>
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                            {cashCodes.map((c) => (
+                                <div
+                                    key={c.code}
+                                    className={`rounded-md border px-3 py-2 ${c.set_up ? "border-stone-200 bg-white" : "border-dashed border-amber-300 bg-amber-50"}`}
+                                >
+                                    <p className="font-mono text-base font-semibold tracking-wide text-stone-900 sm:text-lg">{c.code}</p>
+                                    <p className={`truncate text-xs ${c.set_up ? "text-stone-600" : "text-amber-700"}`}>
+                                        {c.set_up ? (c.name || "Set up") : "Not set up yet"}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
                 <div className="text-right mb-4">
                     <p className="text-sm text-muted-foreground">Total Cash & Bank</p>
                     <p className="text-lg sm:text-xl xl:text-2xl font-semibold text-primary break-words">{formatCurrency(total_cash)}</p>
@@ -62,7 +95,7 @@ export default function CashBook() {
                         {accounts.map((acc) => (
                             <TableRow key={acc.id}>
                                 <TableCell>{acc.name}</TableCell>
-                                <TableCell className="font-mono">{acc.code}</TableCell>
+                                <TableCell className="font-mono font-semibold text-stone-900">{acc.code}</TableCell>
                                 <TableCell>{acc.category}</TableCell>
                                 <TableCell className="text-right font-medium">{formatCurrency(Math.abs(acc.balance))}</TableCell>
                             </TableRow>
@@ -70,7 +103,9 @@ export default function CashBook() {
                     </TableBody>
                 </Table>
 
-                {note && <p className="text-xs text-muted-foreground mt-4 italic">{note}</p>}
+                {accounts.length === 0 && (
+                    <p className="mt-4 text-sm text-stone-500">No GL account uses a cash code yet. Create one under Accounting with one of the codes above.</p>
+                )}
             </CardContent>
         </Card>
     );
