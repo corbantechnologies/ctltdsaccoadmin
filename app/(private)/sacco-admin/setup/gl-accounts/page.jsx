@@ -29,6 +29,7 @@ import CreateGLAccountModal from "@/forms/glaccounts/CreateGLAccount";
 import UpdateGLAccountModal from "@/forms/glaccounts/UpdateGLAccount";
 import BulkGLAccountCreate from "@/forms/glaccounts/BulkGLAccountCreate";
 import BulkGLAccountUploadCreate from "@/forms/glaccounts/BulkGLAccountUploadCreate";
+import CashCodesPanel, { useCashCodes } from "@/components/glaccounts/CashCodesPanel";
 
 const TableSkeleton = ({ rows = 5, cols = 6 }) => {
     return (
@@ -56,6 +57,8 @@ export default function GLAccountsSetupPage() {
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [selectedAccount, setSelectedAccount] = useState(null);
+    const [newCode, setNewCode] = useState("");
+    const cashCodes = new Set(useCashCodes().map((c) => c.code));
 
     return (
         <div className="w-full space-y-6">
@@ -81,13 +84,19 @@ export default function GLAccountsSetupPage() {
                 </div>
                 <div className="flex gap-2">
                     <Button variant="outline"
-                        onClick={() => setIsCreateModalOpen(true)}
+                        onClick={() => { setNewCode(""); setIsCreateModalOpen(true); }}
                         className="text-xs"
                     >
                         <Plus className="w-4 h-4 mr-1" /> Add Single Account
                     </Button>
                 </div>
             </div>
+
+            <CashCodesPanel
+                glaccounts={glaccounts || []}
+                onAdd={(code) => { setNewCode(code); setIsCreateModalOpen(true); }}
+                onEdit={(acc) => { setSelectedAccount(acc); setIsUpdateModalOpen(true); }}
+            />
 
             {/* Main Content Tabs */}
             <Tabs defaultValue="list" className="w-full">
@@ -146,7 +155,12 @@ export default function GLAccountsSetupPage() {
                                             glaccounts.map((acc) => (
                                                 <TableRow key={acc.reference} className="hover:bg-stone-50 transition-colors group">
                                                     <TableCell className="font-medium">{acc.name}</TableCell>
-                                                    <TableCell className="font-mono text-stone-600">{acc.code}</TableCell>
+                                                    <TableCell className="font-mono text-stone-600">
+                                                        {acc.code}
+                                                        {cashCodes.has(String(acc.code)) && (
+                                                            <span className="ml-2 rounded-full bg-emerald-50 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-emerald-700">Cash</span>
+                                                        )}
+                                                    </TableCell>
                                                     <TableCell className="">
                                                         <span className={`px-2 py-1 rounded text-[10px] font-semibold uppercase tracking-wider ${acc.category === "ASSET" ? "bg-blue-50 text-blue-700" :
                                                             acc.category === "LIABILITY" ? "bg-amber-50 text-amber-700" :
@@ -214,6 +228,8 @@ export default function GLAccountsSetupPage() {
 
             {/* Existing Modals */}
             <CreateGLAccountModal
+                key={newCode || "new"}
+                initialCode={newCode}
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
                 refetchGLAccounts={refetch}
