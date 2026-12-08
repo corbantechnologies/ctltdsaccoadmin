@@ -55,6 +55,7 @@ export default function MigrationHub() {
             description: "Bringing your member register into the system.",
             icon: Users,
             steps: [
+                { title: "Turn on Setup Mode", icon: ShieldCheck, href: "/sacco-admin/setup-mode", desc: "Pause automatic member emails while you enter existing records. Choose who gets activation links when you close it." },
                 { title: "Member Import", icon: Users, href: "/sacco-admin/members", desc: "Invite single members, use the 15-member bulk form, or upload a CSV." },
             ]
         },

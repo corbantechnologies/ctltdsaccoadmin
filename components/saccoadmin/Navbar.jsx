@@ -45,6 +45,7 @@ import {
   X as XIcon,
 } from "lucide-react";
 import SupportCount from "@/components/support/SupportCount";
+import SetupModeBanner from "@/components/setupmode/SetupModeBanner";
 import { canOpen, useAccess } from "@/lib/access";
 
 // ─── Sidebar state (hidden on wide screens, remembered in this browser) ───────
@@ -128,6 +129,7 @@ const getSections = () => [
       { label: "SACCO Profile & Settings", href: "/sacco-admin/sacco-profile", icon: Building2 },
       { label: "Staff & Roles", href: "/sacco-admin/staff", icon: UserCog },
       { label: "Onboarding", href: "/sacco-admin/onboarding", icon: UserPlus, exact: true },
+      { label: "Setup Mode", href: "/sacco-admin/setup-mode", icon: Wrench },
       { label: "Platform Setup", href: "/sacco-admin/setup", icon: Wrench, exact: true },
     ],
   },
@@ -329,6 +331,7 @@ export default function SaccoAdminNavbar({ children }) {
           </div>
         )}
         <main className="min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 print:p-0">
+          <SetupModeBanner href="/sacco-admin/setup-mode" />
           <PageGuard>{children}</PageGuard>
         </main>
       </div>
