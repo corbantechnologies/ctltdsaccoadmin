@@ -14,6 +14,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import { useLoansAwaitingGL } from "@/hooks/setupmode/actions";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -357,10 +358,43 @@ function PostToGL({ token, refreshKey }) {
   );
 }
 
+// After loans are onboarded: how many aren't in the GL yet, and the step
+// that puts them there. Method 1 loans reach the GL when disbursed; methods
+// 2 and 3 through the loan opening balance (tab 4). Nothing posts on its own.
+function GLPrompt({ refreshKey, onPostOpening }) {
+  const { data } = useLoansAwaitingGL(refreshKey);
+  if (!data?.count) return null;
+  const kes = (v) => `KES ${Number(v).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const opening = data.opening_balance || {};
+  const disburse = data.disbursement || {};
+  return (
+    <div className="space-y-2 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <p className="flex items-center gap-2 font-medium">
+        <AlertTriangle className="h-4 w-4 shrink-0" />
+        {data.count} onboarded {data.count === 1 ? "loan is" : "loans are"} not in the GL yet ({kes(data.total)} principal).
+      </p>
+      {opening.count > 0 && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-6">
+          <span>{opening.count} paid-to-date or balance-forward {opening.count === 1 ? "loan needs" : "loans need"} the loan opening balance ({kes(opening.total)}).</span>
+          <button type="button" onClick={onPostOpening} className="font-medium underline underline-offset-2 hover:text-amber-950">Post the opening balance</button>
+        </div>
+      )}
+      {disburse.count > 0 && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-6">
+          <span>{disburse.count} full-history {disburse.count === 1 ? "loan hasn't" : "loans haven't"} been disbursed ({kes(disburse.total)}).</span>
+          <Link href="/sacco-admin/loan-applications" className="font-medium underline underline-offset-2 hover:text-amber-950">Disburse in Loan Applications</Link>
+        </div>
+      )}
+      <p className="pl-6 text-xs text-amber-800">Check the total against the SACCO&apos;s own trial balance first. Nothing is posted until you confirm.</p>
+    </div>
+  );
+}
+
 export default function OnboardExistingLoans() {
   const token = useAxiosAuth();
   const [refreshKey, setRefreshKey] = useState(0);
   const bump = () => setRefreshKey((k) => k + 1);
+  const [tab, setTab] = useState("paid");
 
   return (
     <div className="w-full space-y-6">
@@ -396,7 +430,9 @@ export default function OnboardExistingLoans() {
         </CardContent>
       </Card>
 
-      <Tabs defaultValue="paid" className="w-full">
+      <GLPrompt refreshKey={refreshKey} onPostOpening={() => setTab("gl")} />
+
+      <Tabs value={tab} onValueChange={setTab} className="w-full">
         <TabsList className="mb-4">
           <TabsTrigger value="history">1. Full history</TabsTrigger>
           <TabsTrigger value="paid">2. Paid to date</TabsTrigger>

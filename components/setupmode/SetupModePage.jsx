@@ -9,7 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useSetupMode, useSetupSessionMembers, useSetupSessions } from "@/hooks/setupmode/actions";
-import { closeSetupMode, sendActivationLinks, startSetupMode, updateSetupMode } from "@/services/setupmode";
+import { sendActivationLinks, startSetupMode, updateSetupMode } from "@/services/setupmode";
+import ClosingChecklist from "./ClosingChecklist";
+import SessionReport from "./SessionReport";
 
 const TABLE =
   "w-full text-left text-sm [&_td:not(:first-child)]:border-l [&_td]:border-stone-100 [&_th:not(:first-child)]:border-l [&_th]:border-stone-200";
@@ -132,12 +134,10 @@ function StartForm({ canStart }) {
   );
 }
 
-function OpenSession({ session, canClose, onClosed }) {
+function OpenSession({ session, canClose, adminBase, onClosed }) {
   const token = useAxiosAuth();
   const qc = useQueryClient();
-  const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
-  const [confirming, setConfirming] = useState(false);
 
   const setPause = async (key, value) => {
     setBusy(true);
@@ -151,71 +151,39 @@ function OpenSession({ session, canClose, onClosed }) {
     }
   };
 
-  const close = async () => {
-    setBusy(true);
-    try {
-      const closed = await closeSetupMode({ note: note.trim() }, token);
-      toast.success("Setup mode is off. Member emails send again.");
-      qc.invalidateQueries({ queryKey: ["setup-mode"] });
-      onClosed(closed);
-    } catch (err) {
-      toast.error(errorText(err));
-      setBusy(false);
-    }
-  };
-
   return (
-    <Card title="Setup mode is on" icon={Wrench} action={<Badge variant="warning">On</Badge>}>
-      <div className="grid gap-5 p-4 lg:grid-cols-2">
-        <div className="space-y-4">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-            <div className="col-span-2">
-              <dt className="text-xs text-stone-500">Entering</dt>
-              <dd className="font-medium text-stone-900">{session.purpose}</dd>
+    <>
+      <Card title="Setup mode is on" icon={Wrench} action={<Badge variant="warning">On</Badge>}>
+        <div className="grid gap-5 p-4 lg:grid-cols-2">
+          <div className="space-y-4">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+              <div className="col-span-2">
+                <dt className="text-xs text-stone-500">Entering</dt>
+                <dd className="font-medium text-stone-900">{session.purpose}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-stone-500">Started</dt>
+                <dd className="text-stone-800">{when(session.opened_at)}</dd>
+                <dd className="text-xs text-stone-500">{session.opened_by?.name}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-stone-500">So far</dt>
+                <dd className="text-stone-800">{session.members_added} members added</dd>
+                <dd className="text-xs text-stone-500">{session.skipped_emails} member emails not sent</dd>
+              </div>
+            </dl>
+            <div className="space-y-3 border-t border-stone-100 pt-4">
+              {PAUSES.map((p) => (
+                <Toggle key={p.key} label={p.label} hint={p.hint} checked={!!session[p.key]} disabled={!canClose || busy}
+                  onChange={(v) => setPause(p.key, v)} />
+              ))}
             </div>
-            <div>
-              <dt className="text-xs text-stone-500">Started</dt>
-              <dd className="text-stone-800">{when(session.opened_at)}</dd>
-              <dd className="text-xs text-stone-500">{session.opened_by?.name}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-stone-500">So far</dt>
-              <dd className="text-stone-800">{session.members_added} members added</dd>
-              <dd className="text-xs text-stone-500">{session.skipped_emails} member emails not sent</dd>
-            </div>
-          </dl>
-          <div className="space-y-3 border-t border-stone-100 pt-4">
-            {PAUSES.map((p) => (
-              <Toggle key={p.key} label={p.label} hint={p.hint} checked={!!session[p.key]} disabled={!canClose || busy}
-                onChange={(v) => setPause(p.key, v)} />
-            ))}
           </div>
-        </div>
-        <div className="space-y-3">
           <WhatItDoes />
-          {canClose ? (
-            <div className="space-y-3 rounded-md border border-stone-200 bg-stone-50 p-3">
-              <label className="block text-sm font-medium text-stone-700" htmlFor="sm-note">Closing note (optional)</label>
-              <textarea id="sm-note" rows={2} className={INPUT} value={note} onChange={(e) => setNote(e.target.value)}
-                placeholder="Balances checked against the old ledger" />
-              {confirming ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm text-stone-700">Member emails will send again from now on.</span>
-                  <Button onClick={close} disabled={busy}>{busy ? "Closing..." : "Yes, close setup mode"}</Button>
-                  <Button variant="outline" onClick={() => setConfirming(false)} disabled={busy}>Cancel</Button>
-                </div>
-              ) : (
-                <Button onClick={() => setConfirming(true)}>Close setup mode</Button>
-              )}
-            </div>
-          ) : (
-            <p className="rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-600">
-              A SACCO admin changes the pauses and closes setup mode.
-            </p>
-          )}
         </div>
-      </div>
-    </Card>
+      </Card>
+      <ClosingChecklist canClose={canClose} adminBase={adminBase} onClosed={onClosed} />
+    </>
   );
 }
 
@@ -306,7 +274,7 @@ export function ActivationPicker({ session, onDone }) {
   );
 }
 
-function HistoryCard({ onPick }) {
+function HistoryCard({ onPick, onReport }) {
   const { data: sessions = [], isLoading } = useSetupSessions();
   return (
     <Card title="History" icon={History}>
@@ -339,11 +307,18 @@ function HistoryCard({ onPick }) {
                   <td className={TD}>{s.members_added}</td>
                   <td className={TD}><span className="inline-flex items-center gap-1"><MailX className="h-3.5 w-3.5 text-stone-400" />{s.skipped_emails}</span></td>
                   <td className={TD}>
-                    {s.status === "closed" && s.members_added > 0 && (
-                      <button type="button" onClick={() => onPick(s)} className="whitespace-nowrap text-sm font-medium text-[var(--primary)] hover:underline">
-                        Activation links
-                      </button>
-                    )}
+                    <div className="flex flex-col items-start gap-1">
+                      {s.status === "closed" && (
+                        <button type="button" onClick={() => onReport(s)} className="whitespace-nowrap text-sm font-medium text-[var(--primary)] hover:underline">
+                          Report{s.overrides_count ? ` (${s.overrides_count} override${s.overrides_count === 1 ? "" : "s"})` : ""}
+                        </button>
+                      )}
+                      {s.status === "closed" && s.members_added > 0 && (
+                        <button type="button" onClick={() => onPick(s)} className="whitespace-nowrap text-sm font-medium text-[var(--primary)] hover:underline">
+                          Activation links
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -355,9 +330,11 @@ function HistoryCard({ onPick }) {
   );
 }
 
-export default function SetupModePage() {
+export default function SetupModePage({ adminBase = "/sacco-admin" }) {
   const { data, isLoading, isError } = useSetupMode();
   const [picking, setPicking] = useState(null);
+  const [reporting, setReporting] = useState(null);
+  const top = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <div className="w-full space-y-4">
@@ -369,13 +346,14 @@ export default function SetupModePage() {
       </div>
       {isLoading ? <p className="text-sm text-stone-500">Loading...</p>
         : isError ? <p className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Could not load setup mode. Refresh to try again.</p>
-        : data?.on ? <OpenSession session={data.session} canClose={data.can_close} onClosed={(s) => setPicking(s)} />
+        : data?.on ? <OpenSession session={data.session} canClose={data.can_close} adminBase={adminBase} onClosed={(s) => { setPicking(s); top(); }} />
         : (
           <>
             {picking && (
               <ActivationPicker key={picking.id} session={picking} onDone={() => setPicking(null)} />
             )}
-            {!picking && <StartForm canStart={data?.can_start} />}
+            {reporting && !picking && <SessionReport id={reporting.id} onDone={() => setReporting(null)} />}
+            {!picking && !reporting && <StartForm canStart={data?.can_start} />}
             {picking && (
               <p className="flex items-center gap-2 text-sm text-stone-600">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Setup mode is off. Member emails send again.
@@ -383,7 +361,11 @@ export default function SetupModePage() {
             )}
           </>
         )}
-      <HistoryCard onPick={(s) => { setPicking(s); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+      {data?.on && reporting && <SessionReport id={reporting.id} onDone={() => setReporting(null)} />}
+      <HistoryCard
+        onPick={(s) => { setReporting(null); setPicking(s); top(); }}
+        onReport={(s) => { setPicking(null); setReporting(s); top(); }}
+      />
     </div>
   );
 }
