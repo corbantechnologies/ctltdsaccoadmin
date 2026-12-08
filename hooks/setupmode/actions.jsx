@@ -9,6 +9,8 @@ import {
   getSetupSession,
   getSetupSessionMembers,
   getSetupSessions,
+  getStagedUpload,
+  getStagedUploads,
 } from "@/services/setupmode";
 
 const hasToken = (token) => !!token?.headers?.Authorization && !/undefined|null/.test(token.headers.Authorization);
@@ -66,5 +68,25 @@ export function useLoansAwaitingGL(refreshKey) {
     queryKey: ["setup-mode", "loans-awaiting-gl", refreshKey],
     queryFn: () => getLoansAwaitingGL(token),
     enabled: hasToken(token),
+  });
+}
+
+/** Uploads in the open setup session (or a past one), newest first. */
+export function useStagedUploads(sessionId) {
+  const token = useAxiosAuth();
+  return useQuery({
+    queryKey: ["setup-mode", "uploads", sessionId || "open"],
+    queryFn: () => getStagedUploads(sessionId, token),
+    enabled: hasToken(token),
+    refetchInterval: 30 * 1000,
+  });
+}
+
+export function useStagedUpload(id) {
+  const token = useAxiosAuth();
+  return useQuery({
+    queryKey: ["setup-mode", "upload", id],
+    queryFn: () => getStagedUpload(id, token),
+    enabled: !!id && hasToken(token),
   });
 }

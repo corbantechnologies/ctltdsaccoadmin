@@ -1,5 +1,6 @@
 "use client";
 
+import { StagedUploadNotice, isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
@@ -113,6 +114,7 @@ function Uploader({ kind, token, onDone }) {
       const r = await uploadLoans(kind, file, dryRun, token);
       setResult(r);
       if (dryRun) toast.success(`Checked: ${r.success_count} ready, ${r.error_count} with problems. Nothing saved.`);
+      else if (isStaged(r)) toastStaged(r, "loans");
       else {
         toast.success(`${r.success_count} loans onboarded${r.error_count ? `, ${r.error_count} rows skipped` : ""}.`);
         onDone?.();
@@ -148,6 +150,7 @@ function Uploader({ kind, token, onDone }) {
           <Upload className="w-4 h-4" /> Upload and save
         </Button>
       </div>
+      {result && <StagedUploadNotice result={result} label="loans" />}
       {result && <Results result={result} />}
     </div>
   );
@@ -157,9 +160,9 @@ function Results({ result }) {
   const t = result.totals || {};
   return (
     <div className="space-y-3">
-      <div className={`rounded border p-3 text-sm ${result.dry_run ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200"}`}>
+      <div className={`rounded border p-3 text-sm ${result.dry_run || result.staged ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200"}`}>
         <p className="font-semibold">
-          {result.dry_run ? "Check only. Nothing was saved." : "Saved."} {result.success_count} ready, {result.error_count} with problems.
+          {result.staged ? "Waiting for approval." : result.dry_run ? "Check only. Nothing was saved." : "Saved."} {result.success_count} ready, {result.error_count} with problems.
         </p>
         <p className="mt-1">
           Outstanding principal {money(t.outstanding_principal)} · Outstanding balance {money(t.outstanding_balance)}

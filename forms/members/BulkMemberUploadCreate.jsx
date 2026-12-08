@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { CsvFilePicker } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 import {
   Table,
   TableBody,
@@ -94,8 +95,15 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
             formData.append("csv_file", file);
 
             const response = await createBulkMembersUpload(formData, token);
+            if (isStaged(response?.data)) {
+                // Setup mode: checked, waiting for approval. Passwords come after approval.
+                toastStaged({ success_count: response.data.created_count }, "members");
+                closeModal();
+                clearFile();
+                return;
+            }
             toast.success("Members uploaded successfully!");
-            
+
             const members = response?.data?.created_members;
             if (members && members.length > 0) {
                 setCreatedMembers(members);

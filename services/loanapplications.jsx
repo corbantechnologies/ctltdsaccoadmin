@@ -125,7 +125,8 @@ export const bulkCreateLoanApplications = async (values, token) => {
 };
 
 export const bulkUploadLoanApplications = async (values, token) => {
-    await apiMultipartActions?.post("/api/v1/loanapplications/admin/bulk/upload/", values, token);
+    const response = await apiMultipartActions?.post("/api/v1/loanapplications/admin/bulk/upload/", values, token);
+    return response?.data;
 };
 
 export const downloadLoanApplicationsTemplate = async (token) => {

@@ -12,6 +12,7 @@ import { useSetupMode, useSetupSessionMembers, useSetupSessions } from "@/hooks/
 import { sendActivationLinks, startSetupMode, updateSetupMode } from "@/services/setupmode";
 import ClosingChecklist from "./ClosingChecklist";
 import SessionReport from "./SessionReport";
+import StagedUploads from "./StagedUploads";
 
 const TABLE =
   "w-full text-left text-sm [&_td:not(:first-child)]:border-l [&_td]:border-stone-100 [&_th:not(:first-child)]:border-l [&_th]:border-stone-200";
@@ -182,6 +183,7 @@ function OpenSession({ session, canClose, adminBase, onClosed }) {
           <WhatItDoes />
         </div>
       </Card>
+      <StagedUploads />
       <ClosingChecklist canClose={canClose} adminBase={adminBase} onClosed={onClosed} />
     </>
   );

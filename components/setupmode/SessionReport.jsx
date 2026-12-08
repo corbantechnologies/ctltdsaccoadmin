@@ -105,6 +105,22 @@ export default function SessionReport({ id, onDone }) {
               </>
             )}
 
+            {(r.staged_uploads || []).length > 0 && (
+              <>
+                <Heading>Uploads checked and approved</Heading>
+                <div className="overflow-x-auto border-y border-stone-200">
+                  <table className={TABLE}>
+                    <thead className={THEAD}><tr><th className={TH}>When</th><th className={TH}>Type</th><th className={TH}>File</th><th className={TH}>Uploaded by</th><th className={TH}>Outcome</th><th className={TH}>Decided by</th><th className={TH}>Note</th></tr></thead>
+                    <tbody>
+                      {r.staged_uploads.map((u, i) => (
+                        <tr key={i} className="border-b border-stone-100 last:border-0"><td className={`${TD} whitespace-nowrap`}>{when(u.at)}</td><td className={TD}>{u.kind}</td><td className={TD}>{u.file}</td><td className={TD}>{u.uploaded_by}</td><td className={TD}>{u.status}</td><td className={TD}>{u.decided_by}</td><td className={TD}>{u.undo_reason || u.note}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+
             {(r.uploads || []).length > 0 && (
               <>
                 <Heading>Uploads</Heading>
