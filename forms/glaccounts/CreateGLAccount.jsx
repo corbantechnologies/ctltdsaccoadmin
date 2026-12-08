@@ -27,7 +27,7 @@ const CATEGORIES = [
     { value: "EXPENSE", label: "Expense" },
 ];
 
-const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
+const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, initialCode = "" }) => {
     const [loading, setLoading] = useState(false);
     const token = useAxiosAuth();
 
@@ -59,7 +59,7 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts }) => {
                         initialValues={{
                             name: "",
                             category: "ASSET",
-                            code: "",
+                            code: initialCode,
                             is_active: true,
                             is_current_account: true,
                         }}
