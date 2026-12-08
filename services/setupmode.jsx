@@ -17,3 +17,8 @@ export const getSetupSessionMembers = async (id, token) =>
 // Send activation links to the chosen members only.
 export const sendActivationLinks = async (memberNos, token) =>
   (await apiActions.post("/api/v1/auth/resend-activation/all/", { member_nos: memberNos }, token)).data;
+
+// Round 2: the closing checklist and the frozen session report.
+export const getSetupChecks = async (token) => (await apiActions.get(`${BASE}/checks/`, token)).data;
+export const getSetupSession = async (id, token) => (await apiActions.get(`${BASE}/sessions/${id}/`, token)).data;
+export const getLoansAwaitingGL = async (token) => (await apiActions.get(`${BASE}/loans-awaiting-gl/`, token)).data;
