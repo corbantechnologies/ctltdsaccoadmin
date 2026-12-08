@@ -8,6 +8,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 
 function BulkLoanApplicationUpload({ onBatchSuccess }) {
     const [loading, setLoading] = useState(false);
@@ -55,8 +56,9 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
             const formData = new FormData();
             formData.append("file", file);
 
-            await bulkUploadLoanApplications(formData, token);
-            toast.success("Loan applications uploaded successfully!");
+            const data = await bulkUploadLoanApplications(formData, token);
+            if (isStaged(data)) toastStaged(data, "loans");
+            else toast.success("Loan applications uploaded successfully!");
             clearFile();
             if (onBatchSuccess) onBatchSuccess();
         } catch (error) {

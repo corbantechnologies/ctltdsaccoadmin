@@ -22,3 +22,10 @@ export const sendActivationLinks = async (memberNos, token) =>
 export const getSetupChecks = async (token) => (await apiActions.get(`${BASE}/checks/`, token)).data;
 export const getSetupSession = async (id, token) => (await apiActions.get(`${BASE}/sessions/${id}/`, token)).data;
 export const getLoansAwaitingGL = async (token) => (await apiActions.get(`${BASE}/loans-awaiting-gl/`, token)).data;
+
+// Round 3: uploads made in setup mode wait for approval.
+export const getStagedUploads = async (sessionId, token) =>
+  (await apiActions.get(`${BASE}/uploads/${sessionId ? `?session=${sessionId}` : ""}`, token)).data;
+export const getStagedUpload = async (id, token) => (await apiActions.get(`${BASE}/uploads/${id}/`, token)).data;
+export const decideStagedUpload = async (id, action, note, token) =>
+  (await apiActions.post(`${BASE}/uploads/${id}/${action}/`, { note }, token)).data;

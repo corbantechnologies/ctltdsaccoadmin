@@ -90,6 +90,16 @@ export function downloadSetupReport(session) {
     });
   }
 
+  if ((r.staged_uploads || []).length) {
+    autoTable(doc, {
+      startY: section("Uploads checked and approved"),
+      headStyles: head,
+      styles: { fontSize: 8.5 },
+      head: [["When", "Type", "File", "Uploaded by", "Outcome", "Decided by", "Note"]],
+      body: r.staged_uploads.map((u) => [when(u.at), u.kind, u.file, u.uploaded_by, u.status, u.decided_by, u.undo_reason || u.note || ""]),
+    });
+  }
+
   if ((r.uploads || []).length) {
     autoTable(doc, {
       startY: section("Uploads"),
