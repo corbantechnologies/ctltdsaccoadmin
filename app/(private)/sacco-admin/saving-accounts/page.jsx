@@ -23,8 +23,14 @@ import {
     ChevronRight,
     Eye,
     TrendingUp,
-    Search
+    Search,
+    Wallet,
+    FileUp,
+    CalendarClock,
+    List,
+    BadgePercent
 } from "lucide-react";
+import PageActions from "@/components/general/PageActions";
 
 import CreateDepositAdmin from "@/forms/savingsdeposits/CreateDepositAdmin";
 import { formatCurrency } from "@/lib/utils";
@@ -156,14 +162,17 @@ export default function SavingAccountsPage() {
                         </p>
                     </div>
                 </div>
-                <div className="flex gap-2">
-                    <Button variant="outline"
-                        onClick={() => setIsCreateModalOpen(true)}
-                        className="text-xs h-9"
-                    >
-                        <Plus className="w-4 h-4 mr-1" /> Single Deposit
-                    </Button>
-                </div>
+                <PageActions
+                    items={[
+                        { label: "Single Deposit", description: "One deposit for one member", icon: Wallet, onClick: () => setIsCreateModalOpen(true) },
+                        { label: "Manual Batch", description: "Several deposits by filling in a form", icon: Plus, href: "/sacco-admin/saving-deposits/batch" },
+                        { label: "CSV Import", description: "Deposits in bulk from a CSV file", icon: FileUp, href: "/sacco-admin/saving-deposits/upload" },
+                        { label: "Fix Deposit Dates", description: "Correct dates of saved deposits from a CSV", icon: CalendarClock, href: "/sacco-admin/saving-deposits/edit-dates" },
+                        null,
+                        { label: "All Deposits", description: "Every deposit recorded, newest first", icon: List, href: "/sacco-admin/saving-deposits" },
+                        { label: "Savings Types", description: "Set up the savings products members hold", icon: BadgePercent, href: "/sacco-admin/setup/saving-types" },
+                    ]}
+                />
             </div>
 
             {/* Filters */}

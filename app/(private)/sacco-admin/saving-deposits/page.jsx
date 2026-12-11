@@ -7,7 +7,6 @@ import { useFetchMember } from "@/hooks/members/actions";
 import LoadingSpinner from "@/components/general/LoadingSpinner";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
     Table,
     TableBody,
@@ -25,13 +24,13 @@ import {
     ChevronLeft,
     ChevronRight,
     Eye,
-    TrendingUp
+    TrendingUp,
+    Wallet,
+    CalendarClock
 } from "lucide-react";
 
 import CreateDepositAdmin from "@/forms/savingsdeposits/CreateDepositAdmin";
-import BulkSavingDepositCreate from "@/forms/savingsdeposits/BulkSavingDepositCreate";
-import BulkSavingDepositUploadCreate from "@/forms/savingsdeposits/BulkSavingDepositUploadCreate";
-import BulkSavingDepositEditUpload from "@/forms/savingsdeposits/BulkSavingDepositEditUpload";
+import PageActions from "@/components/general/PageActions";
 import SavingsDepositsTable from "@/components/savings/SavingsDepositsTable";
 import { useFetchSavingsDeposits } from "@/hooks/savingsdeposits/actions";
 
@@ -78,89 +77,34 @@ export default function SavingDepositsPage() {
                     </Button>
                     <div>
                         <h1 className="text-lg font-semibold text-stone-900 flex items-center gap-2">
-                            <PiggyBank className="w-6 h-6 text-[var(--accent)]" /> Savings & Deposits
+                            <PiggyBank className="w-6 h-6 text-[var(--accent)]" /> Deposits
                         </h1>
                         <p className="text-stone-500 text-sm font-medium">
-                            Manage member savings accounts and process deposit transactions.
+                            Every savings deposit recorded, with its date and payment method.
                         </p>
                     </div>
                 </div>
-                <div className="flex gap-2">
-                    <Button variant="outline"
-                        onClick={() => setIsCreateModalOpen(true)}
-                        className="text-xs shadow-blue-100"
-                    >
-                        <Plus className="w-4 h-4 mr-1" /> Single Deposit
-                    </Button>
-                </div>
+                <PageActions
+                    items={[
+                        { label: "Single Deposit", description: "One deposit for one member", icon: Wallet, onClick: () => setIsCreateModalOpen(true) },
+                        { label: "Manual Batch", description: "Several deposits by filling in a form", icon: Plus, href: "/sacco-admin/saving-deposits/batch" },
+                        { label: "CSV Import", description: "Deposits in bulk from a CSV file", icon: FileUp, href: "/sacco-admin/saving-deposits/upload" },
+                        { label: "Fix Deposit Dates", description: "Correct dates of saved deposits from a CSV", icon: CalendarClock, href: "/sacco-admin/saving-deposits/edit-dates" },
+                        null,
+                        { label: "Savings Accounts", description: "Balances by member", icon: PiggyBank, href: "/sacco-admin/saving-accounts" },
+                    ]}
+                />
             </div>
 
-            {/* Main Content Tabs */}
-            <Tabs defaultValue="deposits">
-                <TabsList className="mb-4">
-
-                    <TabsTrigger
-                        value="deposits"
-                    >
-                        <span className="hidden sm:inline">All Deposits</span>
-                        <span className="sm:hidden">Deposits</span>
-                    </TabsTrigger>
-
-                    <TabsTrigger
-                        value="bulk-create"
-                    >
-                        <span className="hidden sm:inline">Bulk Deposit</span>
-                        <span className="sm:hidden">Bulk Deposit</span>
-                    </TabsTrigger>
-
-                    <TabsTrigger
-                        value="bulk-upload"
-                    >
-                        <span className="hidden md:inline">CSV Upload</span>
-                        <span className="md:hidden">CSV Upload</span>
-                    </TabsTrigger>
-
-                    <TabsTrigger
-                        value="bulk-edit-upload"
-                    >
-                        <span className="hidden md:inline">Edit Dates CSV</span>
-                        <span className="md:hidden">Edit Dates CSV</span>
-                    </TabsTrigger>
-
-                </TabsList>
-
-                {/* Bulk Form Tab */}
-                <TabsContent value="bulk-create" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <Card className="shadow-sm border-none bg-white rounded">
-                        <CardContent>
-                            <BulkSavingDepositCreate onBatchSuccess={refetch} />
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-
-                {/* Bulk Upload Tab */}
-                <TabsContent value="bulk-upload" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <BulkSavingDepositUploadCreate onBatchSuccess={refetch} />
-                </TabsContent>
-
-                {/* Bulk Edit Upload Tab */}
-                <TabsContent value="bulk-edit-upload" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <BulkSavingDepositEditUpload onBatchSuccess={refetch} />
-                </TabsContent>
-
-                {/* All Deposits Tab */}
-                <TabsContent value="deposits" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <Card className="shadow-sm border-none bg-white rounded">
-                        <CardContent className="p-6">
-                            {isLoadingDeposits ? (
-                                <TableSkeleton rows={8} cols={5} />
-                            ) : (
-                                <SavingsDepositsTable deposits={depositsData} />
-                            )}
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-            </Tabs>
+            <Card className="shadow-sm border-none bg-white rounded">
+                <CardContent className="p-6">
+                    {isLoadingDeposits ? (
+                        <TableSkeleton rows={8} cols={5} />
+                    ) : (
+                        <SavingsDepositsTable deposits={depositsData} />
+                    )}
+                </CardContent>
+            </Card>
 
             {/* Single Deposit Modal */}
             <CreateDepositAdmin
