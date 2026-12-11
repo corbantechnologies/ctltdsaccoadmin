@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import { StagedUploadNotice, isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -108,7 +109,7 @@ function Uploader({ kind, token, onDone }) {
 
   const run = async (dryRun) => {
     if (!file) return toast.error("Choose the filled-in CSV file first.");
-    if (!dryRun && !window.confirm("Save these loans? Nothing is posted to the GL at this step.")) return;
+    if (!dryRun && !(await confirmToast("Save these loans? Nothing is posted to the GL at this step."))) return;
     setBusy(true);
     try {
       const r = await uploadLoans(kind, file, dryRun, token);
@@ -228,7 +229,7 @@ function PostToGL({ token, refreshKey }) {
   }, [load, refreshKey]);
 
   const post = async () => {
-    if (!window.confirm(`Post ${preview.count} loans totalling ${money(preview.total)} to the GL, dated ${date}? This posts real entries.`)) return;
+    if (!(await confirmToast(`Post ${preview.count} loans totalling ${money(preview.total)} to the GL, dated ${date}? This posts real entries.`))) return;
     setBusy(true);
     try {
       const r = await postLoanOpeningBalances(
@@ -245,7 +246,7 @@ function PostToGL({ token, refreshKey }) {
   };
 
   const remove = async (loan) => {
-    if (!window.confirm(`Remove onboarded loan ${loan.account_number} for ${loan.member_name}? You can onboard it again with the right figures.`)) return;
+    if (!(await confirmToast(`Remove onboarded loan ${loan.account_number} for ${loan.member_name}? You can onboard it again with the right figures.`, { confirmLabel: "Remove", danger: true }))) return;
     try {
       await removeOnboardedLoan(loan.reference, token);
       toast.success("Removed.");

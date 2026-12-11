@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
@@ -38,7 +39,7 @@ function OpeningBalances() {
   const [busy, setBusy] = useState(false);
 
   const postSavings = async () => {
-    if (!window.confirm(`Post ${savingsLines.length} member opening balances totalling ${money(savingsTotal)}?`)) return;
+    if (!(await confirmToast(`Post ${savingsLines.length} member opening balances totalling ${money(savingsTotal)}?`))) return;
     setBusy(true);
     try {
       const r = await postSavingsOpeningBalances({ posting_date: date, lines: savingsLines }, token);
@@ -53,7 +54,7 @@ function OpeningBalances() {
   };
 
   const postGL = async () => {
-    if (!window.confirm(`Post ${glLines.length} GL opening lines?`)) return;
+    if (!(await confirmToast(`Post ${glLines.length} GL opening lines?`))) return;
     setBusy(true);
     try {
       const r = await postGLOpeningBalances(

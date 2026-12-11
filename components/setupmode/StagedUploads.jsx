@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -90,8 +91,8 @@ function Detail({ upload, onDone }) {
 
   const act = async (action) => {
     if (action === "undo" && note.trim().length < 5) return toast.error("Say why this upload is being undone.");
-    if (action === "approve" && !window.confirm("Save this upload for real?")) return;
-    if (action === "undo" && !window.confirm("Undo everything this upload saved? Payments are reversed and loans and members it added are removed.")) return;
+    if (action === "approve" && !(await confirmToast("Save this upload for real?", { confirmLabel: "Approve and save" }))) return;
+    if (action === "undo" && !(await confirmToast("Undo everything this upload saved? Payments are reversed and loans and members it added are removed.", { confirmLabel: "Undo upload", danger: true }))) return;
     setBusy(action);
     setMismatch(null);
     try {
