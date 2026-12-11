@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
@@ -32,7 +33,7 @@ function DividendDetail() {
   const [busy, setBusy] = useState(false);
 
   const act = async (action) => {
-    if (!window.confirm(CONFIRM[action])) return;
+    if (!(await confirmToast(CONFIRM[action]))) return;
     setBusy(true);
     try {
       const r = await dividendAction(reference, action, token);

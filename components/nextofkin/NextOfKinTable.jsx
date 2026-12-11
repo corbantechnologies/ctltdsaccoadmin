@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import React, { useState } from "react";
 import {
   Table,
@@ -24,7 +25,7 @@ function NextOfKinTable({ nextofkin = [], refetchAccount }) {
   const [deletingRef, setDeletingRef] = useState(null);
 
   const handleDelete = async (reference) => {
-    if (!confirm("Are you sure you want to remove this next of kin?")) return;
+    if (!(await confirmToast("Are you sure you want to remove this next of kin?", { danger: true }))) return;
     setDeletingRef(reference);
     try {
       await deleteNextOfKin(reference, auth);

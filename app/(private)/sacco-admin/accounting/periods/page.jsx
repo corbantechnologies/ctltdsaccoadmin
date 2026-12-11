@@ -1,5 +1,6 @@
 "use client";
 
+import { promptToast } from "@/lib/confirm-toast";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
@@ -57,7 +58,7 @@ function Periods() {
   };
 
   const reopen = async (period) => {
-    const reason = window.prompt(`Why are you reopening ${period.name}? (superusers only)`);
+    const reason = await promptToast(`Why are you reopening ${period.name}? (superusers only)`, { placeholder: "Reason", confirmLabel: "Reopen period" });
     if (!reason) return;
     try {
       await reopenPeriod(period.reference, { reason }, token);

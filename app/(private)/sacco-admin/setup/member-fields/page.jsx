@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmToast } from "@/lib/confirm-toast";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
@@ -125,7 +126,7 @@ export default function MemberFieldsSetupPage() {
   };
 
   const handleDeleteField = async (index) => {
-    if (!confirm("Are you sure you want to delete this dynamic field?")) return;
+    if (!(await confirmToast("Are you sure you want to delete this dynamic field?", { danger: true }))) return;
     const updatedSchema = schema.filter((_, i) => i !== index);
     await updateSchemaOnBackend(updatedSchema);
   };
