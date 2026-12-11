@@ -24,6 +24,7 @@ import { Field, Form, Formik } from "formik";
 import { createLoanProduct } from "@/services/loanproducts";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import toast from "react-hot-toast";
+import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
 function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
   const [loading, setLoading] = useState(false);
@@ -65,11 +66,12 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
             min_membership_days: 0,
             rule_max_active_loans_enabled: false,
             max_active_loans: 1,
+            ...INSURANCE_DEFAULTS,
           }}
           onSubmit={async (values) => {
             try {
               setLoading(true);
-              const payload = { ...values };
+              const payload = insurancePayload({ ...values });
               const optionalNumeric = [
                 "min_principal_amount",
                 "max_principal_amount",
@@ -89,7 +91,9 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
               onClose();
               refetchLoanTypes();
             } catch (error) {
-              toast?.error("Failed to create loan product!");
+              const data = error?.response?.data;
+              const first = data && typeof data === "object" ? Object.values(data).flat()[0] : null;
+              toast?.error(first ? String(first) : "Failed to create loan product!");
             } finally {
               setLoading(false);
             }
@@ -482,6 +486,13 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   </div>
                 </div>
               </div>
+
+              <InsuranceFields
+                values={values}
+                setFieldValue={setFieldValue}
+                glAccounts={glAccounts}
+                isLoadingGL={isLoadingGL}
+              />
 
               <DialogFooter className="flex justify-end gap-3 pt-2">
                 <Button

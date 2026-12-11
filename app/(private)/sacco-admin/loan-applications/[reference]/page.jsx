@@ -333,6 +333,7 @@ export default function AdminLoanApplicationDetail({ params }) {
   const schedule = useMemo(() => {
     return application?.projection?.schedule || [];
   }, [application]);
+  const totalInsurance = Number(application?.projection?.total_insurance || 0);
 
 const LoanApplicationDetailSkeleton = () => (
   <div className="w-full space-y-6 animate-pulse">
@@ -735,6 +736,17 @@ const LoanApplicationDetailSkeleton = () => (
                   </span>
                 </div>
 
+                {totalInsurance > 0 && (
+                  <div className="w-full flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">
+                      Loan Insurance{application.product_details?.insurance_provider ? ` (${application.product_details.insurance_provider})` : ""}:
+                    </span>
+                    <span className="font-semibold text-sky-700">
+                      {formatCurrency(totalInsurance)}
+                    </span>
+                  </div>
+                )}
+
                 <div className="w-full flex justify-between items-center text-sm">
                   <span className="text-muted-foreground">
                     Processing Fee:
@@ -766,6 +778,7 @@ const LoanApplicationDetailSkeleton = () => (
                         <TableHead>Due Date</TableHead>
                         <TableHead>Principal</TableHead>
                         <TableHead>{application.product_details?.interest_method === "Flat" ? "Interest (Flat)" : "Interest (Reducing)"}</TableHead>
+                        {totalInsurance > 0 && <TableHead>Insurance</TableHead>}
                         <TableHead>Total Due</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead className="text-right">{application.product_details?.interest_method === "Flat" ? "Remaining Balance (Total)" : "Remaining Principal"}</TableHead>
@@ -783,6 +796,11 @@ const LoanApplicationDetailSkeleton = () => (
                           <TableCell>
                             {formatCurrency(row.interest_due)}
                           </TableCell>
+                          {totalInsurance > 0 && (
+                            <TableCell className="text-sky-700">
+                              {formatCurrency(row.insurance_due || 0)}
+                            </TableCell>
+                          )}
                           <TableCell className="font-semibold text-[var(--primary)]">
                             {formatCurrency(row.total_due)}
                           </TableCell>

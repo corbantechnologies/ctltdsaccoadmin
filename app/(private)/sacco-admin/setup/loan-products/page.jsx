@@ -146,7 +146,14 @@ export default function LoanProductsSetupPage() {
                                         ) : loanProducts?.length > 0 ? (
                                             loanProducts.map((p) => (
                                                 <TableRow key={p.reference} className="hover:bg-stone-50 transition-colors group border-b border-stone-50">
-                                                    <TableCell>{p.name}</TableCell>
+                                                    <TableCell>
+                                                        {p.name}
+                                                        {p.insurance_enabled && (
+                                                            <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-50 text-sky-700 border border-sky-100">
+                                                                Insured{p.insurance_provider ? ` · ${p.insurance_provider}` : ""}
+                                                            </span>
+                                                        )}
+                                                    </TableCell>
                                                     <TableCell>
                                                         {p.interest_method}
                                                     </TableCell>

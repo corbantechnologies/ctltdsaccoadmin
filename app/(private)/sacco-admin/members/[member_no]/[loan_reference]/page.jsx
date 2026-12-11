@@ -210,6 +210,10 @@ export default function LoanAccountDetail({ params }) {
   const totalInterest = parseFloat(loan.total_interest_accrued || 0);
   const outstandingBalance = parseFloat(loan.outstanding_balance || 0);
   const penaltiesOwed = parseFloat(loan.total_penalties_owed || 0);
+  // Loan insurance, collected with the instalments and kept outside the loan balance.
+  const totalInsurance = parseFloat(loan.total_insurance || 0);
+  const insuranceOwed = parseFloat(loan.insurance_owed || 0);
+  const hasInsurance = totalInsurance > 0;
 
   const totalObligation = principalAmount + totalInterest;
   const totalRepaid = Math.max(0, totalObligation - outstandingBalance);
@@ -463,6 +467,12 @@ export default function LoanAccountDetail({ params }) {
                       {formatCurrency(outstandingBalance)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">Remaining principal + accrued interest</p>
+                    {hasInsurance && (
+                      <p className="text-[11px] text-sky-700 mt-0.5">
+                        + Insurance owed {formatCurrency(insuranceOwed)} of {formatCurrency(totalInsurance)}
+                        {loan.product_details?.insurance_provider ? ` (${loan.product_details.insurance_provider})` : ""}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -652,6 +662,7 @@ export default function LoanAccountDetail({ params }) {
                           <TableHead>Due Date</TableHead>
                           <TableHead>Principal Due</TableHead>
                           <TableHead>Interest Due</TableHead>
+                          {hasInsurance && <TableHead>Insurance</TableHead>}
                           <TableHead className="text-primary">Total Due</TableHead>
                           <TableHead>Principal Paid</TableHead>
                           <TableHead>Interest Paid</TableHead>
@@ -672,6 +683,11 @@ export default function LoanAccountDetail({ params }) {
                               <TableCell className="text-xs">
                                 {formatCurrency(item.interest_due)}
                               </TableCell>
+                              {hasInsurance && (
+                                <TableCell className="text-xs text-sky-700">
+                                  {formatCurrency(item.insurance_due || 0)}
+                                </TableCell>
+                              )}
                               <TableCell className="text-xs font-semibold text-stone-900">
                                 {formatCurrency(item.total_due)}
                               </TableCell>
@@ -1024,6 +1040,12 @@ export default function LoanAccountDetail({ params }) {
                       <span className="text-stone-500">Unpaid Fees</span>
                       <span className="font-semibold text-stone-800">{formatCurrency(payoffQuote.unpaid_fees)}</span>
                     </div>
+                    {parseFloat(payoffQuote.unpaid_insurance || 0) > 0 && (
+                      <div className="flex justify-between text-xs">
+                        <span className="text-stone-500">Unpaid Insurance</span>
+                        <span className="font-semibold text-stone-800">{formatCurrency(payoffQuote.unpaid_insurance)}</span>
+                      </div>
+                    )}
                     {penaltiesOwed > 0 && (
                       <div className="flex justify-between text-xs">
                         <span className="text-red-600 font-medium">Penalties Owed</span>
