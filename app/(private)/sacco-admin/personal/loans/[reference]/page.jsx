@@ -74,6 +74,7 @@ function LoanDetail() {
         loan?.projection_snapshot?.schedule || [],
         [loan]
     );
+    const hasInsurance = schedule.some((r) => Number(r.insurance_due || 0) > 0);
 
     const allTransactions = useMemo(() => {
         if (!loan) return [];
@@ -359,6 +360,7 @@ function LoanDetail() {
                                             <TableHead>Due Date</TableHead>
                                             <TableHead>Principal</TableHead>
                                             <TableHead>{loan.product_details?.interest_method === "Flat" ? "Interest (Flat)" : "Interest (Reducing)"}</TableHead>
+                                            {hasInsurance && <TableHead>Insurance</TableHead>}
                                             <TableHead>Total Due</TableHead>
                                             <TableHead>Principal Paid</TableHead>
                                             <TableHead>Interest Paid</TableHead>
@@ -374,6 +376,7 @@ function LoanDetail() {
                                                 <TableCell className="text-xs whitespace-nowrap">{formatDate(item.due_date)}</TableCell>
                                                 <TableCell className="text-xs">{formatCurrency(item.principal_due)}</TableCell>
                                                 <TableCell className="text-xs">{formatCurrency(item.interest_due)}</TableCell>
+                                                {hasInsurance && <TableCell className="text-xs text-sky-700">{formatCurrency(item.insurance_due || 0)}</TableCell>}
                                                 <TableCell className="font-semibold text-xs text-[var(--primary)]">{formatCurrency(item.total_due)}</TableCell>
                                                 <TableCell className="text-xs">{formatCurrency(item.principal_paid || 0)}</TableCell>
                                                 <TableCell className="text-xs">{formatCurrency(item.interest_paid || 0)}</TableCell>

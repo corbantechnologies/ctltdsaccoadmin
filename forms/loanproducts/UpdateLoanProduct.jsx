@@ -23,6 +23,7 @@ import { Field, Form, Formik } from "formik";
 import { updateLoanProduct } from "@/services/loanproducts";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import toast from "react-hot-toast";
+import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
 function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
   const [loading, setLoading] = useState(false);
@@ -65,12 +66,13 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
             min_membership_days: loanProduct?.min_membership_days || 0,
             rule_max_active_loans_enabled: loanProduct?.rule_max_active_loans_enabled || false,
             max_active_loans: loanProduct?.max_active_loans || 1,
+            ...insuranceValues(loanProduct),
           }}
           enableReinitialize={true}
           onSubmit={async (values) => {
             try {
               setLoading(true);
-              const payload = { ...values };
+              const payload = insurancePayload({ ...values });
               const optionalNumeric = [
                 "min_principal_amount",
                 "max_principal_amount",
@@ -90,7 +92,9 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
               onClose();
               refetchLoanTypes();
             } catch (error) {
-              toast?.error("Failed to update loan product!");
+              const data = error?.response?.data;
+              const first = data && typeof data === "object" ? Object.values(data).flat()[0] : null;
+              toast?.error(first ? String(first) : "Failed to update loan product!");
             } finally {
               setLoading(false);
             }
@@ -461,6 +465,13 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   </div>
                 </div>
               </div>
+
+              <InsuranceFields
+                values={values}
+                setFieldValue={setFieldValue}
+                glAccounts={glAccounts}
+                isLoadingGL={isLoadingGL}
+              />
 
               <DialogFooter className="flex justify-end gap-3 pt-2">
                 <Button

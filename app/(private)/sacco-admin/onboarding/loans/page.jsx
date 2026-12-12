@@ -515,6 +515,7 @@ export default function OnboardExistingLoans() {
                   ["Cut-off Date", "Yes", "The date the balances were taken at. Not in the future."],
                   ["Outstanding Principal", "Yes", "Principal still owed at the cut-off."],
                   ["Outstanding Interest", "No", "Flat loans: interest still owed out of the original total. Reducing loans: interest due but unpaid. 0 if none."],
+                  ["Outstanding Insurance", "No", "Loan insurance premium still owed, for products that charge insurance. Spread over the remaining instalments. 0 if none."],
                   ["Arrears Amount", "No", "The part of the balance already overdue at the cut-off."],
                   ["Oldest Unpaid Due Date", "If arrears", "The due date of the oldest instalment still unpaid. Sets the days in arrears."],
                   ["Remaining Instalments", "One of them", "How many instalments are left after the arrears."],

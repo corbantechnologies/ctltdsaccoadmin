@@ -39,6 +39,7 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                 calculation_mode: "",
                 term_months: "",
                 monthly_payment: "",
+                charge_insurance: true,
             }}
             onSubmit={async (values, { setSubmitting }) => {
                 try {
@@ -146,6 +147,26 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                                 className="h-11"
                             />
                         </div>
+
+                        {/* Loan insurance: only when the product charges it */}
+                        {availableProducts.find((p) => p.name === values.product)?.insurance_enabled && (
+                            <div className="md:col-span-2 flex items-start gap-2 rounded-md border border-sky-100 bg-sky-50/60 p-3">
+                                <input
+                                    type="checkbox"
+                                    id="charge_insurance"
+                                    checked={values.charge_insurance}
+                                    onChange={(e) => setFieldValue("charge_insurance", e.target.checked)}
+                                    className="h-4 w-4 mt-0.5"
+                                />
+                                <Label htmlFor="charge_insurance" className="text-xs text-stone-700 cursor-pointer leading-snug">
+                                    Charge loan insurance on this loan
+                                    <span className="block text-[11px] text-stone-500">
+                                        This product adds an insurance premium to the instalments. Untick it only for an old loan being
+                                        onboarded that was granted without insurance.
+                                    </span>
+                                </Label>
+                            </div>
+                        )}
 
                         {/* Calculation Mode */}
                         <div className="space-y-2 md:col-span-2">
