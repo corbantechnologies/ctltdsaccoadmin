@@ -25,6 +25,8 @@ export const INSURANCE_DEFAULTS = {
   insurance_levy_rate: 0,
   insurance_collection: "Spread",
   gl_insurance_payable: "",
+  // Not insurance, but kept with these fields so both product forms carry it.
+  round_instalments_up: false,
 };
 
 /** Pick the insurance fields from a loan product for a form's initial values. */
@@ -59,6 +61,7 @@ export function insurancePreview(v, principal = 100000, months = 12) {
 /** Prepare the insurance fields for the API. */
 export function insurancePayload(payload) {
   if (!payload.gl_insurance_payable) payload.gl_insurance_payable = null;
+  if (payload.interest_method && payload.interest_method !== "Flat") payload.round_instalments_up = false;
   return payload;
 }
 
@@ -83,6 +86,7 @@ export default function InsuranceFields({ values, setFieldValue, glAccounts = []
   const liabilities = (glAccounts || []).filter((a) => !a.category || a.category === "LIABILITY");
 
   return (
+    <>
     <div className="bg-stone-50/60 p-4 border border-stone-200 rounded-lg space-y-4">
       <div className="flex items-center justify-between border-b pb-2">
         <h3 className="text-sm font-semibold text-stone-800">{number}. Loan Insurance (Optional)</h3>
@@ -189,5 +193,26 @@ export default function InsuranceFields({ values, setFieldValue, glAccounts = []
         </div>
       )}
     </div>
+
+    <div className="bg-stone-50/60 p-4 border border-stone-200 rounded-lg space-y-2">
+      <h3 className="text-sm font-semibold text-stone-800 border-b pb-2">{number + 1}. Instalment Rounding (Optional)</h3>
+      <label className={`flex items-start gap-2 text-sm ${values.interest_method && values.interest_method !== "Flat" ? "text-stone-400" : "text-stone-700 cursor-pointer"}`}>
+        <input
+          type="checkbox"
+          className="mt-0.5 h-4 w-4"
+          checked={!!values.round_instalments_up}
+          disabled={!!values.interest_method && values.interest_method !== "Flat"}
+          onChange={(e) => setFieldValue("round_instalments_up", e.target.checked)}
+        />
+        <span>
+          Round instalments up to the whole shilling
+          <span className="block text-xs text-stone-500">
+            Flat rate only. E.g. 2,826.48 becomes 2,827; the extra goes to principal and the last instalment is smaller.
+            Applies to new loans, onboarding, reschedules and top-ups, not to existing schedules.
+          </span>
+        </span>
+      </label>
+    </div>
+    </>
   );
 }
