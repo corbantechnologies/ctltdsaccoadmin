@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { formatCurrency } from "@/lib/utils";
+import { PaymentSplit, PaymentSplitTotals } from "@/components/loans/PaymentSplit";
 import {
   Table,
   TableBody,
@@ -469,7 +470,7 @@ export default function LoanAccountDetail({ params }) {
                     <p className="text-[11px] text-muted-foreground">Remaining principal + accrued interest</p>
                     {hasInsurance && (
                       <p className="text-[11px] text-sky-700 mt-0.5">
-                        + Insurance owed {formatCurrency(insuranceOwed)} of {formatCurrency(totalInsurance)}
+                        Insurance: paid {formatCurrency(totalInsurance - insuranceOwed)} · owed {formatCurrency(insuranceOwed)} of {formatCurrency(totalInsurance)}
                         {loan.product_details?.insurance_provider ? ` (${loan.product_details.insurance_provider})` : ""}
                       </p>
                     )}
@@ -666,6 +667,7 @@ export default function LoanAccountDetail({ params }) {
                           <TableHead className="text-primary">Total Due</TableHead>
                           <TableHead>Principal Paid</TableHead>
                           <TableHead>Interest Paid</TableHead>
+                          {hasInsurance && <TableHead>Insurance Paid</TableHead>}
                           <TableHead>Status</TableHead>
                           <TableHead className="text-right">Balance After</TableHead>
                         </TableRow>
@@ -697,6 +699,11 @@ export default function LoanAccountDetail({ params }) {
                               <TableCell className="text-xs text-indigo-700 font-medium">
                                 {formatCurrency(item.interest_paid)}
                               </TableCell>
+                              {hasInsurance && (
+                                <TableCell className="text-xs text-sky-700 font-medium">
+                                  {formatCurrency(item.insurance_paid || 0)}
+                                </TableCell>
+                              )}
                               <TableCell>
                                 <Badge
                                   variant="outline"
@@ -728,6 +735,7 @@ export default function LoanAccountDetail({ params }) {
 
                 {/* Tab 2: Repayments & GL Tracking */}
                 <TabsContent value="repayments" className="m-0 p-0 focus-visible:outline-none">
+                  <PaymentSplitTotals payments={loan.loan_payments || []} />
                   <div className="overflow-x-auto w-full">
                     <Table className="min-w-[700px]">
                       <TableHeader className="bg-stone-50/70">
@@ -737,6 +745,7 @@ export default function LoanAccountDetail({ params }) {
                           <TableHead>Payment Method</TableHead>
                           <TableHead>Repayment Type</TableHead>
                           <TableHead>Accounting / GL Status</TableHead>
+                          <TableHead>Split</TableHead>
                           <TableHead className="text-right">Amount</TableHead>
                           <TableHead className="text-right">Actions</TableHead>
                         </TableRow>
@@ -789,6 +798,9 @@ export default function LoanAccountDetail({ params }) {
                                   )
                                 )}
                               </TableCell>
+                              <TableCell>
+                                <PaymentSplit allocation={payment.allocation} />
+                              </TableCell>
                               <TableCell className="text-right font-semibold text-stone-900 text-xs">
                                 {formatCurrency(payment.amount)}
                               </TableCell>
@@ -811,7 +823,7 @@ export default function LoanAccountDetail({ params }) {
                           ))
                         ) : (
                           <TableRow>
-                            <TableCell colSpan={7} className="text-center py-12 text-muted-foreground">
+                            <TableCell colSpan={8} className="text-center py-12 text-muted-foreground">
                               No repayments recorded for this loan yet.
                             </TableCell>
                           </TableRow>

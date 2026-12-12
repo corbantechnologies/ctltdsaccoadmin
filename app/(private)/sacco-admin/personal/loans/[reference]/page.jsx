@@ -1,5 +1,6 @@
 "use client";
 
+import { PaymentSplit, PaymentSplitTotals } from "@/components/loans/PaymentSplit";
 import { SACCO_CONFIG } from "@/lib/sacco-config";
 import React, { useState, useMemo } from "react";
 import { format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
@@ -364,6 +365,7 @@ function LoanDetail() {
                                             <TableHead>Total Due</TableHead>
                                             <TableHead>Principal Paid</TableHead>
                                             <TableHead>Interest Paid</TableHead>
+                                            {hasInsurance && <TableHead>Insurance Paid</TableHead>}
                                             <TableHead>Total Paid</TableHead>
                                             <TableHead>Uncleared</TableHead>
                                             <TableHead>Status</TableHead>
@@ -380,6 +382,7 @@ function LoanDetail() {
                                                 <TableCell className="font-semibold text-xs text-[var(--primary)]">{formatCurrency(item.total_due)}</TableCell>
                                                 <TableCell className="text-xs">{formatCurrency(item.principal_paid || 0)}</TableCell>
                                                 <TableCell className="text-xs">{formatCurrency(item.interest_paid || 0)}</TableCell>
+                                                {hasInsurance && <TableCell className="text-xs text-sky-700">{formatCurrency(item.insurance_paid || 0)}</TableCell>}
                                                 <TableCell className="font-medium text-xs">{formatCurrency(item.amount_paid || 0)}</TableCell>
                                                 <TableCell className="font-medium text-xs text-amber-700">{formatCurrency((item.total_due || 0) - (item.amount_paid || 0))}</TableCell>
                                                 <TableCell>
@@ -414,13 +417,15 @@ function LoanDetail() {
                                     </select>
                                 </div>
 
+                                <PaymentSplitTotals payments={loan.loan_payments || []} />
                                 <Table>
                                     <TableHeader>
                                         <TableRow className="bg-stone-50">
                                             <TableHead>Date</TableHead>
                                             <TableHead>Type</TableHead>
                                             <TableHead>Amount</TableHead>
-                                            <TableHead>Method</TableHead>
+                                            <TableHead>Split</TableHead>
+                                                <TableHead>Method</TableHead>
                                             <TableHead>Status</TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -434,13 +439,14 @@ function LoanDetail() {
                                                     </Badge>
                                                 </TableCell>
                                                 <TableCell className="font-semibold text-xs">{formatCurrency(t.amount)}</TableCell>
+                                                <TableCell>{t.type === 'Repayment' ? <PaymentSplit allocation={t.allocation} /> : null}</TableCell>
                                                 <TableCell className="text-xs">{t.payment_method || t.method || 'N/A'}</TableCell>
                                                 <TableCell className="text-xs">{t.status || 'Completed'}</TableCell>
                                             </TableRow>
                                         ))}
                                         {paginatedTransactions.length === 0 && (
                                             <TableRow>
-                                                <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
+                                                <TableCell colSpan={6} className="text-center h-24 text-muted-foreground">
                                                     No transactions found
                                                 </TableCell>
                                             </TableRow>
