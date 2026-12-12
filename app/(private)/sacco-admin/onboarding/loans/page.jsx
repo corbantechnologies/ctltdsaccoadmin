@@ -159,6 +159,7 @@ function Uploader({ kind, token, onDone }) {
 
 function Results({ result }) {
   const t = result.totals || {};
+  const hasInsurance = (result.results || []).some((r) => Number(r.insurance || r.outstanding_insurance || 0) > 0);
   return (
     <div className="space-y-3">
       <div className={`rounded border p-3 text-sm ${result.dry_run || result.staged ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200"}`}>
@@ -168,6 +169,7 @@ function Results({ result }) {
         <p className="mt-1">
           Outstanding principal {money(t.outstanding_principal)} · Outstanding balance {money(t.outstanding_balance)}
           {t.arrears !== undefined && ` · Arrears ${money(t.arrears)}`}
+          {Number(t.outstanding_insurance || 0) > 0 && ` · Insurance owed ${money(t.outstanding_insurance)}`}
         </p>
         <p className="mt-1 text-stone-600">
           Compare the outstanding principal with the loans figure in the SACCO&apos;s trial balance at the cut-off date before saving.
@@ -182,6 +184,8 @@ function Results({ result }) {
               <th className="p-2">Loan</th>
               <th className="p-2 text-right">Principal owed</th>
               <th className="p-2 text-right">Balance owed</th>
+              {hasInsurance && <th className="p-2 text-right">Instalment</th>}
+              {hasInsurance && <th className="p-2 text-right">Insurance owed</th>}
               <th className="p-2">Stage</th>
               <th className="p-2">Problem</th>
             </tr>
@@ -194,6 +198,12 @@ function Results({ result }) {
                 <td className="p-2">{r.account_number || ""}</td>
                 <td className="p-2 text-right">{r.outstanding_principal ? money(r.outstanding_principal) : ""}</td>
                 <td className="p-2 text-right">{r.outstanding_balance ? money(r.outstanding_balance) : ""}</td>
+                {hasInsurance && <td className="p-2 text-right">{r.monthly_payment ? money(r.monthly_payment) : ""}</td>}
+                {hasInsurance && (
+                  <td className="p-2 text-right text-sky-700">
+                    {r.outstanding_insurance !== undefined && r.status === "Success" ? money(r.outstanding_insurance) : ""}
+                  </td>
+                )}
                 <td className="p-2">
                   {r.arrears_stage ? `${r.arrears_stage}${r.days_in_arrears ? ` (${r.days_in_arrears} days)` : ""}` : ""}
                 </td>
@@ -452,7 +462,7 @@ export default function OnboardExistingLoans() {
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <ol className="list-decimal ml-5 space-y-1">
-                <li>Download the template and fill in one row per loan: product, original amount, calculation mode, term and the original start date. Leave the last four columns empty.</li>
+                <li>Download the template and fill in one row per loan: product, original amount, calculation mode, term and the original start date. Leave the Cut-off Date, Total Paid To Date, Unpaid Processing Fee and Unpaid Penalties columns empty. For an insured product, put No under Charge Insurance only for a loan given without cover.</li>
                 <li>Click <b>Check file</b>. Fix any row marked Error and check again.</li>
                 <li>Click <b>Upload and save</b>. Each loan is created as Approved, with its original schedule.</li>
                 <li>Disburse each loan from Loan Applications, dated the original start date. This posts DR Loans / CR the payment account you pick.</li>
@@ -487,6 +497,7 @@ export default function OnboardExistingLoans() {
                   ["Total Paid To Date", "Yes", "Everything the member repaid on this loan up to the cut-off: principal and interest, not penalties or fees. 0 if nothing."],
                   ["Unpaid Processing Fee", "No", "Leave empty if the fee was paid (the usual case)."],
                   ["Unpaid Penalties", "No", "Total penalties still owed at the cut-off."],
+                  ["Charge Insurance", "No", "For products that charge loan insurance. Leave empty (or Yes) to charge it; No for a loan given without cover. Total Paid To Date includes any insurance repaid."],
                 ]}
               />
               <ol className="list-decimal ml-5 space-y-1">
