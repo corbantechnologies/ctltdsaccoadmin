@@ -81,6 +81,64 @@ function Totals({ data }) {
   );
 }
 
+// Every row of the uploaded file, so the approver can check what they approve.
+function FileRows({ file }) {
+  const [onlyProblems, setOnlyProblems] = useState(false);
+  if (!file) return null;
+  if (!file.readable) return <p className="text-sm text-stone-500">{file.reason}</p>;
+  const fmt = (v) => Number(v || 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const rows = onlyProblems ? file.rows.filter((r) => r.problem) : file.rows;
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-stone-700">
+          <span className="font-medium text-stone-900">{file.row_count}</span> {file.row_count === 1 ? "row" : "rows"} in the file
+          {file.totals?.map((t) => (
+            <span key={t.column}>
+              {" "}· {t.column} total <span className="font-medium tabular-nums text-stone-900">{fmt(t.total)}</span>
+            </span>
+          ))}
+        </p>
+        {file.problem_count > 0 && (
+          <label className="flex items-center gap-2 text-xs text-stone-600">
+            <input type="checkbox" checked={onlyProblems} onChange={(e) => setOnlyProblems(e.target.checked)} />
+            Only rows with problems ({file.problem_count})
+          </label>
+        )}
+      </div>
+      <div className="max-h-96 overflow-auto rounded-md border border-stone-200 bg-white">
+        <table className={`${TABLE} text-xs`}>
+          <thead className={`${THEAD} sticky top-0`}>
+            <tr>
+              <th className={TH}>#</th>
+              {file.headers.map((h, i) => (
+                <th key={i} className={TH}>{h}</th>
+              ))}
+              {file.problem_count > 0 && <th className={TH}>Problem</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.row} className={`border-b border-stone-100 ${r.problem ? "bg-amber-50" : ""}`}>
+                <td className="px-3 py-1.5 tabular-nums text-stone-400">{r.row}</td>
+                {r.cells.map((c, i) => (
+                  <td key={i} className="whitespace-nowrap px-3 py-1.5 text-stone-800">{c}</td>
+                ))}
+                {file.problem_count > 0 && <td className="min-w-[14rem] px-3 py-1.5 text-amber-800">{r.problem}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {file.truncated && (
+        <p className="text-xs text-stone-500">
+          Showing the first {file.shown} of {file.row_count} rows. The totals above cover the whole file.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Detail({ upload, onDone }) {
   const token = useAxiosAuth();
   const qc = useQueryClient();
@@ -124,6 +182,7 @@ function Detail({ upload, onDone }) {
       </p>
       <Counts summary={data.summary} />
       <Totals data={shown} />
+      <FileRows file={data.file} />
       {(shown?.errors || []).length > 0 && (
         <div className="rounded border border-amber-200 bg-amber-50 p-3 text-sm">
           <p className="mb-1 font-medium text-stone-800">Rows with problems{data.status === "awaiting" ? " (these will not be saved)" : ""}</p>
