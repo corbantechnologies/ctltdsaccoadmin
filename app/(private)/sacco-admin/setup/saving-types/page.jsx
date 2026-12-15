@@ -136,6 +136,7 @@ export default function SavingTypesSetupPage() {
                                             <TableHead>Product Name</TableHead>
                                             <TableHead>Interest APY</TableHead>
                                             <TableHead>Guarantee Role</TableHead>
+                                            <TableHead>Rules</TableHead>
                                             <TableHead>Accounting Control</TableHead>
                                             <TableHead>Action</TableHead>
                                         </TableRow>
@@ -143,8 +144,8 @@ export default function SavingTypesSetupPage() {
                                     <TableBody>
                                         {isLoading ? (
                                             <TableRow>
-                                                <TableCell colSpan={5} className="p-6">
-                                                    <TableSkeleton rows={5} cols={5} />
+                                                <TableCell colSpan={6} className="p-6">
+                                                    <TableSkeleton rows={5} cols={6} />
                                                 </TableCell>
                                             </TableRow>
                                         ) : savingTypes?.length > 0 ? (
@@ -162,6 +163,19 @@ export default function SavingTypesSetupPage() {
                                                         ) : (
                                                             <div className="text-stone-900 font-medium text-[10px] uppercase">Standard Only</div>
                                                         )}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <div className="flex flex-wrap gap-1 text-[10px]">
+                                                            <span className={`rounded px-1.5 py-0.5 ${type.is_withdrawable === false ? "bg-stone-100 text-stone-500" : "bg-emerald-50 text-emerald-700"}`}>
+                                                                {type.is_withdrawable === false ? "Not withdrawable" : "Withdrawable"}
+                                                            </span>
+                                                            <span className={`rounded px-1.5 py-0.5 ${type.refundable_on_exit === false ? "bg-amber-50 text-amber-700" : "bg-stone-100 text-stone-600"}`}>
+                                                                {type.refundable_on_exit === false ? "Transferred on exit" : "Refunded on exit"}
+                                                            </span>
+                                                            {type.allow_payouts && (
+                                                                <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">Payout runs</span>
+                                                            )}
+                                                        </div>
                                                     </TableCell>
                                                     <TableCell>
                                                         {type.gl_account}
@@ -183,7 +197,7 @@ export default function SavingTypesSetupPage() {
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={5} className="text-center h-48 text-stone-900 italic py-12">
+                                                <TableCell colSpan={6} className="text-center h-48 text-stone-900 italic py-12">
                                                     Product List Empty
                                                 </TableCell>
                                             </TableRow>

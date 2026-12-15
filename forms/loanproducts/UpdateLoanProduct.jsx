@@ -23,6 +23,7 @@ import { Field, Form, Formik } from "formik";
 import { updateLoanProduct } from "@/services/loanproducts";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import toast from "react-hot-toast";
+import RepaymentRules, { REPAYMENT_RULE_DEFAULTS, repaymentRuleValues } from "@/components/loanproducts/RepaymentRules";
 import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
 function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
@@ -67,6 +68,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
             rule_max_active_loans_enabled: loanProduct?.rule_max_active_loans_enabled || false,
             max_active_loans: loanProduct?.max_active_loans || 1,
             ...insuranceValues(loanProduct),
+            ...repaymentRuleValues(loanProduct),
           }}
           enableReinitialize={true}
           onSubmit={async (values) => {
@@ -465,6 +467,8 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                   </div>
                 </div>
               </div>
+
+              <RepaymentRules values={values} setFieldValue={setFieldValue} />
 
               <InsuranceFields
                 values={values}

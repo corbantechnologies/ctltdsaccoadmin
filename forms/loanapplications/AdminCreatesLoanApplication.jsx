@@ -40,11 +40,13 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                 term_months: "",
                 monthly_payment: "",
                 charge_insurance: true,
+                net_pay: "",
             }}
             onSubmit={async (values, { setSubmitting }) => {
                 try {
                     // Clean payload based on calculation mode
                     const payload = { ...values };
+                    if (payload.net_pay === "") payload.net_pay = null;
                     if (values.calculation_mode === "fixed_term") {
                         payload.monthly_payment = null;
                     } else if (values.calculation_mode === "fixed_payment") {
@@ -221,6 +223,20 @@ export const AdminCreatesLoanApplicationForm = ({ onSuccess }) => {
                                 }}
                             </Field>
                         </div>
+
+                        {/* Net pay, when the product checks ability to pay */}
+                        {availableProducts.find((p) => p.name === values.product)?.rule_net_pay_enabled && (
+                            <div className="space-y-2">
+                                <Label htmlFor="net_pay" className="text-sm">
+                                    Member&apos;s monthly net pay (KES)
+                                </Label>
+                                <Field as={Input} id="net_pay" name="net_pay" type="number" placeholder="e.g. 45000" className="h-11 w-full" />
+                                <p className="text-xs text-stone-500">
+                                    The instalment can&apos;t be more than{" "}
+                                    {availableProducts.find((p) => p.name === values.product)?.max_instalment_percent_of_net_pay}% of this.
+                                </p>
+                            </div>
+                        )}
 
                         {/* Term Months (Conditional) */}
                         {values.calculation_mode === "fixed_term" && (

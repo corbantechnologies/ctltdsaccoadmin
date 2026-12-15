@@ -24,6 +24,7 @@ import { Field, Form, Formik } from "formik";
 import { createLoanProduct } from "@/services/loanproducts";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import toast from "react-hot-toast";
+import RepaymentRules, { REPAYMENT_RULE_DEFAULTS, repaymentRuleValues } from "@/components/loanproducts/RepaymentRules";
 import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
 function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
@@ -67,6 +68,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
             rule_max_active_loans_enabled: false,
             max_active_loans: 1,
             ...INSURANCE_DEFAULTS,
+            ...REPAYMENT_RULE_DEFAULTS,
           }}
           onSubmit={async (values) => {
             try {
@@ -486,6 +488,8 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
                   </div>
                 </div>
               </div>
+
+              <RepaymentRules values={values} setFieldValue={setFieldValue} />
 
               <InsuranceFields
                 values={values}

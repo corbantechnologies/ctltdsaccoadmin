@@ -42,6 +42,7 @@ import {
   Users,
   Wallet,
   Wrench,
+  FileSpreadsheet,
   X as XIcon,
 } from "lucide-react";
 import SupportCount from "@/components/support/SupportCount";
@@ -74,6 +75,7 @@ const getSections = () => [
       { label: "Dashboard", href: "/sacco-admin/dashboard", icon: LayoutDashboard },
       { label: "Support Desk", href: "/sacco-admin/support", icon: LifeBuoy, count: true },
       { label: "Members", href: "/sacco-admin/members", icon: Users },
+      { label: "Member Exits", href: "/sacco-admin/member-exits", icon: LogOut },
     ],
   },
   {
@@ -82,6 +84,7 @@ const getSections = () => [
       { label: "Savings Accounts", href: "/sacco-admin/saving-accounts", icon: PiggyBank },
       { label: "Deposits", href: "/sacco-admin/saving-deposits", icon: ArrowDownToLine },
       ...(SACCO_CONFIG.enableWithdrawals ? [{ label: "Withdrawals", href: "/sacco-admin/withdrawals", icon: Wallet }] : []),
+      { label: "Payout Runs", href: "/sacco-admin/payouts", icon: HandCoins },
       { label: "Savings Types", href: "/sacco-admin/setup/saving-types", icon: Tags },
     ],
   },
@@ -97,6 +100,7 @@ const getSections = () => [
     items: [
       { label: "Loans", href: "/sacco-admin/loans", icon: Landmark },
       { label: "Loan Applications", href: "/sacco-admin/loan-applications", icon: FileText },
+      { label: "Checkoff", href: "/sacco-admin/loans/checkoff", icon: FileSpreadsheet },
       { label: "Loan Products", href: "/sacco-admin/setup/loan-products", icon: Package },
       { label: "Onboard Existing Loans", href: "/sacco-admin/onboarding/loans", icon: HandCoins },
     ],

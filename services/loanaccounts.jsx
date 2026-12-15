@@ -60,3 +60,22 @@ export const recordWrittenOffRecovery = async (reference, values, token) =>
 
 export const getLoanRecoveryEvents = async (reference, token) =>
   (await apiActions.get(`/api/v1/loanaccounts/${reference}/recovery-events/`, token))?.data;
+
+// Checkoff: what each employer should deduct from payslips this month, and
+// the upload of what they actually deducted.
+export const getCheckoff = async (params, token) =>
+  (await apiActions.get("/api/v1/loanaccounts/checkoff/", { ...token, params })).data;
+export const downloadCheckoffCsv = async (params, token) =>
+  (await apiActions.get("/api/v1/loanaccounts/checkoff/", { ...token, params: { ...params, file: "csv" }, responseType: "blob" })).data;
+export const uploadCheckoff = async ({ file, payment_method, transaction_date, dry_run }, token) => {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("payment_method", payment_method);
+  form.append("transaction_date", transaction_date);
+  form.append("dry_run", dry_run ? "true" : "false");
+  const res = await apiActions.post("/api/v1/loanaccounts/checkoff/upload/", form, {
+    ...token,
+    headers: { ...(token?.headers || {}), "Content-Type": "multipart/form-data" },
+  });
+  return res.data;
+};

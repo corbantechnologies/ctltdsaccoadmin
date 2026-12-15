@@ -44,6 +44,8 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
             amount: "",
             is_everyone: false,
             can_exceed_limit: false, // if true, users can pay more than the amount
+            is_transferable: false,
+            refundable_on_exit: false,
             is_active: true,
             gl_account: "", //GLAccount name
           }}
@@ -140,6 +142,30 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                 <Label htmlFor="can_exceed_limit">
                   Can exceed amount limit?
                 </Label>
+              </div>
+
+              <div className="flex items-start space-x-2">
+                <Checkbox
+                  id="is_transferable"
+                  checked={values.is_transferable}
+                  onCheckedChange={(checked) => setFieldValue("is_transferable", checked)}
+                />
+                <div>
+                  <Label htmlFor="is_transferable">Share capital (transferable)</Label>
+                  <p className="text-xs text-stone-500">Members can transfer what they paid to another member, e.g. when they leave.</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-2">
+                <Checkbox
+                  id="refundable_on_exit"
+                  checked={values.refundable_on_exit}
+                  onCheckedChange={(checked) => setFieldValue("refundable_on_exit", checked)}
+                />
+                <div>
+                  <Label htmlFor="refundable_on_exit">Refunded when a member leaves</Label>
+                  <p className="text-xs text-stone-500">For refundable deposits. Leave off for membership fees.</p>
+                </div>
               </div>
 
               <div className="flex items-center space-x-2">
