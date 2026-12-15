@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { ArrowRight } from "lucide-react";
 import { useAccess } from "@/lib/access";
 import { AREAS, formatDate } from "./parts";
+import ApprovalsCard from "@/components/approvals/ApprovalsCard";
 
 export default function StaffHome() {
   const { data } = useSession();
@@ -21,6 +22,10 @@ export default function StaffHome() {
         <p className="mt-1 text-sm text-stone-600">
           You&apos;re signed in as staff{access.role ? ` (${access.role})` : ""}. These are the parts of the portal your role opens.
         </p>
+      </div>
+
+      <div className="mb-4">
+        <ApprovalsCard />
       </div>
 
       {daysLeft !== null && daysLeft <= 14 && (

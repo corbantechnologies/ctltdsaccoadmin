@@ -239,8 +239,10 @@ function Detail({ upload, onDone }) {
   );
 }
 
-export default function StagedUploads({ sessionId }) {
-  const { data: uploads = [], isLoading } = useStagedUploads(sessionId);
+export default function StagedUploads({ sessionId, onlyWaiting = false }) {
+  const { data: all = [], isLoading } = useStagedUploads(sessionId);
+  // The Approvals page shows only what still waits.
+  const uploads = onlyWaiting ? all.filter((u) => u.status === "awaiting") : all;
   const [open, setOpen] = useState(null);
   const waiting = uploads.filter((u) => u.status === "awaiting").length;
 
@@ -261,7 +263,7 @@ export default function StagedUploads({ sessionId }) {
           <Loader2 className="h-4 w-4 animate-spin" /> Loading uploads…
         </div>
       ) : uploads.length === 0 ? (
-        <p className="px-4 py-4 text-sm text-stone-500">No uploads yet in this session.</p>
+        <p className="px-4 py-4 text-sm text-stone-500">{onlyWaiting ? "No uploads are waiting." : "No uploads yet in this session."}</p>
       ) : (
         <div className="mt-3 overflow-x-auto border-t border-stone-200">
           <table className={TABLE}>
