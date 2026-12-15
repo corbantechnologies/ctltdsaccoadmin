@@ -27,7 +27,28 @@ import toast from "react-hot-toast";
 import RepaymentRules, { REPAYMENT_RULE_DEFAULTS, repaymentRuleValues } from "@/components/loanproducts/RepaymentRules";
 import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
-function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
+// Every setting copied when a product is duplicated (the name gets " (copy)").
+const COPY_FIELDS = [
+  "interest_method", "interest_rate", "processing_fee_type", "processing_fee", "processing_fee_fixed_amount",
+  "is_onboarding_only", "gl_principal_asset", "gl_penalty_revenue", "gl_interest_revenue",
+  "gl_processing_fee_revenue", "min_principal_amount", "max_principal_amount", "min_term_months",
+  "max_term_months", "rule_savings_multiplier_enabled", "max_savings_multiplier",
+  "rule_first_time_applicant_enabled", "first_time_max_savings_percent", "first_time_max_principal",
+  "first_time_min_membership_days", "rule_min_membership_days_enabled", "min_membership_days",
+  "rule_max_active_loans_enabled", "max_active_loans",
+];
+
+function copiedValues(source) {
+  if (!source) return {};
+  const out = { name: `${source.name} (copy)` };
+  COPY_FIELDS.forEach((f) => {
+    if (source[f] !== undefined && source[f] !== null) out[f] = source[f];
+  });
+  return { ...out, ...insuranceValues(source), ...repaymentRuleValues(source) };
+}
+
+// `source`: a product to duplicate. The form opens with all its settings.
+function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes, source = null }) {
   const [loading, setLoading] = useState(false);
   const token = useAxiosAuth();
   const { data: glAccounts, isLoading: isLoadingGL } = useFetchGLAccounts();
@@ -37,8 +58,13 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
       <DialogContent className="w-[95vw] sm:max-w-4xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
-            Create New Loan Type
+            {source ? `Duplicate ${source.name}` : "Create New Loan Type"}
           </DialogTitle>
+          {source && (
+            <p className="text-xs text-stone-500">
+              All settings are copied. Give it a new name, change what differs, and save. The original is not changed.
+            </p>
+          )}
         </DialogHeader>
         <Formik
           initialValues={{
@@ -69,7 +95,9 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes }) {
             max_active_loans: 1,
             ...INSURANCE_DEFAULTS,
             ...REPAYMENT_RULE_DEFAULTS,
+            ...copiedValues(source),
           }}
+          enableReinitialize={true}
           onSubmit={async (values) => {
             try {
               setLoading(true);

@@ -20,6 +20,7 @@ import {
     ArrowLeft,
     HandCoins,
     Pencil,
+    Copy,
     Plus,
     FileUp,
     ListFilter,
@@ -57,6 +58,7 @@ export default function LoanProductsSetupPage() {
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState(null);
+    const [duplicateSource, setDuplicateSource] = useState(null);
 
     return (
         <div className="w-full space-y-6">
@@ -133,7 +135,7 @@ export default function LoanProductsSetupPage() {
                                             <TableHead>Interest / Fee</TableHead>
                                             <TableHead>Ledger Tracking</TableHead>
                                             <TableHead>Status</TableHead>
-                                            <TableHead>Action</TableHead>
+                                            <TableHead>Actions</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -194,6 +196,16 @@ export default function LoanProductsSetupPage() {
                                                         >
                                                             <Pencil className="h-4 w-4" />
                                                         </Button>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            title="Duplicate"
+                                                            aria-label={`Duplicate ${p.name}`}
+                                                            className="h-8 w-8 text-stone-400 hover:text-[var(--accent)] hover:bg-white border-transparent hover:border-stone-200 border"
+                                                            onClick={() => setDuplicateSource(p)}
+                                                        >
+                                                            <Copy className="h-4 w-4" />
+                                                        </Button>
                                                     </TableCell>
                                                 </TableRow>
                                             ))
@@ -227,6 +239,12 @@ export default function LoanProductsSetupPage() {
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
                 refetchLoanTypes={refetch}
+            />
+            <CreateLoanProductModal
+                isOpen={!!duplicateSource}
+                onClose={() => setDuplicateSource(null)}
+                refetchLoanTypes={refetch}
+                source={duplicateSource}
             />
             <UpdateLoanProductModal
                 isOpen={isUpdateModalOpen}
