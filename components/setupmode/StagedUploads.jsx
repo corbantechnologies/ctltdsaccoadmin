@@ -150,12 +150,13 @@ function Detail({ upload, onDone }) {
   const act = async (action) => {
     if (action === "undo" && note.trim().length < 5) return toast.error("Say why this upload is being undone.");
     if (action === "approve" && !(await confirmToast("Save this upload for real?", { confirmLabel: "Approve and save" }))) return;
+    if (action === "withdraw" && !(await confirmToast("Withdraw this upload? Nothing from it is saved. You can upload a corrected file afterwards.", { confirmLabel: "Withdraw upload", danger: true }))) return;
     if (action === "undo" && !(await confirmToast("Undo everything this upload saved? Payments are reversed and loans and members it added are removed.", { confirmLabel: "Undo upload", danger: true }))) return;
     setBusy(action);
     setMismatch(null);
     try {
       await decideStagedUpload(upload.id, action, note.trim(), token);
-      toast.success(action === "approve" ? "Approved and saved." : action === "reject" ? "Rejected. Nothing was saved." : "Upload undone.");
+      toast.success(action === "approve" ? "Approved and saved." : action === "reject" ? "Rejected. Nothing was saved." : action === "withdraw" ? "Withdrawn. Nothing was saved." : "Upload undone.");
       qc.invalidateQueries({ queryKey: ["setup-mode"] });
       onDone?.();
     } catch (err) {
@@ -198,7 +199,7 @@ function Detail({ upload, onDone }) {
         </div>
       )}
 
-      {(data.can_decide || data.can_undo) && (
+      {(data.can_decide || data.can_undo || data.can_withdraw) && (
         <div className="space-y-2 border-t border-stone-200 pt-3">
           <textarea
             rows={2}
@@ -217,6 +218,11 @@ function Detail({ upload, onDone }) {
                   <X className="h-4 w-4" /> Reject
                 </Button>
               </>
+            )}
+            {data.can_withdraw && !data.can_decide && (
+              <Button size="sm" variant="outline" disabled={!!busy} onClick={() => act("withdraw")}>
+                {busy === "withdraw" ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />} Withdraw my upload
+              </Button>
             )}
             {data.can_undo && (
               <Button size="sm" variant="outline" disabled={!!busy} onClick={() => act("undo")}>

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Download,
   FileSpreadsheet,
+  FileUp,
   HandCoins,
   Landmark,
   Loader2,
@@ -133,15 +134,20 @@ function Uploader({ kind, token, onDone }) {
         <Button variant="outline" className="gap-2" onClick={() => downloadTemplate(kind, token).catch(() => toast.error("Could not download the template."))}>
           <Download className="w-4 h-4" /> Download template
         </Button>
-        <input
-          type="file"
-          accept=".csv"
-          className="text-sm"
-          onChange={(e) => {
-            setFile(e.target.files?.[0] || null);
-            setResult(null);
-          }}
-        />
+        <label className="flex min-h-11 w-full sm:w-auto cursor-pointer items-center gap-2 rounded-md border-2 border-dashed border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:border-[var(--primary)] hover:text-[var(--primary)]">
+          <FileUp className="w-5 h-5 shrink-0" />
+          <span className="truncate">{file ? file.name : "Choose the filled-in CSV file"}</span>
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            className="sr-only"
+            onChange={(e) => {
+              setFile(e.target.files?.[0] || null);
+              setResult(null);
+              e.target.value = "";
+            }}
+          />
+        </label>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy || !file} variant="outline" className="gap-2" onClick={() => run(true)}>
