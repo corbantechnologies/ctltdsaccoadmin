@@ -187,6 +187,8 @@ function Results({ result }) {
             <tr>
               <th className="p-2">Row</th>
               <th className="p-2">Result</th>
+              <th className="p-2">Member</th>
+              <th className="p-2">Product</th>
               <th className="p-2">Loan</th>
               <th className="p-2 text-right">Principal owed</th>
               <th className="p-2 text-right">Balance owed</th>
@@ -201,6 +203,11 @@ function Results({ result }) {
               <tr key={r.row} className={r.status === "Success" ? "" : "bg-red-50"}>
                 <td className="p-2">{r.row}</td>
                 <td className="p-2">{r.status === "Success" ? "OK" : "Error"}</td>
+                <td className="p-2 whitespace-nowrap">
+                  <span className="font-medium text-stone-800">{r.member_no || ""}</span>
+                  {r.member_name && <span className="block text-[11px] text-stone-500">{r.member_name}</span>}
+                </td>
+                <td className="p-2">{r.product || ""}</td>
                 <td className="p-2">{r.account_number || ""}</td>
                 <td className="p-2 text-right">{r.outstanding_principal ? money(r.outstanding_principal) : ""}</td>
                 <td className="p-2 text-right">{r.outstanding_balance ? money(r.outstanding_balance) : ""}</td>
