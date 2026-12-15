@@ -22,6 +22,8 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { createSavingType } from "@/services/savingtypes";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import { Field, Form, Formik } from "formik";
+import { apiError } from "@/components/accounting/ui";
+import SavingTypeRules, { SAVING_TYPE_RULE_DEFAULTS, savingTypeRuleValues } from "@/components/savings/SavingTypeRules";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -42,6 +44,7 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
             interest_rate: 0,
             can_guarantee: true,
             gl_account: "", //GL Account Name
+            ...SAVING_TYPE_RULE_DEFAULTS,
           }}
           onSubmit={async (values) => {
                         try {
@@ -51,7 +54,7 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
                             onClose();
                             refetchSavingTypes();
                         } catch (error) {
-                            toast?.error("Failed to create saving type!");
+                            toast?.error(apiError(error, "Failed to create saving type!"));
                         } finally {
                             setLoading(false);
                         }
@@ -119,6 +122,7 @@ const CreateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes }) => {
                   Can be used as guarantee?
                 </Label>
               </div>
+              <SavingTypeRules />
               <DialogFooter>
                 <Button
                   type="button"

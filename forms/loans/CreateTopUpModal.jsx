@@ -14,7 +14,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Field, Form, Formik } from "formik";
-import { createLoanTopUp, disburseLoanTopUp, previewLoanTopUp } from "@/services/loantopups";
+import { createLoanTopUp, disburseLoanTopUp, previewLoanTopUp, rejectLoanTopUp } from "@/services/loantopups";
+import { apiError } from "@/components/accounting/ui";
 import { useFetchPaymentAccounts } from "@/hooks/paymentaccounts/actions";
 import { formatCurrency } from "@/lib/utils";
 import { Calculator, CheckCircle2, ChevronDown, ChevronUp, Info, Loader2, Sparkles } from "lucide-react";
@@ -53,7 +54,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
       toast.success("Schedule preview calculated!");
     } catch (err) {
       setPreview(null);
-      toast.error(err?.response?.data?.detail || "Failed to calculate preview.");
+      toast.error(apiError(err, "Failed to calculate preview."));
     } finally {
       setPreviewLoading(false);
     }
@@ -93,9 +94,10 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
               return;
             }
             setLoading(true);
+            let created = null;
             try {
               // 1. Create Top Up
-              const topUpData = await createLoanTopUp(
+              created = await createLoanTopUp(
                 {
                   loan_account: loan.reference,
                   top_up_amount: values.top_up_amount,
@@ -109,7 +111,7 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
 
               // 2. Disburse Top Up immediately
               await disburseLoanTopUp(
-                topUpData.reference,
+                created.reference,
                 {
                   payment_method: values.payment_method,
                   top_up_date: values.top_up_date || undefined,
@@ -122,7 +124,17 @@ export default function CreateTopUpModal({ isOpen, onClose, refetchLoan, loan })
               if (refetchLoan) refetchLoan();
               window.location.reload();
             } catch (error) {
-              toast.error(error?.response?.data?.detail || "Failed to process top-up!");
+              // Show the API's reason (it is usually on a field, not "detail").
+              toast.error(apiError(error, "Failed to process top-up!"), { duration: 8000 });
+              // A top-up that was created but not disbursed would block the
+              // next try ("already has a pending top-up"), so cancel it.
+              if (created?.reference) {
+                try {
+                  await rejectLoanTopUp(created.reference, token);
+                } catch (_) {
+                  /* leave it; the loan page shows pending top-ups */
+                }
+              }
             } finally {
               setLoading(false);
             }

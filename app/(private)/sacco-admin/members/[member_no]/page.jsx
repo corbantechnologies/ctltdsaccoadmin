@@ -55,6 +55,9 @@ import StaffAccessNote from "@/components/staff/StaffAccessNote";
 import { useAccess } from "@/lib/access";
 import UpdateMemberDetails from "@/forms/members/UpdateMemberDetails";
 import UpdateMemberLogin from "@/forms/members/UpdateMemberLogin";
+import MoveSavingsModal from "@/forms/transfers/MoveSavingsModal";
+import TransferSharesModal from "@/forms/transfers/TransferSharesModal";
+import { ArrowLeftRight, Repeat, LogOut } from "lucide-react";
 import { useFetchLoanProducts } from "@/hooks/loanproducts/actions";
 import { useFetchMemberSummary } from "@/hooks/summary/actions";
 import MemberFinancialSummary from "@/components/members/dashboard/MemberFinancialSummary";
@@ -130,6 +133,8 @@ function MemberDetail() {
   const access = useAccess();
   const [detailsModal, setDetailsModal] = useState(false);
   const [loginModal, setLoginModal] = useState(false);
+  const [moveModal, setMoveModal] = useState(false);
+  const [sharesModal, setSharesModal] = useState(false);
   const [isReverseModalOpen, setIsReverseModalOpen] = useState(false);
   const [selectedFeePaymentForReversal, setSelectedFeePaymentForReversal] = useState(null);
 
@@ -371,6 +376,12 @@ function MemberDetail() {
                   >
                     {member?.is_active ? "Active" : "Inactive"}
                   </Badge>
+                  {member?.membership_status && member.membership_status !== "Active" && (
+                    <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800">
+                      {member.membership_status}
+                      {member.exit_date ? ` ${member.exit_date}` : ""}
+                    </Badge>
+                  )}
                 </div>
               </div>
 
@@ -424,6 +435,32 @@ function MemberDetail() {
                         <Mail className="h-4 w-4" />
                         Member No. & Email
                       </Button>
+
+                      <Button
+                        variant="ghost"
+                        onClick={() => setMoveModal(true)}
+                        className="justify-start font-normal h-9 w-full flex items-center gap-2"
+                      >
+                        <ArrowLeftRight className="h-4 w-4" />
+                        Move Savings
+                      </Button>
+
+                      <Button
+                        variant="ghost"
+                        onClick={() => setSharesModal(true)}
+                        className="justify-start font-normal h-9 w-full flex items-center gap-2"
+                      >
+                        <Repeat className="h-4 w-4" />
+                        Transfer Shares
+                      </Button>
+
+                      <Link
+                        href={`/sacco-admin/member-exits/new?member=${encodeURIComponent(member_no)}`}
+                        className="inline-flex justify-start items-center gap-2 h-9 w-full rounded-md px-4 text-sm hover:bg-stone-100"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        Exit Member
+                      </Link>
 
                       <Button
                         variant="ghost"
@@ -1045,6 +1082,18 @@ function MemberDetail() {
           isOpen={loginModal}
           onClose={() => setLoginModal(false)}
           refetchMember={handleRefreshAll}
+          member={member}
+        />
+        <MoveSavingsModal
+          isOpen={moveModal}
+          onClose={() => setMoveModal(false)}
+          onDone={handleRefreshAll}
+          member={member}
+        />
+        <TransferSharesModal
+          isOpen={sharesModal}
+          onClose={() => setSharesModal(false)}
+          onDone={handleRefreshAll}
           member={member}
         />
         <ReversePaymentModal

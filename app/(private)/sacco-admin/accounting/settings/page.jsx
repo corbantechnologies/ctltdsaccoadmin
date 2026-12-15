@@ -6,12 +6,10 @@ import toast from "react-hot-toast";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchAccountingSettings } from "@/hooks/accounting/actions";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
-import { useFetchSavingsTypes } from "@/hooks/savingtypes/actions";
 import { setupAccounting, updateAccountingSettings } from "@/services/accounting";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, Loading, PageShell, apiError, inputClass } from "@/components/accounting/ui";
-import { SACCO_CONFIG } from "@/lib/sacco-config";
 
 const GL_FIELDS = [
   ["suspense_gl", "Suspense (unallocated receipts)", "LIABILITY"],
@@ -25,6 +23,7 @@ const GL_FIELDS = [
   ["opening_balance_equity_gl", "Opening balance equity", "EQUITY"],
   ["bad_debts_recovered_gl", "Bad debts recovered (income on written-off loans)", "REVENUE"],
   ["guarantor_recovery_gl", "Guarantor recovery clearing", "LIABILITY"],
+  ["member_exit_gl", "Member exit clearing", "LIABILITY"],
 ];
 
 function AccountingSettings() {
@@ -32,7 +31,6 @@ function AccountingSettings() {
   const { data: settings, isLoading, refetch } = useFetchAccountingSettings();
   const { data: glAccounts, refetch: refetchGL } = useFetchGLAccounts();
   const queryClient = useQueryClient();
-  const { data: savingTypes } = useFetchSavingsTypes();
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -45,7 +43,9 @@ function AccountingSettings() {
         withholding_tax_rate: settings.withholding_tax_rate,
         arrears_after_days: settings.arrears_after_days ?? 1,
         default_after_days: settings.default_after_days ?? 90,
-        non_withdrawable_saving_types: settings.non_withdrawable_saving_types || [],
+        exit_notice_days: settings.exit_notice_days ?? 0,
+        exit_share_refund_allowed: settings.exit_share_refund_allowed ?? false,
+        deceased_share_refund_allowed: settings.deceased_share_refund_allowed ?? true,
         provisioning_rates: settings.provisioning_rates || [],
       });
     }
@@ -103,13 +103,7 @@ function AccountingSettings() {
     setForm({ ...form, provisioning_rates: rates });
   };
 
-  const toggleType = (name) => {
-    const list = form.non_withdrawable_saving_types;
-    setForm({
-      ...form,
-      non_withdrawable_saving_types: list.includes(name) ? list.filter((n) => n !== name) : [...list, name],
-    });
-  };
+  const setCheck = (k) => (e) => setForm({ ...form, [k]: e.target.checked });
 
   if (isLoading || !form) return <Loading />;
 
@@ -180,23 +174,35 @@ function AccountingSettings() {
             <Field label="Default withholding tax (%)">
               <input type="number" step="0.01" min="0" className={inputClass} value={form.withholding_tax_rate} onChange={set("withholding_tax_rate")} />
             </Field>
-            {SACCO_CONFIG.enableWithdrawals && (
-            <div className="md:col-span-3">
-              <p className="text-sm font-medium text-stone-700 mb-2">Members cannot withdraw from:</p>
-              <div className="flex flex-wrap gap-4">
-                {(savingTypes || []).map((t) => (
-                  <label key={t.reference} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={form.non_withdrawable_saving_types.includes(t.name)}
-                      onChange={() => toggleType(t.name)}
-                    />
-                    {t.name}
-                  </label>
-                ))}
-              </div>
-            </div>
-            )}
+            <p className="md:col-span-3 text-xs text-stone-500">
+              Which saving types members can withdraw is set on each saving type (Setup &gt; Saving Types).
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Member exit</CardTitle>
+            <CardDescription>Your by-laws for members who leave or die. Used by Members &gt; Exits.</CardDescription>
+          </CardHeader>
+          <CardContent className="grid md:grid-cols-3 gap-4">
+            <Field label="Notice period (days)" hint="0 = the exit can be completed straight away.">
+              <input type="number" min="0" className={inputClass} value={form.exit_notice_days} onChange={set("exit_notice_days")} />
+            </Field>
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" className="mt-1" checked={form.exit_share_refund_allowed} onChange={setCheck("exit_share_refund_allowed")} />
+              <span>
+                The SACCO may buy back a leaving member&apos;s share capital
+                <span className="block text-xs text-stone-500">Off: share capital must be transferred to another member.</span>
+              </span>
+            </label>
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" className="mt-1" checked={form.deceased_share_refund_allowed} onChange={setCheck("deceased_share_refund_allowed")} />
+              <span>
+                Pay a deceased member&apos;s share capital to their beneficiaries
+                <span className="block text-xs text-stone-500">Off: it must be transferred to another member.</span>
+              </span>
+            </label>
           </CardContent>
         </Card>
 
