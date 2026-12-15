@@ -9,6 +9,7 @@ import {
   ArrowDownToLine,
   ArrowLeftRight,
   BookOpen,
+  ClipboardCheck,
   Building2,
   CalendarCheck,
   CalendarRange,
@@ -46,6 +47,7 @@ import {
   X as XIcon,
 } from "lucide-react";
 import SupportCount from "@/components/support/SupportCount";
+import ApprovalsCount from "@/components/approvals/ApprovalsCount";
 import SetupModeBanner from "@/components/setupmode/SetupModeBanner";
 import { canOpen, useAccess } from "@/lib/access";
 
@@ -73,7 +75,8 @@ const getSections = () => [
     section: null,
     items: [
       { label: "Dashboard", href: "/sacco-admin/dashboard", icon: LayoutDashboard },
-      { label: "Support Desk", href: "/sacco-admin/support", icon: LifeBuoy, count: true },
+      { label: "Approvals", href: "/sacco-admin/approvals", icon: ClipboardCheck, count: "approvals" },
+      { label: "Support Desk", href: "/sacco-admin/support", icon: LifeBuoy, count: "support" },
       { label: "Members", href: "/sacco-admin/members", icon: Users },
       { label: "Member Exits", href: "/sacco-admin/member-exits", icon: LogOut },
     ],
@@ -194,7 +197,8 @@ function Nav({ onNavigate }) {
                 }`}>
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
                 <span className="min-w-0 flex-1 truncate">{label}</span>
-                {count && <SupportCount />}
+                {count === "support" && <SupportCount />}
+                {count === "approvals" && <ApprovalsCount />}
               </Link>
             ))}
           </div>

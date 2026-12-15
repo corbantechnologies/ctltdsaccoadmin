@@ -1,0 +1,21 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import useAxiosAuth from "../authentication/useAxiosAuth";
+import { getApprovals } from "@/services/approvals";
+
+const hasToken = (token) => !!token?.headers?.Authorization && !/undefined|null/.test(token.headers.Authorization);
+
+/**
+ * What is waiting on admins. Kept under the "setup-mode" key so approving or
+ * rejecting an upload refreshes it straight away.
+ */
+export function useApprovals(summary = false) {
+  const token = useAxiosAuth();
+  return useQuery({
+    queryKey: ["setup-mode", "approvals", summary ? "summary" : "full"],
+    queryFn: () => getApprovals(summary, token),
+    enabled: hasToken(token),
+    refetchInterval: 60 * 1000,
+  });
+}

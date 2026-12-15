@@ -61,6 +61,7 @@ import toast from "react-hot-toast";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import CreateFeeTypeModal from "@/forms/feetypes/CreateFeeType";
 import StaffHome from "@/components/staff/StaffHome";
+import ApprovalsCard from "@/components/approvals/ApprovalsCard";
 import { useAccess } from "@/lib/access";
 
 const TableSkeleton = ({ rows = 5, cols = 4 }) => {
@@ -196,6 +197,9 @@ function SaccoAdminDashboard() {
           </div>
         </div>
       </div>
+
+      {/* What is waiting on admins */}
+      <ApprovalsCard />
 
       {/* Top 4 Executive KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
