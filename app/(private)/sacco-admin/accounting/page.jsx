@@ -6,6 +6,7 @@ import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import { useFetchJournalBatches } from "@/hooks/journalbatches/actions";
 import { useFetchJournalEntries } from "@/hooks/journalentries/actions";
 import CreateGLAccountModal from "@/forms/glaccounts/CreateGLAccount";
+import UpdateGLAccountModal from "@/forms/glaccounts/UpdateGLAccount";
 import JournalBatchDetails from "@/components/saccoadmin/accounting/JournalBatchDetails";
 import BulkJournalBatchCreate from "@/forms/journalbatches/BulkJournalBatchCreate";
 import BulkJournalBatchUploadCreate from "@/forms/journalbatches/BulkJournalBatchUploadCreate";
@@ -36,6 +37,7 @@ import {
     Filter,
     Plus,
     Eye,
+    Pencil,
     BookOpen,
     List,
     Receipt,
@@ -66,6 +68,7 @@ export default function AccountingPage() {
 
     // States for GL Accounts
     const [createGLOpen, setCreateGLOpen] = useState(false);
+    const [editGL, setEditGL] = useState(null);
     const [glSearch, setGlSearch] = useState("");
     const { data: glAccounts, isLoading: isLoadingGL, refetch: refetchGL } = useFetchGLAccounts();
 
@@ -228,12 +231,18 @@ export default function AccountingPage() {
                                                     KES {Number(acc.balance).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                 </TableCell>
                                                 <TableCell>
-                                                    <Link href={`/sacco-admin/accounting/${acc.reference}`} target="_blank">
-                                                        <Button variant="ghost" size="sm" className="text-[var(--accent)] flex items-center gap-1 group">
-                                                            <Eye className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-                                                            View
+                                                    <div className="flex items-center gap-1">
+                                                        <Link href={`/sacco-admin/accounting/${acc.reference}`} target="_blank">
+                                                            <Button variant="ghost" size="sm" className="text-[var(--accent)] flex items-center gap-1 group">
+                                                                <Eye className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+                                                                View
+                                                            </Button>
+                                                        </Link>
+                                                        <Button variant="ghost" size="sm" className="flex items-center gap-1 text-stone-600" onClick={() => setEditGL(acc)}>
+                                                            <Pencil className="w-3.5 h-3.5" />
+                                                            Edit
                                                         </Button>
-                                                    </Link>
+                                                    </div>
                                                 </TableCell>
                                             </TableRow>
                                         ))}
@@ -607,6 +616,13 @@ export default function AccountingPage() {
                 isOpen={createGLOpen}
                 onClose={() => setCreateGLOpen(false)}
                 refetchGLAccounts={refetchGL}
+            />
+
+            <UpdateGLAccountModal
+                isOpen={!!editGL}
+                onClose={() => setEditGL(null)}
+                refetchGLAccounts={refetchGL}
+                glAccount={editGL}
             />
 
             <JournalBatchDetails

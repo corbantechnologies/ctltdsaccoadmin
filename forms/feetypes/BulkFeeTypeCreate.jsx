@@ -21,6 +21,8 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
         gl_account: "",
         is_everyone: false,
         can_exceed_limit: false,
+        is_transferable: false,
+        refundable_on_exit: false,
         is_active: true,
     };
 
@@ -169,6 +171,26 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
                                             className="w-3.5 h-3.5 accent-[var(--accent)]"
                                         />
                                         <Label htmlFor={`exceed-${index}`} className="text-[11px] cursor-pointer text-stone-600">Allow Overpay</Label>
+                                    </div>
+                                    <div className="flex items-center gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <input
+                                            type="checkbox"
+                                            id={`transferable-${index}`}
+                                            checked={!!fee.is_transferable}
+                                            onChange={(e) => handleInputChange(index, "is_transferable", e.target.checked)}
+                                            className="w-3.5 h-3.5 accent-[var(--accent)]"
+                                        />
+                                        <Label htmlFor={`transferable-${index}`} className="text-[11px] cursor-pointer text-stone-600">Share capital (transferable)</Label>
+                                    </div>
+                                    <div className="flex items-center gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <input
+                                            type="checkbox"
+                                            id={`refund-${index}`}
+                                            checked={!!fee.refundable_on_exit}
+                                            onChange={(e) => handleInputChange(index, "refundable_on_exit", e.target.checked)}
+                                            className="w-3.5 h-3.5 accent-[var(--accent)]"
+                                        />
+                                        <Label htmlFor={`refund-${index}`} className="text-[11px] cursor-pointer text-stone-600">Refunded on exit</Label>
                                     </div>
                                 </div>
                             </div>

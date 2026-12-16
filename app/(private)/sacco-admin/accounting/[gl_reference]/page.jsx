@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import PageSkeleton from "@/components/general/PageSkeleton";
 import { useParams, useRouter } from "next/navigation";
 import {
     ChevronLeft,
@@ -98,9 +99,7 @@ export default function GLAccountReferencePage() {
 
     if (isLoading) {
         return (
-            <div className="flex items-center justify-center min-h-[400px]">
-                <div className="animate-spin rounded h-8 w-8 border-b-2 border-[var(--accent)]"></div>
-            </div>
+            <PageSkeleton tiles={3} />
         );
     }
 
