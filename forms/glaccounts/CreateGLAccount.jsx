@@ -34,9 +34,9 @@ const CreateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, initialCode 
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-50 px-4 py-6 sm:px-6">
             <div
-                className="bg-white rounded shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200"
+                className="mx-auto w-full max-w-3xl overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}

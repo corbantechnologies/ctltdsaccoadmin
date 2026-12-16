@@ -404,9 +404,6 @@ export default function LoanAccountDetail({ params }) {
                 {/* Row 1: Outstanding Principal */}
                 <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50/40 transition-colors">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-600 shrink-0 mt-0.5">
-                      <Banknote className="h-5 w-5" />
-                    </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
@@ -428,8 +425,8 @@ export default function LoanAccountDetail({ params }) {
                       </div>
                     </div>
                   </div>
-                  <div className="text-left md:text-right shrink-0 pl-12 md:pl-0">
-                    <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900 tracking-tight">
+                  <div className="text-left md:text-right shrink-0 ">
+                    <p className="text-base font-semibold break-words text-stone-900 tracking-tight">
                       {formatCurrency(outstandingPrincipal)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">Remaining principal to be repaid</p>
@@ -439,9 +436,6 @@ export default function LoanAccountDetail({ params }) {
                 {/* Row 2: Outstanding Balance */}
                 <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50/40 transition-colors">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="p-2.5 rounded-lg bg-orange-50 text-[var(--accent)] shrink-0 mt-0.5">
-                      <TrendingDown className="h-5 w-5" />
-                    </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
@@ -463,8 +457,8 @@ export default function LoanAccountDetail({ params }) {
                       </div>
                     </div>
                   </div>
-                  <div className="text-left md:text-right shrink-0 pl-12 md:pl-0">
-                    <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900 tracking-tight">
+                  <div className="text-left md:text-right shrink-0 ">
+                    <p className="text-base font-semibold break-words text-stone-900 tracking-tight">
                       {formatCurrency(outstandingBalance)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">Remaining principal + accrued interest</p>
@@ -480,9 +474,6 @@ export default function LoanAccountDetail({ params }) {
                 {/* Row 3: Processing Fee */}
                 <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-stone-50/40 transition-colors">
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div className="p-2.5 rounded-lg bg-indigo-50 text-indigo-600 shrink-0 mt-0.5">
-                      <Receipt className="h-5 w-5" />
-                    </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
@@ -517,7 +508,7 @@ export default function LoanAccountDetail({ params }) {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 self-start md:self-center shrink-0 pl-12 md:pl-0">
+                  <div className="flex items-center gap-3 self-start md:self-center shrink-0 ">
                     {pendingProcessingFee > 0 ? (
                       <Button
                         size="sm"
@@ -536,7 +527,7 @@ export default function LoanAccountDetail({ params }) {
                       </div>
                     )}
                     <div className="text-left md:text-right">
-                      <p className="text-lg sm:text-xl xl:text-2xl font-semibold break-words text-stone-900 tracking-tight">
+                      <p className="text-base font-semibold break-words text-stone-900 tracking-tight">
                         {formatCurrency(totalProcessingFee)}
                       </p>
                       <p className="text-[11px] text-muted-foreground">Assessed fee</p>
@@ -579,8 +570,8 @@ export default function LoanAccountDetail({ params }) {
                       </p>
                     </div>
                   </div>
-                  <div className="text-left md:text-right shrink-0 pl-12 md:pl-0">
-                    <p className={`text-lg sm:text-xl xl:text-2xl font-semibold break-words tracking-tight ${
+                  <div className="text-left md:text-right shrink-0 ">
+                    <p className={`text-base font-semibold break-words tracking-tight ${
                       penaltiesOwed > 0 ? "text-red-600" : "text-stone-900"
                     }`}>
                       {formatCurrency(penaltiesOwed)}

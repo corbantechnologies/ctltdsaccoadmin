@@ -29,11 +29,11 @@ function Tiles({ summary }) {
     { label: "High or urgent", value: summary?.urgent, bad: true },
   ];
   return (
-    <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+    <div className="mb-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm">
       {tiles.map((t) => (
-        <div key={t.label} className="rounded-lg border border-stone-200 bg-white px-4 py-3 shadow-sm">
-          <p className="text-xs font-medium text-stone-500">{t.label}</p>
-          <p className={`mt-1 text-xl font-semibold tabular-nums sm:text-2xl ${t.bad && t.value ? "text-red-600" : "text-stone-900"}`}>{t.value ?? "–"}</p>
+        <div key={t.label} className="flex items-baseline gap-1.5">
+          <p className="text-stone-500">{t.label}</p>
+          <p className={`font-semibold tabular-nums ${t.bad && t.value ? "text-red-600" : "text-stone-900"}`}>{t.value ?? "–"}</p>
         </div>
       ))}
     </div>

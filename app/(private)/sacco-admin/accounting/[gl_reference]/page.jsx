@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/dialog";
 import BulkJournalBatchCreate from "@/forms/journalbatches/BulkJournalBatchCreate";
 
+import StatTiles from "@/components/general/StatTiles";
 export default function GLAccountReferencePage() {
     const { gl_reference } = useParams();
     const router = useRouter();
@@ -168,71 +169,14 @@ export default function GLAccountReferencePage() {
             </div>
 
             {/* Quick Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
-                    <CardContent className="p-6">
-                        <div className="flex items-center justify-between">
-                            <div className="space-y-1">
-                                <p className="text-xs text-stone-400 uppercase tracking-wider">Current Balance</p>
-                                <h3 className="text-xl text-stone-900 dark:text-stone-100 font-mono">
-                                    KES {Number(account.balance).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                                </h3>
-                            </div>
-                            <div className="w-12 h-12 rounded bg-stone-50 dark:bg-stone-800 flex items-center justify-center group-hover:bg-[var(--accent)]/10 transition-colors">
-                                <Wallet className="w-6 h-6 text-[var(--accent)]" />
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
-                    <CardContent className="p-6">
-                        <div className="flex items-center justify-between">
-                            <div className="space-y-1">
-                                <p className="text-xs text-stone-400 uppercase tracking-wider">Account Type</p>
-                                <h3 className="text-xl text-stone-900 dark:text-stone-100 capitalize">
-                                    {account.category?.toLowerCase()}
-                                </h3>
-                            </div>
-                            <div className="w-12 h-12 rounded bg-stone-50 dark:bg-stone-800 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
-                                <Tag className="w-6 h-6 text-blue-600" />
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
-                    <CardContent className="p-6">
-                        <div className="flex items-center justify-between">
-                            <div className="space-y-1">
-                                <p className="text-xs text-stone-400 uppercase tracking-wider">Total Debits</p>
-                                <h3 className="text-xl text-emerald-600 font-mono">
-                                    KES {totals.debit.toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                                </h3>
-                            </div>
-                            <div className="w-12 h-12 rounded bg-emerald-50 flex items-center justify-center group-hover:bg-emerald-100 transition-colors">
-                                <ArrowUpRight className="w-6 h-6 text-emerald-600" />
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-sm bg-white dark:bg-stone-900 overflow-hidden group hover:shadow-sm transition-all">
-                    <CardContent className="p-6">
-                        <div className="flex items-center justify-between">
-                            <div className="space-y-1">
-                                <p className="text-xs text-stone-400 uppercase tracking-wider">Total Credits</p>
-                                <h3 className="text-xl text-rose-600 font-mono">
-                                    KES {totals.credit.toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                                </h3>
-                            </div>
-                            <div className="w-12 h-12 rounded bg-rose-50 flex items-center justify-center group-hover:bg-rose-100 transition-colors">
-                                <ArrowDownLeft className="w-6 h-6 text-rose-600" />
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
+            <StatTiles
+              tiles={[
+                { label: "Current Balance", value: <>KES {Number(account.balance).toLocaleString(undefined, { minimumFractionDigits: 2 })}</> },
+                { label: "Account Type", value: account.category?.toLowerCase() },
+                { label: "Total Debits", value: <>KES {totals.debit.toLocaleString(undefined, { minimumFractionDigits: 2 })}</> },
+                { label: "Total Credits", value: <>KES {totals.credit.toLocaleString(undefined, { minimumFractionDigits: 2 })}</> },
+              ]}
+            />
 
             {/* Ledger Table */}
             <Card className="border-none shadow-sm bg-white dark:bg-stone-900 rounded">

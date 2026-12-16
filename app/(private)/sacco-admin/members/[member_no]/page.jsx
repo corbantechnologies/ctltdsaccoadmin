@@ -326,8 +326,8 @@ function MemberDetail() {
         </Breadcrumb>
 
         {/* Header Card */}
-        <Card className="overflow-hidden border-0 shadow-lg bg-gradient-to-br from-primary/5 to-primary/10">
-          <CardContent className="p-4 md:p-8">
+        <div className="border-b border-stone-200 pb-4">
+          <div>
             <div className="flex flex-col lg:flex-row items-center lg:items-center gap-6 text-center lg:text-left">
               <Avatar className="h-10 w-10 md:h-12 md:w-12 border-4 border-primary/20">
                 <AvatarFallback className="bg-primary text-white text-base md:text-lg">
@@ -483,8 +483,8 @@ function MemberDetail() {
                 </Popover>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Financial Summary */}
         <div className="mt-8">

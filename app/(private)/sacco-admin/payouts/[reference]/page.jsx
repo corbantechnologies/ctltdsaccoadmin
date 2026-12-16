@@ -163,7 +163,7 @@ export default function PayoutRunDetail() {
         </p>
       )}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm">
         <Stat label={`Members (${t.lines ?? 0})`} value={money(t.balance)} />
         <Stat label="To pay out" value={money(t.to_pay)} />
         <Stat label="To move" value={money(t.to_move)} />
@@ -274,9 +274,9 @@ export default function PayoutRunDetail() {
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded border bg-white p-3">
-      <p className="text-xs text-stone-500">{label}</p>
-      <p className="text-lg font-semibold">{value}</p>
+    <div className="flex items-baseline gap-1.5">
+      <span className="text-stone-500">{label}</span>
+      <span className="font-semibold tabular-nums">{value}</span>
     </div>
   );
 }

@@ -107,7 +107,7 @@ function MonthEnd() {
                   </ul>
                 </div>
               )}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm">
                 <Stat label="Outstanding principal" value={money(ageing.total_outstanding_principal)} />
                 <Stat label="Required provision" value={money(ageing.total_required_provision)} />
                 <Stat label="Non-performing" value={money(ageing.non_performing_principal)} />
@@ -241,9 +241,9 @@ function MonthEnd() {
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded border bg-white p-3">
-      <p className="text-xs text-stone-500">{label}</p>
-      <p className="text-lg font-semibold">{value}</p>
+    <div className="flex items-baseline gap-1.5">
+      <span className="text-stone-500">{label}</span>
+      <span className="font-semibold tabular-nums">{value}</span>
     </div>
   );
 }

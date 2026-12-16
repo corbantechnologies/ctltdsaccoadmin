@@ -1,26 +1,37 @@
 /**
- * A compact row of figures for the top of a list page.
- * tiles: [{ label, value, hint?, tone?: "default" | "good" | "bad" | "accent" }]
+ * The figures at the top of a page, as one slim line (no cards):
+ *   Members 120 · Active 110 · Owing KES 4,000
+ * tiles: [{ label, value, hint?, tone?: "default" | "good" | "bad" | "accent", href? }]
  */
+import Link from "next/link";
+
 const TONES = {
     default: "text-stone-900",
     good: "text-emerald-700",
     bad: "text-red-600",
+    warn: "text-amber-700",
     accent: "text-[var(--accent)]",
 };
 
-export default function StatTiles({ tiles = [] }) {
+export default function StatTiles({ tiles = [], className = "" }) {
+    const shown = tiles.filter(Boolean);
+    if (!shown.length) return null;
     return (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-lg border border-stone-200 bg-stone-200">
-            {tiles.map((t) => (
-                <div key={t.label} className="bg-white px-3.5 py-2.5 min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-400 truncate">{t.label}</p>
-                    <p className={`text-sm sm:text-base font-semibold tabular-nums truncate ${TONES[t.tone || "default"]}`}>
-                        {t.value}
-                    </p>
-                    {t.hint && <p className="text-[10px] text-stone-400 truncate">{t.hint}</p>}
-                </div>
-            ))}
-        </div>
+        <dl className={`flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm ${className}`}>
+            {shown.map((t) => {
+                const body = (
+                    <>
+                        <dt className="text-stone-500">{t.label}</dt>
+                        <dd className={`font-semibold tabular-nums ${TONES[t.tone || "default"]}`}>{t.value}</dd>
+                        {t.hint && <dd className="text-xs text-stone-400">{t.hint}</dd>}
+                    </>
+                );
+                return t.href ? (
+                    <Link key={t.label} href={t.href} className="flex items-baseline gap-1.5 hover:underline">{body}</Link>
+                ) : (
+                    <div key={t.label} className="flex items-baseline gap-1.5">{body}</div>
+                );
+            })}
+        </dl>
     );
 }

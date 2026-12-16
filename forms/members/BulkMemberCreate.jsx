@@ -162,8 +162,8 @@ function BulkMemberCreate({ closeModal, openModal }) {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6 backdrop-blur-sm transition-opacity">
-            <div className="w-full max-w-7xl h-full max-h-[90vh] bg-white rounded shadow-xl flex flex-col overflow-hidden relative isolate">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-50 px-4 py-6 sm:px-6">
+            <div className="mx-auto w-full max-w-7xl min-h-full bg-white rounded-lg border border-stone-200 shadow-sm flex flex-col relative isolate">
                 <div className="flex items-center justify-between px-6 py-4 border-b">
                     <h2 className="text-2xl font-semibold text-stone-900">
                         Bulk Create Members (Max 15)

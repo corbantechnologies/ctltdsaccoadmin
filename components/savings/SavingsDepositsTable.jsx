@@ -18,7 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/page-dialog";
 import { useUpdateSavingsDeposit } from "@/hooks/savingsdeposits/actions";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";

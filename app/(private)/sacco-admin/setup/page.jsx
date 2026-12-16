@@ -200,31 +200,24 @@ const SetupSkeleton = () => (
                 </div>
             )}
 
-            {/* Quick Navigation Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            {/* Setup steps (slim list, no cards) */}
+            <div className="flex flex-wrap gap-2 text-sm">
                 {setupSteps.map((step, idx) => (
-                    <Card
+                    <button
                         key={idx}
-                        className={`${step.disabled ? "opacity-40 cursor-not-allowed" : "hover:border-[var(--accent)] cursor-pointer transition-all hover:shadow-sm hover:-translate-y-0.5"} shadow-sm bg-white overflow-hidden group`}
+                        type="button"
+                        title={step.description}
+                        disabled={step.disabled}
                         onClick={() => !step.disabled && router.push(step.href)}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-stone-700 hover:border-stone-400 hover:text-stone-900 disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                        <CardHeader className="p-4 space-y-3">
-                            <div className="flex justify-between items-center">
-                                <div className={`p-2 rounded ${step.done ? "bg-green-50 text-green-600" : "bg-stone-50 text-stone-900"}`}>
-                                    <step.icon className="w-5 h-5" />
-                                </div>
-                                {step.done ? (
-                                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                                ) : (
-                                    <Circle className="w-4 h-4 text-stone-200" />
-                                )}
-                            </div>
-                            <div>
-                                <CardTitle className="text-base font-semibold text-stone-900">{step.title}</CardTitle>
-                                <CardDescription className="text-[10px]  text-stone-900 truncate">{step.description}</CardDescription>
-                            </div>
-                        </CardHeader>
-                    </Card>
+                        {step.done ? (
+                            <CheckCircle2 className="h-4 w-4 text-green-600" />
+                        ) : (
+                            <Circle className="h-4 w-4 text-stone-300" />
+                        )}
+                        {step.title}
+                    </button>
                 ))}
             </div>
 

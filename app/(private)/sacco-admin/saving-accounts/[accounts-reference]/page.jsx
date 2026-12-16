@@ -33,6 +33,7 @@ import { SACCO_CONFIG } from "@/lib/sacco-config";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import ReversePaymentModal from "@/forms/loans/ReversePaymentModal";
 import { Label } from "@/components/ui/label";
+import StatTiles from "@/components/general/StatTiles";
 import {
     Table,
     TableBody,
@@ -161,74 +162,14 @@ export default function SavingAccountReferencePage() {
             </div>
 
             {/* Account Summary Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="border-none shadow-sm bg-white">
-                    <CardContent className="p-6">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-blue-50 rounded">
-                                <Wallet className="w-6 h-6 text-[var(--accent)]" />
-                            </div>
-                            <div>
-                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Current Balance</p>
-                                <p className="text-xl font-semibold text-stone-900 font-mono tracking-tighter">
-                                    {formatCurrency(account.balance || 0)}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-sm bg-white">
-                    <CardContent className="p-6">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-emerald-50 rounded">
-                                <User className="w-6 h-6 text-emerald-600" />
-                            </div>
-                            <div>
-                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Member Owner</p>
-                                <Link 
-                                    href={`/sacco-admin/members/${account.member}`}
-                                    className="text-sm font-semibold text-stone-900 uppercase tracking-tight truncate max-w-[150px] hover:text-[var(--accent)] hover:underline block"
-                                >
-                                    {account.member_name}
-                                </Link>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-sm bg-white">
-                    <CardContent className="p-6">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-purple-50 rounded">
-                                <PiggyBank className="w-6 h-6 text-purple-600" />
-                            </div>
-                            <div>
-                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Product Type</p>
-                                <p className="text-sm font-semibold text-stone-900 line-clamp-1">
-                                    {account.account_type}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-sm bg-white">
-                    <CardContent className="p-6">
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 bg-orange-50 rounded">
-                                <Calendar className="w-6 h-6 text-orange-600" />
-                            </div>
-                            <div>
-                                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Created On</p>
-                                <p className="text-sm font-semibold text-stone-900 tracking-tight">
-                                    {new Date(account.created_at).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' })}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
+            <StatTiles
+              tiles={[
+                { label: "Current Balance", value: formatCurrency(account.balance || 0) },
+                { label: "Member Owner", value: account.member_name, href: `/sacco-admin/members/${account.member}` },
+                { label: "Product Type", value: account.account_type },
+                { label: "Created On", value: new Date(account.created_at).toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' }) },
+              ]}
+            />
 
             {/* Transactions Section */}
             <Card className="border-none shadow-sm">
