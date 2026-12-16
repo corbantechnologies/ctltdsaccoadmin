@@ -57,3 +57,8 @@ export const downloadFeeTypesTemplate = async (token) => {
 
     return response?.data;
 };
+// Monthly fees: months already charged, charge a month, or undo one.
+export const getFeeTypeCharges = async (reference, token) =>
+    (await apiActions.get(`/api/v1/feetypes/${reference}/charges/`, token)).data;
+export const chargeFeeTypeMonth = async (reference, values, token) =>
+    (await apiActions.post(`/api/v1/feetypes/${reference}/charges/`, values, token)).data;

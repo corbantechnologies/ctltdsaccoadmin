@@ -24,6 +24,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { createFeeType } from "@/services/feetypes";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import { Field, Form, Formik } from "formik";
+import FeeScheduleFields, { FEE_SCHEDULE_DEFAULTS, cleanFeeValues, feeScheduleValues } from "@/components/fees/FeeScheduleFields";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -48,11 +49,12 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
             refundable_on_exit: false,
             is_active: true,
             gl_account: "", //GLAccount name
+            ...FEE_SCHEDULE_DEFAULTS,
           }}
           onSubmit={async (values) => {
             setLoading(true);
             try {
-              await createFeeType(values, token);
+              await createFeeType(cleanFeeValues(values), token);
               toast?.success("Fee type created successfully!");
               onClose();
               refetchFeeTypes();
@@ -91,6 +93,8 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                   required
                 />
               </div>
+
+              <FeeScheduleFields />
 
               <div className="space-y-2">
                 <Label htmlFor="gl_account">

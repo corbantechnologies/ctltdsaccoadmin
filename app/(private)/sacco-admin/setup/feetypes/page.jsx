@@ -23,6 +23,7 @@ import {
     ArrowLeft,
     BadgePercent,
     Pencil,
+    CalendarPlus,
     Plus,
     FileUp,
     ListFilter,
@@ -32,6 +33,7 @@ import {
 
 import CreateFeeTypeModal from "@/forms/feetypes/CreateFeeType";
 import UpdateFeeTypeModal from "@/forms/feetypes/UpdateFeeType";
+import ChargeMonthDialog from "@/components/fees/ChargeMonthDialog";
 import BulkFeeTypeCreate from "@/forms/feetypes/BulkFeeTypeCreate";
 import BulkFeeTypeUploadCreate from "@/forms/feetypes/BulkFeeTypeUploadCreate";
 
@@ -58,7 +60,7 @@ export default function FeeTypesSetupPage() {
         refetch
     } = useFetchFeeTypes();
 
-    const { data: feeAccountsData, isLoading: isLoadingAccounts } = useFetchFeeAccounts();
+    const { data: feeAccountsData, isLoading: isLoadingAccounts, refetch: refetchAccounts } = useFetchFeeAccounts();
 
     // Per fee type: how many members carry it, how many have paid, and money in/out.
     const statsByType = useMemo(() => {
@@ -91,6 +93,7 @@ export default function FeeTypesSetupPage() {
         };
     }, [feetypes, statsByType]);
 
+    const [chargeFee, setChargeFee] = useState(null);
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [selectedFee, setSelectedFee] = useState(null);
@@ -237,8 +240,22 @@ export default function FeeTypesSetupPage() {
                                                         </TableCell>
                                                         <TableCell className="">
                                                             <div className="flex flex-col gap-1 text-[11px] text-stone-600">
-                                                                <span>{fee.is_everyone ? "Charged to every member" : "Charged to selected members"}</span>
-                                                                <span className="text-stone-400">{fee.can_exceed_limit ? "Members may pay more than the amount" : "Payments capped at the amount"}</span>
+                                                                <span>
+                                                                    {fee.frequency === "monthly" ? (
+                                                                        <span className="mr-1 rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-semibold text-sky-700">Monthly</span>
+                                                                    ) : null}
+                                                                    {fee.is_everyone ? "Charged to every member" : "Charged to selected members"}
+                                                                </span>
+                                                                {fee.frequency === "monthly" && (
+                                                                    <span className="text-stone-500">Last charged: {fee.last_charged_period || "not yet"}</span>
+                                                                )}
+                                                                {(fee.min_amount != null || fee.max_amount != null) && (
+                                                                    <span className="text-stone-500">
+                                                                        Payment {fee.min_amount != null ? `from ${formatCurrency(fee.min_amount)}` : ""}{fee.min_amount != null && fee.max_amount != null ? " " : ""}{fee.max_amount != null ? `up to ${formatCurrency(fee.max_amount)}` : ""}
+                                                                        {fee.strict_limits ? " (strict)" : " (guide)"}
+                                                                    </span>
+                                                                )}
+                                                                <span className="text-stone-400">{fee.can_exceed_limit ? "Members may pay more than they owe" : "Overpaying not allowed"}</span>
                                                             </div>
                                                         </TableCell>
                                                         <TableCell className="">
@@ -271,6 +288,17 @@ export default function FeeTypesSetupPage() {
                                                                         <Eye className="h-4 w-4" />
                                                                     </Button>
                                                                 </Link>
+                                                                {fee.frequency === "monthly" && (
+                                                                    <Button
+                                                                        variant="outline"
+                                                                        size="sm"
+                                                                        className="h-8 text-xs"
+                                                                        title="Charge a month to every active member"
+                                                                        onClick={() => setChargeFee(fee)}
+                                                                    >
+                                                                        <CalendarPlus className="mr-1 h-3.5 w-3.5" /> Charge month
+                                                                    </Button>
+                                                                )}
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
@@ -325,6 +353,8 @@ export default function FeeTypesSetupPage() {
                 refetchFeeTypes={refetch}
                 feeType={selectedFee}
             />
+
+            <ChargeMonthDialog feeType={chargeFee} onClose={() => setChargeFee(null)} onDone={() => { refetch?.(); refetchAccounts?.(); }} />
         </div>
     );
 }

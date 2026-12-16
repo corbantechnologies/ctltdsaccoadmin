@@ -19,6 +19,10 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
         name: "",
         interest_rate: 0,
         can_guarantee: true,
+        // Same rules as the single form (components/savings/SavingTypeRules).
+        is_withdrawable: true,
+        refundable_on_exit: true,
+        allow_payouts: false,
         gl_account: "", // GL Account Name
     };
 
@@ -160,6 +164,25 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
                                         <Label htmlFor={`guarantee-${index}`} className="text-xs cursor-pointer text-emerald-800">Can Guarantee Loans</Label>
                                     </div>
                                 </div>
+                            </div>
+                            <div className="mt-4 flex flex-wrap gap-2">
+                                {[
+                                    ["is_withdrawable", "Members can withdraw"],
+                                    ["refundable_on_exit", "Refunded when a member leaves"],
+                                    ["allow_payouts", "Can be paid out in payout runs"],
+                                ].map(([field, label]) => (
+                                    <label key={field} htmlFor={`${field}-${index}`}
+                                        className="flex cursor-pointer items-center gap-2 rounded border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs text-stone-700">
+                                        <input
+                                            type="checkbox"
+                                            id={`${field}-${index}`}
+                                            checked={!!type[field]}
+                                            onChange={(e) => handleInputChange(index, field, e.target.checked)}
+                                            className="h-3.5 w-3.5 accent-emerald-600"
+                                        />
+                                        {label}
+                                    </label>
+                                ))}
                             </div>
                         </div>
                     ))}

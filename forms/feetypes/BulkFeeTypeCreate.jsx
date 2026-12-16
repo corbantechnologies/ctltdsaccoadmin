@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkCreateFeeTypes } from "@/services/feetypes";
+import { cleanFeeValues } from "@/components/fees/FeeScheduleFields";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
@@ -21,6 +22,12 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
         gl_account: "",
         is_everyone: false,
         can_exceed_limit: false,
+        is_transferable: false,
+        refundable_on_exit: false,
+        frequency: "one_off",
+        min_amount: "",
+        max_amount: "",
+        strict_limits: false,
         is_active: true,
     };
 
@@ -55,7 +62,7 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
                 return;
             }
 
-            await bulkCreateFeeTypes({ fee_types: fees }, token);
+            await bulkCreateFeeTypes({ fee_types: fees.map(cleanFeeValues) }, token);
             toast.success("Fee Types created successfully!");
 
             // Persistence: Reset state but stay on page
@@ -169,6 +176,53 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
                                             className="w-3.5 h-3.5 accent-[var(--accent)]"
                                         />
                                         <Label htmlFor={`exceed-${index}`} className="text-[11px] cursor-pointer text-stone-600">Allow Overpay</Label>
+                                    </div>
+                                    <div className="flex items-center gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <input
+                                            type="checkbox"
+                                            id={`transferable-${index}`}
+                                            checked={!!fee.is_transferable}
+                                            onChange={(e) => handleInputChange(index, "is_transferable", e.target.checked)}
+                                            className="w-3.5 h-3.5 accent-[var(--accent)]"
+                                        />
+                                        <Label htmlFor={`transferable-${index}`} className="text-[11px] cursor-pointer text-stone-600">Share capital (transferable)</Label>
+                                    </div>
+                                    <div className="flex items-center gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <input
+                                            type="checkbox"
+                                            id={`refund-${index}`}
+                                            checked={!!fee.refundable_on_exit}
+                                            onChange={(e) => handleInputChange(index, "refundable_on_exit", e.target.checked)}
+                                            className="w-3.5 h-3.5 accent-[var(--accent)]"
+                                        />
+                                        <Label htmlFor={`refund-${index}`} className="text-[11px] cursor-pointer text-stone-600">Refunded on exit</Label>
+                                    </div>
+                                    <select
+                                        value={fee.frequency}
+                                        onChange={(e) => handleInputChange(index, "frequency", e.target.value)}
+                                        className="rounded border border-stone-200 bg-white p-2 text-[11px] text-stone-700"
+                                        title="How often it is charged"
+                                    >
+                                        <option value="one_off">Charged once</option>
+                                        <option value="monthly">Charged monthly</option>
+                                    </select>
+                                    <input type="number" min="0" step="0.01" placeholder="Min payment"
+                                        value={fee.min_amount}
+                                        onChange={(e) => handleInputChange(index, "min_amount", e.target.value)}
+                                        className="w-28 rounded border border-stone-200 bg-white p-2 text-[11px]" />
+                                    <input type="number" min="0" step="0.01" placeholder="Max payment"
+                                        value={fee.max_amount}
+                                        onChange={(e) => handleInputChange(index, "max_amount", e.target.value)}
+                                        className="w-28 rounded border border-stone-200 bg-white p-2 text-[11px]" />
+                                    <div className="flex items-center gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <input
+                                            type="checkbox"
+                                            id={`strict-${index}`}
+                                            checked={!!fee.strict_limits}
+                                            onChange={(e) => handleInputChange(index, "strict_limits", e.target.checked)}
+                                            className="w-3.5 h-3.5 accent-[var(--accent)]"
+                                        />
+                                        <Label htmlFor={`strict-${index}`} className="text-[11px] cursor-pointer text-stone-600">Strict limits</Label>
                                     </div>
                                 </div>
                             </div>

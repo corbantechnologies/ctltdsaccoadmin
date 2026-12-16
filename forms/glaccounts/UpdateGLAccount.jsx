@@ -48,6 +48,7 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                     <DialogTitle>Update GL Account: {glAccount?.name}</DialogTitle>
                 </DialogHeader>
                 <Formik
+                    enableReinitialize
                     initialValues={{
                         name: glAccount?.name || "",
                         category: glAccount?.category || "",
@@ -58,12 +59,25 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                     onSubmit={async (values) => {
                         try {
                             setLoading(true);
-                            await updateGLAccount(glAccount?.reference, values, token);
+                            // Send only what changed, so an unchanged category on an
+                            // account with postings is never questioned.
+                            const changed = Object.fromEntries(
+                                Object.entries(values).filter(([k, v]) => v !== glAccount?.[k])
+                            );
+                            if (Object.keys(changed).length === 0) {
+                                onClose();
+                                return;
+                            }
+                            await updateGLAccount(glAccount?.reference, changed, token);
                             toast?.success("GL Account updated successfully!");
                             onClose();
                             refetchGLAccounts();
                         } catch (error) {
-                            toast?.error("Failed to update GL Account!");
+                            const d = error?.response?.data;
+                            const why = d && typeof d === "object"
+                                ? Object.values(d).flat().join(" ")
+                                : "";
+                            toast?.error(why || "Failed to update GL Account!");
                         } finally {
                             setLoading(false);
                         }
@@ -79,12 +93,11 @@ const UpdateGLAccountModal = ({ isOpen, onClose, refetchGLAccounts, glAccount })
                                     as={Input}
                                     id="name"
                                     name="name"
-                                    className="border-stone-300 bg-stone-50"
+                                    className="border-stone-300"
                                     required
-                                    disabled
                                 />
                                 <p className="text-xs text-muted-foreground">
-                                    Name cannot be changed.
+                                    Renaming keeps every posting, saving type, fee type and loan product linked to this account.
                                 </p>
                             </div>
 
