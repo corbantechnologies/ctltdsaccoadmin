@@ -25,7 +25,7 @@ export default function SettlementView({ settlement: s, sharesEditor }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm">
         <Stat label="Refundable savings" value={money(t.refundable_savings)} />
         <Stat label="Loans owed" value={money(t.loans_owed)} />
         <Stat label="Offset from savings" value={money(t.offset)} />
@@ -60,9 +60,9 @@ export default function SettlementView({ settlement: s, sharesEditor }) {
 
 function Stat({ label, value, strong, warn }) {
   return (
-    <div className={`rounded border p-3 ${warn ? "border-amber-200 bg-amber-50" : "bg-white"}`}>
-      <p className="text-xs text-stone-500">{label}</p>
-      <p className={`text-lg ${strong ? "font-bold" : "font-semibold"}`}>{value}</p>
+    <div className="flex items-baseline gap-1.5">
+      <span className="text-stone-500">{label}</span>
+      <span className={`tabular-nums ${strong ? "font-bold" : "font-semibold"} ${warn ? "text-amber-700" : ""}`}>{value}</span>
     </div>
   );
 }

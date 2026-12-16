@@ -8,6 +8,7 @@ import StagedUploads from "@/components/setupmode/StagedUploads";
 import { useApprovals } from "@/hooks/approvals/actions";
 import { formatCurrency } from "@/lib/utils";
 
+import StatTiles from "@/components/general/StatTiles";
 // One place for everything waiting on admins. Setup mode first; other areas
 // (withdrawals, payout runs, member exits, loan applications) join later as
 // the API adds sections. Each item says who can act on it.
@@ -91,16 +92,12 @@ export default function ApprovalsPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
-              <p className="text-xs text-amber-800">Waiting for you</p>
-              <p className="text-xl font-semibold text-amber-900">{data.needs_you}</p>
-            </div>
-            <div className="rounded-lg border border-stone-200 bg-white px-4 py-3">
-              <p className="text-xs text-stone-500">Waiting in total</p>
-              <p className="text-xl font-semibold text-stone-900">{data.count}</p>
-            </div>
-          </div>
+          <StatTiles
+            tiles={[
+              { label: "Waiting for you", value: data.needs_you, tone: data.needs_you ? "warn" : undefined },
+              { label: "Waiting in total", value: data.count },
+            ]}
+          />
 
           {/* Setup-mode uploads can be approved, rejected or withdrawn right here. */}
           {uploads && (

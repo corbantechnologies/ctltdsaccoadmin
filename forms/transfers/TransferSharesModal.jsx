@@ -13,7 +13,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/page-dialog";
 
 // Transfer share capital that is kept as a fee type (marked "Transferable" on
 // the fee type) to another member. Share capital that is kept as a saving

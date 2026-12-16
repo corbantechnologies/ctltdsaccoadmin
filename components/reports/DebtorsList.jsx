@@ -121,16 +121,16 @@ export default function DebtorsList() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-                    <div className="rounded border border-red-200 bg-red-50 p-3">
-                        <p className="text-xs text-red-700">Defaulted loans</p>
-                        <p className="text-lg font-semibold text-red-700">
+                <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm">
+                    <div className="flex items-baseline gap-1.5">
+                        <p className="text-stone-500">Defaulted loans</p>
+                        <p className="font-semibold tabular-nums text-red-700">
                             {defaultedCount} · {formatCurrency(data.defaulted_outstanding || 0)}
                         </p>
                     </div>
-                    <div className="rounded border border-amber-200 bg-amber-50 p-3">
-                        <p className="text-xs text-amber-800">In arrears (not yet defaulted)</p>
-                        <p className="text-lg font-semibold text-amber-800">
+                    <div className="flex items-baseline gap-1.5">
+                        <p className="text-stone-500">In arrears (not yet defaulted)</p>
+                        <p className="font-semibold tabular-nums text-amber-700">
                             {arrearsCount} · {formatCurrency(data.arrears_outstanding || 0)}
                         </p>
                     </div>

@@ -17,6 +17,7 @@ import LoanCard from "@/components/members/dashboard/LoanCard";
 import { useFetchMemberSummary } from "@/hooks/summary/actions";
 import MemberFinancialSummary from "@/components/members/dashboard/MemberFinancialSummary";
 
+import StatTiles from "@/components/general/StatTiles";
 function MemberDashboard() {
   const {
     isLoading: isLoadingMember,
@@ -106,58 +107,13 @@ const PersonalDashboardSkeleton = () => (
       </div>
 
       {/* Summary Cards Grid */}
-      <div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="border-l-4 border-l-[var(--primary)] hover:shadow-sm transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-              Total Savings
-            </CardTitle>
-            <PiggyBank className="h-4 w-4 text-[var(--primary)]" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-xl font-semibold text-stone-900">
-              {formatCurrency(totalSavings)}
-            </div>
-            <p className="text-[11px] text-stone-400 mt-1">
-              Across {member?.savings?.length || 0} accounts
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-l-4 border-l-orange-500 shadow-sm hover:shadow-sm transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Outstanding Loans
-            </CardTitle>
-            <CreditCard className="h-4 w-4 text-orange-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-xl font-semibold">
-              {formatCurrency(totalOutstandingLoan)}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {activeLoansCount} Active Loan{activeLoansCount !== 1 && "s"}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-l-4 border-l-blue-500 shadow-sm hover:shadow-sm transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Guarantor Limit
-            </CardTitle>
-            <ShieldCheck className="h-4 w-4 text-blue-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-xl font-semibold">
-              {formatCurrency(availableGuarantorAmount)}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Available to guarantee
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <StatTiles
+        tiles={[
+          { label: "Total Savings", value: formatCurrency(totalSavings) },
+          { label: "Outstanding Loans", value: formatCurrency(totalOutstandingLoan) },
+          { label: "Guarantor Limit", value: formatCurrency(availableGuarantorAmount) },
+        ]}
+      />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
         {/* Savings Breakdown */}

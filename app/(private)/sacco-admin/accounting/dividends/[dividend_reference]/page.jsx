@@ -69,7 +69,7 @@ function DividendDetail() {
         </>
       }
     >
-      <div className="grid grid-cols-3 gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3 text-sm">
         <Stat label="Gross" value={money(d.total_gross)} />
         <Stat label="Withholding tax" value={money(d.total_tax)} />
         <Stat label="Net to members" value={money(d.total_net)} />
@@ -118,9 +118,9 @@ function DividendDetail() {
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded border bg-white p-3">
-      <p className="text-xs text-stone-500">{label}</p>
-      <p className="text-lg font-semibold">{value}</p>
+    <div className="flex items-baseline gap-1.5">
+      <span className="text-stone-500">{label}</span>
+      <span className="font-semibold tabular-nums">{value}</span>
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { useFetchMember } from "@/hooks/members/actions";
 import { useFetchFeeAccounts } from "@/hooks/feeaccounts/actions";
 import { formatCurrency } from "@/lib/utils";
 import LoadingSpinner from "@/components/general/LoadingSpinner";
+import StatTiles from "@/components/general/StatTiles";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -130,39 +131,12 @@ export default function FeeTypesSetupPage() {
                 </div>
             </div>
 
-            {/* Summary */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="border shadow-sm bg-white rounded">
-                    <CardHeader className="p-5">
-                        <CardDescription className="text-stone-400 uppercase tracking-widest text-[9px]">Fee Types</CardDescription>
-                        <CardTitle className="text-xl font-semibold text-stone-800">
-                            {summary.active} <span className="text-sm text-stone-400 font-medium">active of {summary.total}</span>
-                        </CardTitle>
-                    </CardHeader>
-                </Card>
-                <Card className="border shadow-sm bg-white rounded">
-                    <CardHeader className="p-5">
-                        <CardDescription className="text-stone-400 uppercase tracking-widest text-[9px]">Collected So Far</CardDescription>
-                        <CardTitle className="text-xl font-semibold text-emerald-600 font-mono">{formatCurrency(summary.collected)}</CardTitle>
-                    </CardHeader>
-                </Card>
-                <Card className="border shadow-sm bg-white rounded">
-                    <CardHeader className="p-5">
-                        <CardDescription className="text-stone-400 uppercase tracking-widest text-[9px]">Still Owed by Members</CardDescription>
-                        <CardTitle className="text-xl font-semibold text-rose-600 font-mono">{formatCurrency(summary.outstanding)}</CardTitle>
-                    </CardHeader>
-                </Card>
-                <Link href="/sacco-admin/fee-payments" className="block">
-                    <Card className="border shadow-sm bg-[var(--accent)] text-white rounded h-full hover:opacity-90 transition-opacity">
-                        <CardHeader className="p-5">
-                            <CardDescription className="text-white/70 uppercase tracking-widest text-[9px]">Member Fee Accounts</CardDescription>
-                            <CardTitle className="text-base font-semibold flex items-center gap-2">
-                                <Eye className="w-4 h-4" /> See who has paid
-                            </CardTitle>
-                        </CardHeader>
-                    </Card>
-                </Link>
-            </div>
+            <StatTiles tiles={[
+                { label: "Fee types", value: `${summary.active} active of ${summary.total}` },
+                { label: "Collected", value: formatCurrency(summary.collected), tone: "good" },
+                { label: "Still owed", value: formatCurrency(summary.outstanding), tone: "bad" },
+                { label: "Member fee accounts", value: "See who has paid →", tone: "accent", href: "/sacco-admin/fee-payments" },
+            ]} />
 
             {/* Content Tabs */}
             <Tabs defaultValue="list" className="w-full">

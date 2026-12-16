@@ -240,8 +240,8 @@ function Members() {
           </div>
         </div>
 
-        {/* Stats Cards Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        {/* Key figures */}
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-stone-200 pb-3">
           <StatsCard
             title="Total Members"
             value={isLoadingMembers ? skeletonValue : members?.length || 0}

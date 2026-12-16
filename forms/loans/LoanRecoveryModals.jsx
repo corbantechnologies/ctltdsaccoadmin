@@ -11,7 +11,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/page-dialog";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchPaymentAccounts } from "@/hooks/paymentaccounts/actions";
 import {

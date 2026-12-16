@@ -62,6 +62,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import CreateFeeTypeModal from "@/forms/feetypes/CreateFeeType";
 import StaffHome from "@/components/staff/StaffHome";
 import ApprovalsCard from "@/components/approvals/ApprovalsCard";
+import StatTiles from "@/components/general/StatTiles";
 import { useAccess } from "@/lib/access";
 
 const TableSkeleton = ({ rows = 5, cols = 4 }) => {
@@ -201,96 +202,15 @@ function SaccoAdminDashboard() {
       {/* What is waiting on admins */}
       <ApprovalsCard />
 
-      {/* Top 4 Executive KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {/* Card 1: Members */}
-        <Link href="/sacco-admin/members" className="block group">
-          <Card className="border border-stone-200/80 shadow-sm bg-white hover:border-[var(--accent)] hover:shadow-sm transition-all h-full flex flex-col justify-between">
-            <CardHeader className="p-4 sm:p-5 pb-2">
-              <CardDescription className="text-stone-400 font-semibold uppercase tracking-wider text-[10px] flex items-center justify-between">
-                <span>Total Members</span>
-                <Users className="h-4 w-4 text-[var(--accent)]" />
-              </CardDescription>
-              <CardTitle className="text-xl xl:text-2xl font-semibold text-stone-900 tracking-tight pt-1 break-words group-hover:text-[var(--accent)] transition-colors">
-                {isLoadingMembers ? <span className="text-sm font-normal text-muted-foreground animate-pulse">Loading...</span> : executiveMetrics.totalMembers}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-5 pb-4 pt-0">
-              <p className="text-xs text-muted-foreground">
-                <strong className="text-emerald-700 font-semibold">{executiveMetrics.approvedMembers}</strong> approved accounts
-              </p>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Card 2: Savings Portfolio */}
-        <Link href="/sacco-admin/saving-accounts" className="block group">
-          <Card className="border border-stone-200/80 shadow-sm bg-white hover:border-green-500 hover:shadow-sm transition-all h-full flex flex-col justify-between">
-            <CardHeader className="p-4 sm:p-5 pb-2">
-              <CardDescription className="text-stone-400 font-semibold uppercase tracking-wider text-[10px] flex items-center justify-between">
-                <span>Savings Portfolio</span>
-                <Wallet className="h-4 w-4 text-green-600" />
-              </CardDescription>
-              <CardTitle className="text-xl xl:text-2xl font-semibold text-stone-900 tracking-tight pt-1 break-words group-hover:text-green-700 transition-colors">
-                {isLoadingSavings ? <span className="text-sm font-normal text-muted-foreground animate-pulse">Loading...</span> : formatCurrency(executiveMetrics.totalSavings)}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-5 pb-4 pt-0">
-              <p className="text-xs text-muted-foreground">Total member deposits held</p>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Card 3: Loans Outstanding */}
-        <Link href="/sacco-admin/loans" className="block group">
-          <Card className="border border-stone-200/80 shadow-sm bg-white hover:border-blue-500 hover:shadow-sm transition-all h-full flex flex-col justify-between">
-            <CardHeader className="p-4 sm:p-5 pb-2">
-              <CardDescription className="text-stone-400 font-semibold uppercase tracking-wider text-[10px] flex items-center justify-between">
-                <span>Active Loan Book</span>
-                <HandCoins className="h-4 w-4 text-blue-600" />
-              </CardDescription>
-              <CardTitle className="text-xl xl:text-2xl font-semibold text-stone-900 tracking-tight pt-1 break-words group-hover:text-blue-700 transition-colors">
-                {isLoadingLoans ? <span className="text-sm font-normal text-muted-foreground animate-pulse">Loading...</span> : formatCurrency(executiveMetrics.totalLoansOutstanding)}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-5 pb-4 pt-0">
-              <p className="text-xs text-muted-foreground">
-                <strong className="text-stone-800 font-semibold">{executiveMetrics.activeLoans}</strong> loans currently in repayment
-              </p>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Card 4: Actionable Pending Queue */}
-        <Link href="/sacco-admin/loan-applications" className="block group">
-          <Card className={`border shadow-sm transition-all h-full flex flex-col justify-between ${
-            executiveMetrics.pendingApps.length > 0 
-              ? "border-amber-200 bg-amber-50/20 hover:border-amber-400 hover:shadow-sm" 
-              : "border-stone-200/80 bg-white hover:border-stone-400 hover:shadow-sm"
-          }`}>
-            <CardHeader className="p-4 sm:p-5 pb-2">
-              <CardDescription className="font-semibold uppercase tracking-wider text-[10px] flex items-center justify-between">
-                <span className={executiveMetrics.pendingApps.length > 0 ? "text-amber-700" : "text-stone-400"}>
-                  Pending Approvals
-                </span>
-                <Clock className={`h-4 w-4 ${executiveMetrics.pendingApps.length > 0 ? "text-amber-600" : "text-stone-400"}`} />
-              </CardDescription>
-              <CardTitle className={`text-xl xl:text-2xl font-semibold tracking-tight pt-1 break-words ${
-                executiveMetrics.pendingApps.length > 0 ? "text-amber-700" : "text-stone-900"
-              }`}>
-                {isLoadingApplications ? <span className="text-sm font-normal text-muted-foreground animate-pulse">Loading...</span> : executiveMetrics.pendingApps.length}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-5 pb-4 pt-0">
-              <p className="text-xs text-muted-foreground">
-                {executiveMetrics.pendingApps.length > 0
-                  ? "Applications awaiting decision"
-                  : "All applications processed"}
-              </p>
-            </CardContent>
-          </Card>
-        </Link>
-      </div>
+      {/* Key figures */}
+      <StatTiles
+        tiles={[
+          { label: "Members", value: isLoadingMembers ? "…" : `${executiveMetrics.totalMembers} (${executiveMetrics.approvedMembers} approved)`, href: "/sacco-admin/members" },
+          { label: "Savings", value: isLoadingSavings ? "…" : formatCurrency(executiveMetrics.totalSavings), tone: "good", href: "/sacco-admin/saving-accounts" },
+          { label: "Loan book", value: isLoadingLoans ? "…" : `${formatCurrency(executiveMetrics.totalLoansOutstanding)} · ${executiveMetrics.activeLoans} active`, href: "/sacco-admin/loans" },
+          { label: "Applications waiting", value: isLoadingApplications ? "…" : executiveMetrics.pendingApps.length, tone: executiveMetrics.pendingApps.length > 0 ? "warn" : undefined, href: "/sacco-admin/loan-applications" },
+        ]}
+      />
 
       {/* Quick Action Navigation Bar */}
       <div className="bg-white p-3 sm:p-4 rounded-lg border border-stone-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">

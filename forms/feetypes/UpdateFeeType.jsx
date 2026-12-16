@@ -7,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from "@/components/ui/dialog";
+} from "@/components/ui/page-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -140,7 +140,7 @@ const UpdateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes, feeType }) => {
                   onCheckedChange={(checked) => setFieldValue("is_transferable", checked)}
                 />
                 <div>
-                  <Label htmlFor="is_transferable">Share capital (transferable)</Label>
+                  <Label htmlFor="is_transferable">Transferable</Label>
                   <p className="text-xs text-stone-500">Members can transfer what they paid to another member, e.g. when they leave.</p>
                 </div>
               </div>

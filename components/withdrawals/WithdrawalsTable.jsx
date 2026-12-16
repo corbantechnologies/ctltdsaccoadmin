@@ -19,7 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from "@/components/ui/dialog";
+} from "@/components/ui/page-dialog";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { updateWithdrawal } from "@/services/savingswithdrawals";
 import toast from "react-hot-toast";

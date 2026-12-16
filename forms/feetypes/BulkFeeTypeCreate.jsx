@@ -185,7 +185,7 @@ function BulkFeeTypeCreate({ onBatchSuccess }) {
                                             onChange={(e) => handleInputChange(index, "is_transferable", e.target.checked)}
                                             className="w-3.5 h-3.5 accent-[var(--accent)]"
                                         />
-                                        <Label htmlFor={`transferable-${index}`} className="text-[11px] cursor-pointer text-stone-600">Share capital (transferable)</Label>
+                                        <Label htmlFor={`transferable-${index}`} className="text-[11px] cursor-pointer text-stone-600">Transferable</Label>
                                     </div>
                                     <div className="flex items-center gap-2 bg-stone-50 p-2 rounded border border-stone-100">
                                         <input

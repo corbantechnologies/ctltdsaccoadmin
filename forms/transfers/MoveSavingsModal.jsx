@@ -14,7 +14,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/page-dialog";
 
 // Move money from one of the member's savings accounts to another of their
 // saving types (for example holiday savings into normal savings), or to the
