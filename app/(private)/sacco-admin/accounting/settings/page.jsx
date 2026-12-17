@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, Loading, PageShell, apiError, inputClass } from "@/components/accounting/ui";
 
+import { GLAccountOptions } from "@/components/glaccounts/GLAccountItems";
 const GL_FIELDS = [
   ["suspense_gl", "Suspense (unallocated receipts)", "LIABILITY"],
   ["interest_receivable_gl", "Loan interest receivable (empty = cash-basis interest)", "ASSET"],
@@ -141,13 +142,10 @@ function AccountingSettings() {
               <Field key={field} label={label}>
                 <select className={inputClass} value={form[field]} onChange={set(field)}>
                   <option value="">Not set</option>
-                  {(glAccounts || [])
-                    .filter((a) => a.category === category)
-                    .map((a) => (
-                      <option key={a.reference} value={a.code}>
-                        {a.code} {a.name}
-                      </option>
-                    ))}
+                  <GLAccountOptions
+                    accounts={(glAccounts || []).filter((a) => a.category === category)}
+                    valueKey="code"
+                  />
                 </select>
               </Field>
             ))}

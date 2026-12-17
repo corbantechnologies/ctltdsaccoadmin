@@ -10,6 +10,7 @@ import { bulkCreateJournalBatches } from "@/services/journalbatches";
 import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import toast from "react-hot-toast";
 
+import { GLAccountOptions } from "@/components/glaccounts/GLAccountItems";
 function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
   const [loading, setLoading] = useState(false);
   const token = useAxiosAuth();
@@ -225,9 +226,7 @@ function BulkJournalBatchCreate({ onBatchSuccess, preselectedAccount }) {
                                 disabled={isLoadingGL}
                             >
                                 <option value="">Select Account...</option>
-                                {glAccounts?.map(acc => (
-                                    <option key={acc.reference} value={acc.name}>{acc.name} ({acc.code})</option>
-                                ))}
+                                <GLAccountOptions accounts={glAccounts} />
                             </select>
                         </div>
                         <div className="col-span-3">

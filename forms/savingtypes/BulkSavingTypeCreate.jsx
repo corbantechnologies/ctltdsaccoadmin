@@ -10,6 +10,7 @@ import { useFetchGLAccounts } from "@/hooks/glaccounts/actions";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 
+import { GLAccountOptions } from "@/components/glaccounts/GLAccountItems";
 function BulkSavingTypeCreate({ onBatchSuccess }) {
     const [loading, setLoading] = useState(false);
     const token = useAxiosAuth();
@@ -144,11 +145,7 @@ function BulkSavingTypeCreate({ onBatchSuccess }) {
                                         disabled={isLoadingGL}
                                     >
                                         <option value="">-- Link to GL Ledger --</option>
-                                        {glAccounts?.map(gl => (
-                                            <option key={gl.reference} value={gl.name}>
-                                                {gl.name} ({gl.code})
-                                            </option>
-                                        ))}
+                                        <GLAccountOptions accounts={glAccounts} />
                                     </select>
                                 </div>
 

@@ -26,6 +26,7 @@ import { Field, Form, Formik } from "formik";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 
+import GLAccountItems from "@/components/glaccounts/GLAccountItems";
 const CreatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts }) => {
     const [loading, setLoading] = useState(false);
     const token = useAxiosAuth();
@@ -89,11 +90,7 @@ const CreatePaymentAccountModal = ({ isOpen, onClose, refetchPaymentAccounts }) 
                                         <SelectValue placeholder={isLoadingGL ? "Loading..." : "Select GL Account"} />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {glAccounts?.map((acc) => (
-                                            <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                                                {acc.name} ({acc.code})
-                                            </SelectItem>
-                                        ))}
+                                        <GLAccountItems accounts={glAccounts} />
                                     </SelectContent>
                                 </Select>
                             </div>

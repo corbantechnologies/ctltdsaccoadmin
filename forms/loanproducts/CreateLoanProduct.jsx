@@ -27,6 +27,7 @@ import toast from "react-hot-toast";
 import RepaymentRules, { REPAYMENT_RULE_DEFAULTS, repaymentRuleValues } from "@/components/loanproducts/RepaymentRules";
 import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
+import GLAccountItems from "@/components/glaccounts/GLAccountItems";
 // Every setting copied when a product is duplicated (the name gets " (copy)").
 const COPY_FIELDS = [
   "interest_method", "interest_rate", "processing_fee_type", "processing_fee", "processing_fee_fixed_amount",
@@ -288,11 +289,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes, source = null })
                         <SelectValue placeholder={isLoadingGL ? "Loading..." : "Select Principal Account"} />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
@@ -310,11 +307,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes, source = null })
                         <SelectValue placeholder={isLoadingGL ? "Loading..." : "Select Interest Account"} />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
@@ -332,11 +325,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes, source = null })
                         <SelectValue placeholder={isLoadingGL ? "Loading..." : "Select Penalty Account"} />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
@@ -354,11 +343,7 @@ function CreateLoanProduct({ isOpen, onClose, refetchLoanTypes, source = null })
                         <SelectValue placeholder={isLoadingGL ? "Loading..." : "Select Fee Account"} />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
