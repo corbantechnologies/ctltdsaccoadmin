@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { formatCurrency } from "@/lib/utils";
 
+import GLAccountItems from "@/components/glaccounts/GLAccountItems";
 export const INSURANCE_DEFAULTS = {
   insurance_enabled: false,
   insurance_provider: "",
@@ -168,11 +169,7 @@ export default function InsuranceFields({ values, setFieldValue, glAccounts = []
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="__auto">Create &quot;Loan Insurance Premium Payable&quot; for me</SelectItem>
-                  {liabilities.map((acc) => (
-                    <SelectItem key={acc.reference || acc.name} value={acc.name}>
-                      {acc.name} ({acc.code})
-                    </SelectItem>
-                  ))}
+                  <GLAccountItems accounts={liabilities} />
                 </SelectContent>
               </Select>
             </div>

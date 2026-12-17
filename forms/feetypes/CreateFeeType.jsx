@@ -28,6 +28,7 @@ import FeeScheduleFields, { FEE_SCHEDULE_DEFAULTS, cleanFeeValues, feeScheduleVa
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 
+import GLAccountItems from "@/components/glaccounts/GLAccountItems";
 const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
   const [loading, setLoading] = useState(false);
   const token = useAxiosAuth();
@@ -113,11 +114,7 @@ const CreateFeeTypeModal = ({ isOpen, onClose, refetchFeeTypes }) => {
                     />
                   </SelectTrigger>
                   <SelectContent>
-                    {glAccounts?.map((acc) => (
-                      <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                        {acc.name} ({acc.code})
-                      </SelectItem>
-                    ))}
+                    <GLAccountItems accounts={glAccounts} />
                   </SelectContent>
                 </Select>
               </div>

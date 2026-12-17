@@ -27,6 +27,7 @@ import SavingTypeRules, { SAVING_TYPE_RULE_DEFAULTS, savingTypeRuleValues } from
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 
+import GLAccountItems from "@/components/glaccounts/GLAccountItems";
 const UpdateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes, savingType }) => {
   const [loading, setLoading] = useState(false);
   const token = useAxiosAuth();
@@ -102,11 +103,7 @@ const UpdateSavingTypeModal = ({ isOpen, onClose, refetchSavingTypes, savingType
                     <SelectValue placeholder="GL Account" />
                   </SelectTrigger>
                   <SelectContent>
-                    {glAccounts?.map((acc) => (
-                      <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                        {acc.name} ({acc.code})
-                      </SelectItem>
-                    ))}
+                    <GLAccountItems accounts={glAccounts} />
                   </SelectContent>
                 </Select>
               </div>

@@ -26,6 +26,7 @@ import toast from "react-hot-toast";
 import RepaymentRules, { REPAYMENT_RULE_DEFAULTS, repaymentRuleValues } from "@/components/loanproducts/RepaymentRules";
 import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload, insuranceValues } from "@/components/loanproducts/InsuranceFields";
 
+import GLAccountItems from "@/components/glaccounts/GLAccountItems";
 function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
   const [loading, setLoading] = useState(false);
   const token = useAxiosAuth();
@@ -239,11 +240,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                         <SelectValue placeholder="Principal Account" />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
@@ -261,11 +258,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                         <SelectValue placeholder="Interest Account" />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
@@ -283,11 +276,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                         <SelectValue placeholder="Penalty Account" />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
@@ -305,11 +294,7 @@ function UpdateLoanProduct({ isOpen, onClose, refetchLoanTypes, loanProduct }) {
                         <SelectValue placeholder="Processing Fee Account" />
                       </SelectTrigger>
                       <SelectContent>
-                        {glAccounts?.map((acc) => (
-                          <SelectItem key={acc.id || acc.reference} value={acc.name}>
-                            {acc.name} ({acc.code})
-                          </SelectItem>
-                        ))}
+                        <GLAccountItems accounts={glAccounts} />
                       </SelectContent>
                     </Select>
                   </div>
