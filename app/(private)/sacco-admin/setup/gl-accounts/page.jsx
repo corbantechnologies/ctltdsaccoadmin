@@ -22,8 +22,10 @@ import {
     Pencil,
     Plus,
     FileUp,
-    ListFilter
+    ListFilter,
+    Download
 } from "lucide-react";
+import { downloadGLAccountsCsv } from "@/lib/glAccountsCsv";
 
 import CreateGLAccountModal from "@/forms/glaccounts/CreateGLAccount";
 import UpdateGLAccountModal from "@/forms/glaccounts/UpdateGLAccount";
@@ -83,6 +85,13 @@ export default function GLAccountsSetupPage() {
                     </div>
                 </div>
                 <div className="flex gap-2">
+                    <Button variant="outline"
+                        disabled={!glaccounts?.length}
+                        onClick={() => downloadGLAccountsCsv(glaccounts)}
+                        className="text-xs"
+                    >
+                        <Download className="w-4 h-4 mr-1" /> Download CSV
+                    </Button>
                     <Button variant="outline"
                         onClick={() => { setNewCode(""); setIsCreateModalOpen(true); }}
                         className="text-xs"
