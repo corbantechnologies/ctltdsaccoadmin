@@ -11,6 +11,48 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 
 import { GLAccountOptions } from "@/components/glaccounts/GLAccountItems";
+import { Formik } from "formik";
+import RepaymentRules, { REPAYMENT_RULE_DEFAULTS } from "@/components/loanproducts/RepaymentRules";
+import InsuranceFields, { INSURANCE_DEFAULTS, insurancePayload } from "@/components/loanproducts/InsuranceFields";
+
+const EXTRA_KEYS = [...Object.keys(REPAYMENT_RULE_DEFAULTS), ...Object.keys(INSURANCE_DEFAULTS)];
+
+// Pushes a row's Formik values back to the batch list.
+function SyncUp({ values, onChange }) {
+    React.useEffect(() => {
+        onChange(values);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [JSON.stringify(values)]);
+    return null;
+}
+
+// The single form's sections, reused for one batch row so both forms offer the same settings.
+function RowExtras({ product, glAccounts, isLoadingGL, onChange }) {
+    const initial = {};
+    EXTRA_KEYS.forEach((k) => { initial[k] = product[k]; });
+    return (
+        <Formik initialValues={{ ...initial, interest_method: product.interest_method, interest_rate: product.interest_rate }} onSubmit={() => {}}>
+            {({ values, setFieldValue }) => {
+                const merged = { ...values, interest_method: product.interest_method, interest_rate: product.interest_rate };
+                return (
+                    <div className="space-y-6">
+                        <SyncUp
+                            values={values}
+                            onChange={(v) => {
+                                const picked = {};
+                                EXTRA_KEYS.forEach((k) => { picked[k] = v[k]; });
+                                onChange(picked);
+                            }}
+                        />
+                        <RepaymentRules values={merged} setFieldValue={setFieldValue} />
+                        <InsuranceFields values={merged} setFieldValue={setFieldValue} glAccounts={glAccounts} isLoadingGL={isLoadingGL} />
+                    </div>
+                );
+            }}
+        </Formik>
+    );
+}
+
 function BulkLoanProductCreate({ onBatchSuccess }) {
     const [loading, setLoading] = useState(false);
     const token = useAxiosAuth();
@@ -43,14 +85,23 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
         min_membership_days: 0,
         rule_max_active_loans_enabled: false,
         max_active_loans: 1,
+        ...REPAYMENT_RULE_DEFAULTS,
+        ...INSURANCE_DEFAULTS,
     };
 
-    const [products, setProducts] = useState([{ ...emptyProduct }]);
+    // Each row gets its own key so removing one does not mix up the others' settings.
+    const newRow = () => ({ ...emptyProduct, limit_saving_types: [], limit_fee_types: [], _key: `${Date.now()}-${Math.random()}` });
+    const [products, setProducts] = useState(() => [newRow()]);
 
     const handleInputChange = (index, field, value) => {
         const newProducts = [...products];
         newProducts[index][field] = value;
         setProducts(newProducts);
+    };
+
+    // Merge the shared sections' values into one row.
+    const replaceProduct = (index, vals) => {
+        setProducts((prev) => prev.map((p, i) => (i === index ? { ...p, ...vals } : p)));
     };
 
     const toggleRow = (index) => {
@@ -63,7 +114,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
     const addProduct = () => {
         if (products.length < 15) {
             const nextIdx = products.length;
-            setProducts([...products, { ...emptyProduct }]);
+            setProducts([...products, newRow()]);
             setExpandedRows(prev => ({ ...prev, [nextIdx]: true }));
         }
     };
@@ -99,7 +150,8 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                 "first_time_max_principal",
             ];
             const sanitizedProducts = products.map(p => {
-                const item = { ...p };
+                const { _key, ...rest } = p;
+                const item = insurancePayload({ ...rest });
                 optionalNumeric.forEach(field => {
                     if (item[field] === "" || item[field] === undefined) {
                         item[field] = null;
@@ -110,17 +162,25 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                 return item;
             });
 
-            await bulkCreateLoanProducts({ loan_products: sanitizedProducts }, token);
-            toast.success("Loan Products created successfully!");
+            const result = await bulkCreateLoanProducts({ loan_products: sanitizedProducts }, token);
+            const body = result?.data ?? result;
+            if (body?.error_count > 0) {
+                toast.error(`${body.success_count} created, ${body.error_count} refused: ${body.errors?.[0]?.error || "see the rows"}`);
+            } else {
+                toast.success("Loan Products created successfully!");
+            }
 
             // Reset state
-            setProducts([{ ...emptyProduct }]);
+            setProducts([newRow()]);
             setExpandedRows({ 0: true });
 
             if (onBatchSuccess) onBatchSuccess();
         } catch (error) {
             console.error("Bulk creation error: ", error.response?.data || error.message);
-            toast.error(error.response?.data?.message || "Failed to create loan products!");
+            const data = error?.response?.data;
+            const rowErr = data?.errors?.[0]?.error;
+            const first = data && typeof data === "object" ? Object.values(data).flat()[0] : null;
+            toast.error(rowErr || data?.message || (typeof first === "string" ? first : null) || "Failed to create loan products!");
         } finally {
             setLoading(false);
         }
@@ -137,7 +197,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                     type="button"
                     variant="outline"
                     onClick={() => {
-                        setProducts([{ ...emptyProduct }]);
+                        setProducts([newRow()]);
                         setExpandedRows({ 0: true });
                     }}
                     className="text-xs h-8 text-stone-600"
@@ -150,7 +210,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                 <div className="space-y-6">
                     {products.map((product, index) => (
                         <div
-                            key={index}
+                            key={product._key || index}
                             className="p-6 border border-stone-200 rounded bg-white shadow-sm hover:shadow-sm transition-all relative group border-t-8 border-t-[var(--accent)]"
                         >
                             <div className="flex justify-between items-center mb-6 border-b border-stone-50 pb-4">
@@ -481,6 +541,14 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             </div>
                                         </div>
                                     </div>
+
+                                    {/* Same pricing, repayment, insurance and rounding settings as the single form */}
+                                    <RowExtras
+                                        product={product}
+                                        glAccounts={glAccounts}
+                                        isLoadingGL={isLoadingGL}
+                                        onChange={(vals) => replaceProduct(index, vals)}
+                                    />
                                 </div>
                             )}
                         </div>

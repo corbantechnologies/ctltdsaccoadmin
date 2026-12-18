@@ -55,13 +55,21 @@ function BulkLoanProductUpload({ onBatchSuccess }) {
             const formData = new FormData();
             formData.append("file", file);
 
-            await bulkUploadLoanProducts(formData, token);
-            toast.success("Loan Products uploaded successfully!");
+            const result = await bulkUploadLoanProducts(formData, token);
+            const body = result?.data ?? result;
+            if (body?.error_count > 0) {
+                const first = body.errors?.[0];
+                toast.error(`${body.success_count} created, ${body.error_count} refused. Row ${first?.row}: ${first?.error}`, { duration: 8000 });
+            } else {
+                toast.success("Loan Products uploaded successfully!");
+            }
             clearFile();
             if (onBatchSuccess) onBatchSuccess();
         } catch (error) {
             console.error("Upload error:", error.response?.data);
-            toast.error(error?.response?.data?.message || "Failed to upload loan products.");
+            const data = error?.response?.data;
+            const first = data?.errors?.[0];
+            toast.error(first ? `Row ${first.row}: ${first.error}` : data?.error || data?.message || "Failed to upload loan products.", { duration: 8000 });
         } finally {
             setLoading(false);
         }
