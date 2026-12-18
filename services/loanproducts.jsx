@@ -35,11 +35,11 @@ export const updateLoanProduct = async (reference, formData, token) => {
 
 // Bulk Functions
 export const bulkCreateLoanProducts = async (values, token) => {
-    await apiActions?.post("/api/v1/loanproducts/bulk/create/", values, token);
+    return await apiActions?.post("/api/v1/loanproducts/bulk/create/", values, token);
 };
 
 export const bulkUploadLoanProducts = async (values, token) => {
-    await apiMultipartActions?.post("/api/v1/loanproducts/bulk/upload/", values, token);
+    return await apiMultipartActions?.post("/api/v1/loanproducts/bulk/upload/", values, token);
 };
 
 export const downloadLoanProductsTemplate = async (token) => {
