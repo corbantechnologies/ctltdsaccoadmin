@@ -17,5 +17,7 @@ export function useApprovals(summary = false) {
     queryFn: () => getApprovals(summary, token),
     enabled: hasToken(token),
     refetchInterval: 60 * 1000,
+    // A 403 or 401 won't change by retrying; don't hammer the API.
+    retry: (count, err) => ![401, 403].includes(err?.response?.status) && count < 2,
   });
 }

@@ -1,4 +1,5 @@
 "use client";
+import { downloadGLAccountsCsv } from "@/lib/glAccountsCsv";
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
@@ -195,6 +196,11 @@ export default function AccountingPage() {
                                             onChange={(e) => setGlSearch(e.target.value)}
                                         />
                                     </div>
+                                    <Button variant="outline" size="sm" disabled={!glAccounts?.length}
+                                        onClick={() => downloadGLAccountsCsv(glAccounts)}
+                                        className="h-9 text-xs w-full sm:w-auto">
+                                        <Download className="w-4 h-4 mr-1" /> Download CSV
+                                    </Button>
                                     {glSearch && (
                                         <Button variant="ghost" size="sm" onClick={() => setGlSearch("")} className="h-9 text-xs text-[var(--accent)] w-full sm:w-auto">
                                             Clear
