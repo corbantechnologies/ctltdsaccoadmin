@@ -152,6 +152,11 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
             const sanitizedProducts = products.map(p => {
                 const { _key, ...rest } = p;
                 const item = insurancePayload({ ...rest });
+                // Number boxes keep what was typed (so they can be cleared); empty counts as 0 here.
+                ["interest_rate", "processing_fee", "processing_fee_fixed_amount", "max_savings_multiplier",
+                 "first_time_max_savings_percent", "first_time_min_membership_days", "min_membership_days", "max_active_loans"].forEach((f) => {
+                    item[f] = item[f] === "" || item[f] === undefined || item[f] === null ? 0 : Number(item[f]);
+                });
                 optionalNumeric.forEach(field => {
                     if (item[field] === "" || item[field] === undefined) {
                         item[field] = null;
@@ -285,7 +290,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                             <Input
                                                 type="number"
                                                 value={product.interest_rate}
-                                                onChange={(e) => handleInputChange(index, "interest_rate", parseFloat(e.target.value) || 0)}
+                                                onChange={(e) => handleInputChange(index, "interest_rate", e.target.value)}
                                                 className="text-sm font-semibold text-emerald-600"
                                             />
                                         </div>
@@ -314,7 +319,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                     <Input
                                                         type="number"
                                                         value={product.processing_fee}
-                                                        onChange={(e) => handleInputChange(index, "processing_fee", parseFloat(e.target.value) || 0)}
+                                                        onChange={(e) => handleInputChange(index, "processing_fee", e.target.value)}
                                                         className="text-sm font-semibold text-amber-600"
                                                     />
                                                 </>
@@ -324,7 +329,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                     <Input
                                                         type="number"
                                                         value={product.processing_fee_fixed_amount}
-                                                        onChange={(e) => handleInputChange(index, "processing_fee_fixed_amount", parseFloat(e.target.value) || 0)}
+                                                        onChange={(e) => handleInputChange(index, "processing_fee_fixed_amount", e.target.value)}
                                                         className="text-sm font-semibold text-amber-600"
                                                     />
                                                 </>
@@ -494,7 +499,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                                 type="number"
                                                                 step="0.1"
                                                                 value={product.max_savings_multiplier}
-                                                                onChange={(e) => handleInputChange(index, "max_savings_multiplier", parseFloat(e.target.value) || 0)}
+                                                                onChange={(e) => handleInputChange(index, "max_savings_multiplier", e.target.value)}
                                                                 className="h-7 text-xs w-20"
                                                             />
                                                         </div>
@@ -522,7 +527,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                                 <Input
                                                                     type="number"
                                                                     value={product.first_time_max_savings_percent}
-                                                                    onChange={(e) => handleInputChange(index, "first_time_max_savings_percent", parseFloat(e.target.value) || 0)}
+                                                                    onChange={(e) => handleInputChange(index, "first_time_max_savings_percent", e.target.value)}
                                                                     className="h-7 text-xs"
                                                                 />
                                                             </div>
@@ -531,7 +536,7 @@ function BulkLoanProductCreate({ onBatchSuccess }) {
                                                                 <Input
                                                                     type="number"
                                                                     value={product.first_time_max_principal}
-                                                                    onChange={(e) => handleInputChange(index, "first_time_max_principal", parseFloat(e.target.value) || 0)}
+                                                                    onChange={(e) => handleInputChange(index, "first_time_max_principal", e.target.value)}
                                                                     className="h-7 text-xs"
                                                                 />
                                                             </div>
