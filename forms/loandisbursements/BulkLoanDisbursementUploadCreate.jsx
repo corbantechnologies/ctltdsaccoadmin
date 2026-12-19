@@ -8,6 +8,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import BulkUploadResult, { BulkUploadDateHint, hasBulkCounts, toastBulkResult } from "@/components/general/BulkUploadResult";
 
 function BulkLoanDisbursementUpload({ onBatchSuccess }) {
@@ -70,7 +71,7 @@ function BulkLoanDisbursementUpload({ onBatchSuccess }) {
                 setResult(data);
                 toastBulkResult(data, "disbursements");
             } else {
-                toast.error(error?.response?.data?.message || "Failed to upload disbursements.");
+                toast.error(apiErrorMessage(error, "Failed to upload disbursements."));
             }
         } finally {
             setLoading(false);

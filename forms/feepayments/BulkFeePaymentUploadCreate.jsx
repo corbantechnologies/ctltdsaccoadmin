@@ -9,6 +9,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import BulkUploadResult, { BulkUploadDateHint, hasBulkCounts, toastBulkResult } from "@/components/general/BulkUploadResult";
 
 function BulkFeePaymentUpload({ onBatchSuccess }) {
@@ -80,7 +81,7 @@ function BulkFeePaymentUpload({ onBatchSuccess }) {
                 setResult(data);
                 toastBulkResult(data, "fee payments");
             } else {
-                toast.error(error?.response?.data?.message || "Failed to upload fee payments.");
+                toast.error(apiErrorMessage(error, "Failed to upload fee payments."));
             }
         } finally {
             setLoading(false);

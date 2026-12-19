@@ -8,6 +8,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 
 function BulkGLAccountUpload({ onBatchSuccess }) {
     const [loading, setLoading] = useState(false);
@@ -61,7 +62,7 @@ function BulkGLAccountUpload({ onBatchSuccess }) {
             if (onBatchSuccess) onBatchSuccess();
         } catch (error) {
             console.error("Upload error:", error.response?.data);
-            toast.error(error?.response?.data?.message || "Failed to upload accounts.");
+            toast.error(apiErrorMessage(error, "Failed to upload accounts."));
         } finally {
             setLoading(false);
         }

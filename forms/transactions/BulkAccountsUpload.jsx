@@ -15,6 +15,7 @@ import { FileUp, X, Loader2 } from "lucide-react";
 import { CsvFilePicker } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import BulkUploadResult, { BulkUploadDateHint, hasBulkCounts, toastBulkResult } from "@/components/general/BulkUploadResult";
 
 function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
@@ -69,7 +70,7 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
                 setResult(data);
                 toastBulkResult(data, "rows");
             } else {
-                toast.error(error?.response?.data?.message || "Failed to upload accounts list.");
+                toast.error(apiErrorMessage(error, "Failed to upload accounts list."));
             }
         } finally {
             setLoading(false);

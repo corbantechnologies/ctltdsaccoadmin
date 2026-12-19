@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { CsvFilePicker } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import { isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 import {
   Table,
@@ -114,7 +115,7 @@ function BulkMemberUploadCreate({ closeModal, openModal }) {
             }
         } catch (error) {
             console.log(error);
-            toast.error(error?.response?.data?.message || "Failed to upload members.");
+            toast.error(apiErrorMessage(error, "Failed to upload members."));
         } finally {
             setLoading(false);
         }

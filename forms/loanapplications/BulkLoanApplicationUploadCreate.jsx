@@ -8,6 +8,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import { isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 
 function BulkLoanApplicationUpload({ onBatchSuccess }) {
@@ -63,7 +64,7 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
             if (onBatchSuccess) onBatchSuccess();
         } catch (error) {
             console.error("Upload error:", error.response?.data);
-            toast.error(error?.response?.data?.detail || "Failed to upload loan applications.");
+            toast.error(apiErrorMessage(error, "Failed to upload loan applications."));
         } finally {
             setLoading(false);
         }
