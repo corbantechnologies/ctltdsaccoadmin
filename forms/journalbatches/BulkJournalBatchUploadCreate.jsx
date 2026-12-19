@@ -8,6 +8,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import BulkUploadResult, { BulkUploadDateHint, hasBulkCounts, toastBulkResult } from "@/components/general/BulkUploadResult";
 
 function BulkJournalBatchUpload({ onBatchSuccess }) {
@@ -71,7 +72,7 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
                 setResult(data);
                 toastBulkResult(data, "journal batches");
             } else {
-                toast.error(error?.response?.data?.message || "Failed to upload journal batches.");
+                toast.error(apiErrorMessage(error, "Failed to upload journal batches."));
             }
         } finally {
             setLoading(false);

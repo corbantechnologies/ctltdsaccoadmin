@@ -9,6 +9,7 @@ import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 import BulkUploadResult, { BulkUploadDateHint, hasBulkCounts, toastBulkResult } from "@/components/general/BulkUploadResult";
 
 function BulkSavingDepositUpload({ onBatchSuccess }) {
@@ -80,7 +81,7 @@ function BulkSavingDepositUpload({ onBatchSuccess }) {
                 setResult(data);
                 toastBulkResult(data, "deposits");
             } else {
-                toast.error(error?.response?.data?.message || "Failed to upload deposits.");
+                toast.error(apiErrorMessage(error, "Failed to upload deposits."));
             }
         } finally {
             setLoading(false);
