@@ -24,20 +24,14 @@ import { Field, Form, Formik } from "formik";
 import { createFeePayment } from "@/services/feepayments";
 import { useFetchPaymentAccounts } from "@/hooks/paymentaccounts/actions";
 import toast from "react-hot-toast";
+import FeeAccountPicker, { payableFeeAccounts } from "@/components/feeaccounts/FeeAccountPicker";
 
 function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
   const [loading, setLoading] = useState(false);
   const token = useAxiosAuth();
   const { data: paymentAccounts, isLoading: isLoadingPayment } = useFetchPaymentAccounts();
 
-  const filteredAccounts = React.useMemo(() => {
-    return accounts?.filter(account => {
-      const balance = parseFloat(account.outstanding_balance) || 0;
-      const canExceed = account.can_exceed_limit === true || account.fee_type_details?.can_exceed_limit === true;
-      const isCleared = balance <= 0 || account.is_paid;
-      return !isCleared || canExceed;
-    }) || [];
-  }, [accounts]);
+  const filteredAccounts = React.useMemo(() => payableFeeAccounts(accounts), [accounts]);
 
   const defaultFeeAccount = filteredAccounts.length === 1 ? filteredAccounts[0] : null;
 
@@ -60,6 +54,10 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
             notes: "",
           }}
           onSubmit={async (values) => {
+            if (!values.fee_account) {
+              toast.error("Choose the member's fee account.");
+              return;
+            }
             setLoading(true);
             try {
               await createFeePayment(values, token);
@@ -83,31 +81,17 @@ function CreateFeePayment({ isOpen, onClose, refetchMember, accounts }) {
                 <Label htmlFor="fee_account">
                   Select Fee Account
                 </Label>
-                <Select
+                <FeeAccountPicker
                   value={values.fee_account}
-                  onValueChange={(value) => {
+                  accounts={filteredAccounts}
+                  onChange={(value) => {
                     setFieldValue("fee_account", value);
                     const selected = accounts?.find(a => a.account_number === value);
                     if (selected) {
                       setFieldValue("amount", parseFloat(selected.outstanding_balance));
                     }
                   }}
-                  required
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select fee account" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {filteredAccounts.map((account) => (
-                      <SelectItem
-                        key={account.id || account.reference}
-                        value={account.account_number}
-                      >
-                        {account.fee_type} ({account.account_number}) - {account.outstanding_balance} KES
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                />
               </div>
 
               <div className="space-y-2">
