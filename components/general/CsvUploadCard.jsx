@@ -1,5 +1,6 @@
 "use client";
 
+import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import { Button } from "@/components/ui/button";
 import { Download, FileText, Upload, X } from "lucide-react";
 
@@ -21,9 +22,9 @@ export function CsvField({ label, children }) {
 export function CsvFilePicker({ file, inputRef, onFileChange, onClear }) {
     return (
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <input type="file" accept=".csv" ref={inputRef} onChange={onFileChange} className="hidden" />
+            <input type="file" accept={UPLOAD_ACCEPT} ref={inputRef} onChange={onFileChange} className="hidden" />
             <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
-                <FileText className="size-4" /> {file ? "Change file" : "Choose CSV file"}
+                <FileText className="size-4" /> {file ? "Change file" : "Choose CSV or Excel file"}
             </Button>
             {file ? (
                 <span className="inline-flex min-w-0 items-center gap-1.5 rounded-md bg-stone-100 px-2 py-1 text-xs text-stone-700">

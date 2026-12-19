@@ -1,5 +1,6 @@
 "use client";
 
+import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import { confirmToast } from "@/lib/confirm-toast";
 import { StagedUploadNotice, isStaged, toastStaged } from "@/components/general/BulkUploadResult";
 import { useCallback, useEffect, useState } from "react";
@@ -109,7 +110,7 @@ function Uploader({ kind, token, onDone }) {
   const [result, setResult] = useState(null);
 
   const run = async (dryRun) => {
-    if (!file) return toast.error("Choose the filled-in CSV file first.");
+    if (!file) return toast.error("Choose the filled-in CSV or Excel file first.");
     if (!dryRun && !(await confirmToast("Save these loans? Nothing is posted to the GL at this step."))) return;
     setBusy(true);
     try {
@@ -136,10 +137,10 @@ function Uploader({ kind, token, onDone }) {
         </Button>
         <label className="flex min-h-11 w-full sm:w-auto cursor-pointer items-center gap-2 rounded-md border-2 border-dashed border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:border-[var(--primary)] hover:text-[var(--primary)]">
           <FileUp className="w-5 h-5 shrink-0" />
-          <span className="truncate">{file ? file.name : "Choose the filled-in CSV file"}</span>
+          <span className="truncate">{file ? file.name : "Choose the filled-in CSV or Excel file"}</span>
           <input
             type="file"
-            accept=".csv,text/csv"
+            accept={UPLOAD_ACCEPT}
             className="sr-only"
             onChange={(e) => {
               setFile(e.target.files?.[0] || null);

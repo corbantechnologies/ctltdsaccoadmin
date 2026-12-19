@@ -1,5 +1,6 @@
 "use client";
 
+import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import React, { useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
@@ -128,7 +129,7 @@ export default function PayoutRunDetail() {
           </Button>
           {draft && (
             <>
-              <input ref={fileRef} type="file" accept=".csv" className="hidden" onChange={upload} />
+              <input ref={fileRef} type="file" accept={UPLOAD_ACCEPT} className="hidden" onChange={upload} />
               <Button variant="outline" size="sm" disabled={busy} onClick={() => fileRef.current?.click()}>
                 <Upload className="h-4 w-4 mr-1" /> Upload CSV
               </Button>

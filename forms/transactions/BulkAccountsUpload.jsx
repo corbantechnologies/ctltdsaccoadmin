@@ -1,5 +1,6 @@
 "use client";
 
+import { isUploadFile } from "@/lib/uploadFiles";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -28,10 +29,10 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
     const handleFileChange = (e) => {
         if (e.target.files && e.target.files[0]) {
             const selectedFile = e.target.files[0];
-            if (selectedFile.type === "text/csv" || selectedFile.name.endsWith(".csv")) {
+            if (isUploadFile(selectedFile)) {
                 setFile(selectedFile);
             } else {
-                toast.error("Please select a valid CSV file.");
+                toast.error("Please choose a CSV or Excel file (.csv, .xlsx, .xls).");
                 e.target.value = null;
             }
         }

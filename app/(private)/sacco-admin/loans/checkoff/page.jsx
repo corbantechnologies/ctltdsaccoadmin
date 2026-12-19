@@ -1,5 +1,6 @@
 "use client";
 
+import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import React, { useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Download, FileSpreadsheet, Upload } from "lucide-react";
@@ -163,7 +164,7 @@ export default function Checkoff() {
             deducted) and upload it. Check the file first; nothing is recorded until you press Record.
           </p>
           <div className="flex flex-wrap items-end gap-3">
-            <input ref={fileRef} type="file" accept=".csv" className="hidden" onChange={(e) => { setFile(e.target.files?.[0] || null); setCheck(null); }} />
+            <input ref={fileRef} type="file" accept={UPLOAD_ACCEPT} className="hidden" onChange={(e) => { setFile(e.target.files?.[0] || null); setCheck(null); }} />
             <Button variant="outline" onClick={() => fileRef.current?.click()}>
               <Upload className="mr-1 h-4 w-4" /> {file ? file.name : "Choose file"}
             </Button>
