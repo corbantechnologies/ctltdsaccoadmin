@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils";
 import { PiggyBank, CreditCard, TrendingUp, Users, CircleDollarSign } from "lucide-react";
 
-const SummaryCard = ({ title, amount, count, year, icon: Icon, color }) => (
+const SummaryCard = ({ title, amount, count, year, icon: Icon, color, extra }) => (
     <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{title}</CardTitle>
@@ -16,6 +16,7 @@ const SummaryCard = ({ title, amount, count, year, icon: Icon, color }) => (
             {count !== undefined && (
                 <p className="text-xs text-muted-foreground mt-1">{count} transactions dated in {year}</p>
             )}
+            {extra}
         </CardContent>
     </Card>
 );
@@ -43,6 +44,14 @@ export default function SaccoSummaryOverview({ summary, year }) {
                 count={summary?.totals?.counts?.loan_disbursements}
                 icon={CreditCard}
                 color="text-blue-600"
+                extra={
+                    Number(summary?.totals?.onboarded_loans || 0) > 0 && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Plus {formatCurrency(summary.totals.onboarded_loans)} in{" "}
+                            {summary?.totals?.counts?.onboarded_loans} onboarded loans (balances at cut-off, not disbursed here)
+                        </p>
+                    )
+                }
             />
             <SummaryCard
                 title={`Loan repayments received in ${year}`}

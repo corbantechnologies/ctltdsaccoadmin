@@ -234,7 +234,7 @@ export function ActivationPicker({ session, onDone }) {
         : members.length === 0 ? <p className="px-4 py-6 text-sm text-stone-500">No members were added during this session.</p>
         : (
           <>
-            <div className="max-h-[28rem] overflow-auto">
+            <div className="overflow-x-auto">
               <table className={TABLE}>
                 <thead className={`${THEAD} sticky top-0`}>
                   <tr>

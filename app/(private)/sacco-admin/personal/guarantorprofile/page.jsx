@@ -401,7 +401,7 @@ const GuarantorProfileSkeleton = () => (
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="p-0">
-                        <div className="max-h-[300px] overflow-auto">
+                        <div className="overflow-x-auto">
                           <Table>
                             <TableHeader>
                               <TableRow className="bg-stone-50/50">

@@ -209,7 +209,7 @@ export default function AccountingPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="p-0 overflow-auto max-h-[calc(100vh-320px)] relative">
+                        <CardContent className="p-0 overflow-x-auto relative">
                             {isLoadingGL ? (
                                 <TableSkeleton rows={5} cols={5} />
                             ) : filteredGLAccounts?.length > 0 ? (
@@ -345,7 +345,7 @@ export default function AccountingPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="p-0 overflow-auto max-h-[calc(100vh-320px)] min-h-[300px] relative">
+                        <CardContent className="p-0 overflow-x-auto relative">
                             {isLoadingBatches ? (
                                 <TableSkeleton rows={5} cols={6} />
                             ) : batchViewMode === "list" ? (
@@ -533,7 +533,7 @@ export default function AccountingPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="p-0 overflow-auto max-h-[calc(100vh-320px)] relative">
+                        <CardContent className="p-0 overflow-x-auto relative">
                             {isLoadingEntries ? (
                                 <TableSkeleton rows={5} cols={6} />
                             ) : entries.length > 0 ? (
