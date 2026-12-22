@@ -95,7 +95,7 @@ export function BulkErrorList({ result }) {
     const errors = result?.errors || [];
     if (!errors.length) return null;
     return (
-        <ul className="list-disc pl-5 space-y-1 text-stone-700 max-h-64 overflow-y-auto break-words">
+        <ul className="list-disc pl-5 space-y-1 text-stone-700 break-words">
             {errors.map((item, i) => (
                 <li key={i}>{describe(item)}</li>
             ))}
@@ -126,7 +126,7 @@ export default function BulkUploadResult({ result }) {
                 {result.success_count || 0} saved, {failed} failed
             </p>
             {errors.length > 0 && (
-                <ul className="list-disc pl-5 space-y-1 text-stone-700 max-h-64 overflow-y-auto break-words">
+                <ul className="list-disc pl-5 space-y-1 text-stone-700 break-words">
                     {errors.map((item, i) => (
                         <li key={i}>{describe(item)}</li>
                     ))}

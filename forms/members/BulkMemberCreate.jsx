@@ -118,7 +118,7 @@ function BulkMemberCreate({ closeModal, openModal }) {
                             Successfully onboarded <strong>{createdMembers.length}</strong> members. Below are their generated credentials. Please download the CSV file to preserve them.
                         </p>
 
-                        <div className="border rounded-lg overflow-hidden max-h-[40vh] overflow-y-auto">
+                        <div className="border rounded-lg overflow-x-auto">
                             <table className="w-full border-collapse text-left text-sm">
                                 <thead className="bg-stone-50 border-b">
                                     <tr>

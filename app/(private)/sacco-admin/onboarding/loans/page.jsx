@@ -182,7 +182,7 @@ function Results({ result }) {
           Compare the outstanding principal with the loans figure in the SACCO&apos;s trial balance at the cut-off date before saving.
         </p>
       </div>
-      <div className="overflow-x-auto rounded border max-h-[420px]">
+      <div className="overflow-x-auto rounded border">
         <table className="w-full text-xs">
           <thead className="bg-stone-50 text-left uppercase text-stone-500 sticky top-0">
             <tr>
@@ -332,23 +332,23 @@ function PostToGL({ token, refreshKey }) {
             </table>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-3 items-end">
-            <label className="block space-y-1">
+          <div className="flex flex-wrap items-start gap-3">
+            <label className="block w-full space-y-1 sm:w-44">
               <span className="text-sm font-medium">Posting date</span>
               <input type="date" className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60" value={date} onChange={(e) => setDate(e.target.value)} />
               <span className="text-xs text-stone-500">Usually the cut-off or go-live date.</span>
             </label>
-            <label className="block space-y-1">
+            <label className="block w-full space-y-1 sm:w-72">
               <span className="text-sm font-medium">Loans total on the old trial balance</span>
               <input className="w-full h-9 px-3 rounded-md border border-stone-300 bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] disabled:bg-stone-50 disabled:opacity-60" placeholder="e.g. 1,250,000.00" value={expected} onChange={(e) => setExpected(e.target.value)} />
               <span className="text-xs text-stone-500">Optional. If it differs from the total above by even a cent, nothing is posted.</span>
             </label>
-            <Button disabled={busy || preview.problems?.length > 0} className="gap-2 bg-[var(--primary)] text-white" onClick={post}>
+            <Button size="sm" disabled={busy || preview.problems?.length > 0} className="mt-6 gap-2 bg-[var(--primary)] text-white" onClick={post}>
               <Landmark className="w-4 h-4" /> Post loan opening balances
             </Button>
           </div>
 
-          <div className="overflow-x-auto rounded border max-h-[420px]">
+          <div className="overflow-x-auto rounded border">
             <table className="w-full text-xs">
               <thead className="bg-stone-50 text-left uppercase text-stone-500 sticky top-0">
                 <tr>

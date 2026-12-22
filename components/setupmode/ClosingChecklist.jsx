@@ -62,7 +62,7 @@ function Details({ rows }) {
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "" : "-rotate-90"}`} /> {open ? "Hide" : "Show"} {rows.length} {rows.length === 1 ? "line" : "lines"}
       </button>
       {open && (
-        <div className="mt-1 max-h-64 overflow-auto rounded border border-stone-200">
+        <div className="mt-1 overflow-x-auto rounded border border-stone-200">
           <table className="w-full text-left text-xs">
             <tbody>
               {rows.map((d, i) => (

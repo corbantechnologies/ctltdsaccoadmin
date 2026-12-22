@@ -178,15 +178,15 @@ export default function AdminLoanApplications() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-          <Link href="/sacco-admin/onboarding/loans" className="w-full sm:w-auto">
-            <Button variant="outline" className="w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2">
+          <Link href="/sacco-admin/onboarding/loans">
+            <Button variant="outline" size="sm">
               Onboard Existing Loans
             </Button>
           </Link>
           <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
             <PopoverTrigger asChild>
-              <Button className="w-full sm:w-auto bg-[var(--primary)] hover:bg-[var(--primary-hover)]">
+              <Button size="sm" className="bg-[var(--primary)] hover:bg-[var(--primary-hover)]">
                 <Plus className="mr-2 h-4 w-4" />
                 New Application
               </Button>
@@ -250,15 +250,15 @@ export default function AdminLoanApplications() {
 
 
             {/* Controls Section */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-between items-end sm:items-center bg-white p-4 rounded border shadow-sm">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Tabs */}
-              <div className="flex bg-stone-100 p-1 rounded w-full sm:w-auto">
+              <div className="flex bg-stone-100 p-0.5 rounded">
                 <button
                   onClick={() => {
                     setActiveTab("all");
                     setCurrentPage(1);
                   }}
-                  className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded transition-all ${activeTab === "all"
+                  className={`px-3 py-1 text-xs font-medium rounded transition-all ${activeTab === "all"
                     ? "bg-white text-stone-900 shadow-sm"
                     : "text-stone-500 hover:text-stone-900"
                     }`}
@@ -270,7 +270,7 @@ export default function AdminLoanApplications() {
                     setActiveTab("mine");
                     setCurrentPage(1);
                   }}
-                  className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded transition-all ${activeTab === "mine"
+                  className={`px-3 py-1 text-xs font-medium rounded transition-all ${activeTab === "mine"
                     ? "bg-white text-stone-900 shadow-sm"
                     : "text-stone-500 hover:text-stone-900"
                     }`}
@@ -280,7 +280,7 @@ export default function AdminLoanApplications() {
               </div>
 
               {/* Filters */}
-              <div className="w-full sm:w-[200px]">
+              <div className="w-40">
                 <Select
                   value={statusFilter}
                   onValueChange={(val) => {
@@ -288,7 +288,7 @@ export default function AdminLoanApplications() {
                     setCurrentPage(1);
                   }}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="h-8 text-xs">
                     <SelectValue placeholder="Filter by Status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -301,7 +301,7 @@ export default function AdminLoanApplications() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="w-full sm:w-[200px]">
+              <div className="w-40">
                 <Select
                   value={productKind}
                   onValueChange={(val) => {
@@ -309,7 +309,7 @@ export default function AdminLoanApplications() {
                     setCurrentPage(1);
                   }}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="h-8 text-xs">
                     <SelectValue placeholder="Product type" />
                   </SelectTrigger>
                   <SelectContent>
