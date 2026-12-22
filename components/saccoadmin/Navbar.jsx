@@ -103,6 +103,7 @@ const getSections = () => [
     items: [
       { label: "Loans", href: "/sacco-admin/loans", icon: Landmark },
       { label: "Loan Applications", href: "/sacco-admin/loan-applications", icon: FileText },
+      { label: "Bulk Repayments", href: "/sacco-admin/loans/repayments/upload", icon: HandCoins },
       { label: "Checkoff", href: "/sacco-admin/loans/checkoff", icon: FileSpreadsheet },
       { label: "Loan Products", href: "/sacco-admin/setup/loan-products", icon: Package },
       { label: "Onboard Existing Loans", href: "/sacco-admin/onboarding/loans", icon: HandCoins },
