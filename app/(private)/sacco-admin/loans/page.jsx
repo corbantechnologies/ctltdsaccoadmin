@@ -212,6 +212,7 @@ export default function LoansManagementPage() {
                     items={[
                         { label: "Manual Batch", description: "Disburse several loans by filling in a form", icon: Plus, href: "/sacco-admin/loans/batch" },
                         { label: "CSV Upload", description: "Disburse loans from a CSV file", icon: FileUp, href: "/sacco-admin/loans/upload" },
+                        { label: "Bulk Repayments", description: "Record many repayments from a CSV or Excel file", icon: HandCoins, href: "/sacco-admin/loans/repayments/upload" },
                         null,
                         { label: "View Applications", description: "Loan applications waiting for action", icon: ClipboardList, href: "/sacco-admin/loan-applications" },
                         { label: "Onboard Existing Loans", description: "Bring in loans from before the system", icon: Import, href: "/sacco-admin/onboarding/loans" },
