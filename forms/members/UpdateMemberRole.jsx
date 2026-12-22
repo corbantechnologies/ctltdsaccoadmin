@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Form, Formik } from "formik";
 import { updateMemberRoles } from "@/services/members";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 
 function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
   const [loading, setLoading] = useState(false);
@@ -47,7 +48,7 @@ function UpdateMemberRole({ isOpen, onClose, refetchMember, member }) {
               onClose();
               refetchMember();
             } catch (error) {
-              toast.error(error?.response?.data?.message || "Failed to update roles!");
+              toast.error(apiErrorMessage(error, "Failed to update roles!"), { duration: 8000 });
             } finally {
               setLoading(false);
             }
