@@ -26,7 +26,8 @@ import {
     Eye,
     TrendingUp,
     Wallet,
-    CalendarClock
+    CalendarClock,
+  Undo2,
 } from "lucide-react";
 
 import CreateDepositAdmin from "@/forms/savingsdeposits/CreateDepositAdmin";
@@ -90,6 +91,7 @@ export default function SavingDepositsPage() {
                         { label: "Manual Batch", description: "Several deposits by filling in a form", icon: Plus, href: "/sacco-admin/saving-deposits/batch" },
                         { label: "CSV Import", description: "Deposits in bulk from a CSV file", icon: FileUp, href: "/sacco-admin/saving-deposits/upload" },
                         { label: "Fix Deposit Dates", description: "Correct dates of saved deposits from a CSV", icon: CalendarClock, href: "/sacco-admin/saving-deposits/edit-dates" },
+                        { label: "Bulk Reversal", description: "Reverse many deposits at once", icon: Undo2, href: "/sacco-admin/reversals?type=savings_deposit" },
                         null,
                         { label: "Savings Accounts", description: "Balances by member", icon: PiggyBank, href: "/sacco-admin/saving-accounts" },
                     ]}
