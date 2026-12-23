@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchUpload } from "@/hooks/uploads/actions";
 import { downloadUploadFile, formatDateTime, formatSize } from "@/services/uploads";
+import UndoUploadButton from "@/components/reversals/UndoUploadButton";
 
 const STATUS_STYLES = {
   Success: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -19,7 +20,7 @@ const STATUS_STYLES = {
 export default function UploadDetailPage() {
   const { reference } = useParams();
   const token = useAxiosAuth();
-  const { data: upload, isLoading, error } = useFetchUpload(reference);
+  const { data: upload, isLoading, error, refetch } = useFetchUpload(reference);
   const [filter, setFilter] = useState("");
 
   if (isLoading) return <p className="p-8 text-sm text-stone-500">Loading upload...</p>;
@@ -56,8 +57,10 @@ export default function UploadDetailPage() {
             </p>
           )}
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+        <UndoUploadButton upload={upload} onDone={refetch} />
         {upload.has_file ? (
-          <Button variant="outline" onClick={handleDownload}>
+          <Button variant="outline" size="sm" onClick={handleDownload}>
             <Download className="h-4 w-4 mr-2" /> Download original file
           </Button>
         ) : upload.cloudinary_url ? (
@@ -65,6 +68,7 @@ export default function UploadDetailPage() {
             <Button variant="outline"><Download className="h-4 w-4 mr-2" /> Download (older copy)</Button>
           </a>
         ) : null}
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2 text-sm">

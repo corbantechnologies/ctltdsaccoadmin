@@ -46,6 +46,7 @@ import {
   Wrench,
   FileSpreadsheet,
   X as XIcon,
+  Undo2,
 } from "lucide-react";
 import SupportCount from "@/components/support/SupportCount";
 import ApprovalsCount from "@/components/approvals/ApprovalsCount";
@@ -130,6 +131,7 @@ const getSections = () => [
       { label: "Payment Accounts", href: "/sacco-admin/setup/payment-accounts", icon: Wallet },
       { label: "Transactions", href: "/sacco-admin/transactions", icon: ArrowLeftRight },
       { label: "Upload History", href: "/sacco-admin/uploads", icon: History },
+      { label: "Bulk Reversals", href: "/sacco-admin/reversals", icon: Undo2 },
     ],
   },
   {

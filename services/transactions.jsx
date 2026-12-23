@@ -7,13 +7,15 @@ export const getAccountsList = async (token) => {
   return response?.data?.results;
 };
 
-export const downloadAccountsListCSV = async (token) => {
+// params (all optional): saving_types, fee_types, status (comma lists), search,
+// balance ("with" | "without"), include_balances (1)
+export const downloadAccountsListCSV = async (token, params = {}) => {
   try {
-    const response = await apiActions.get(
-      "api/v1/transactions/list/download/",
-      token,
-      { responseType: "blob" }
-    );
+    const response = await apiActions.get("api/v1/transactions/list/download/", {
+      ...token,
+      params,
+      responseType: "blob",
+    });
 
     // Create a Blob from the response data
     const blob = new Blob([response.data], { type: "text/csv" });
