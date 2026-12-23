@@ -27,6 +27,7 @@ import {
     ClipboardList,
     Import,
     RefreshCw,
+  Undo2,
 } from "lucide-react";
 import Link from "next/link";
 import toast from "react-hot-toast";
@@ -213,6 +214,7 @@ export default function LoansManagementPage() {
                         { label: "Manual Batch", description: "Disburse several loans by filling in a form", icon: Plus, href: "/sacco-admin/loans/batch" },
                         { label: "CSV Upload", description: "Disburse loans from a CSV file", icon: FileUp, href: "/sacco-admin/loans/upload" },
                         { label: "Bulk Repayments", description: "Record many repayments from a CSV or Excel file", icon: HandCoins, href: "/sacco-admin/loans/repayments/upload" },
+                        { label: "Reverse Repayments", description: "Reverse many loan repayments at once", icon: Undo2, href: "/sacco-admin/reversals?type=loan_payment" },
                         null,
                         { label: "View Applications", description: "Loan applications waiting for action", icon: ClipboardList, href: "/sacco-admin/loan-applications" },
                         { label: "Onboard Existing Loans", description: "Bring in loans from before the system", icon: Import, href: "/sacco-admin/onboarding/loans" },

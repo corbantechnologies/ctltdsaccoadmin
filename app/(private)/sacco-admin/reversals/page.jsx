@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import { Search, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,13 +32,19 @@ const names = (data) => (data?.results || data || []).map((t) => t.name).filter(
 // Reverse many transactions at once. Every one goes through the normal
 // reversal (GL contra-entries, nothing deleted). Check first, then reverse;
 // if any one can't be reversed, nothing changes.
-export default function BulkReversalsPage() {
+function BulkReversals() {
   const token = useAxiosAuth();
   const { data: savingTypes } = useFetchSavingsTypes();
   const { data: feeTypes } = useFetchFeeTypes();
   const { data: products } = useFetchLoanProducts();
 
+  const searchParams = useSearchParams();
   const [type, setType] = useState("savings_deposit");
+  // Opened from the Deposits, Fee Payments or Loans actions menu.
+  useEffect(() => {
+    const wanted = searchParams.get("type");
+    if (TYPES.some((t) => t.value === wanted)) setType(wanted);
+  }, [searchParams]);
   const [filters, setFilters] = useState({ date_from: "", date_to: "", account_type: "", search: "" });
   const [list, setList] = useState(null);
   const [selected, setSelected] = useState({});
@@ -237,5 +244,14 @@ export default function BulkReversalsPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function BulkReversalsPage() {
+  // useSearchParams needs a Suspense boundary for the static build.
+  return (
+    <Suspense fallback={null}>
+      <BulkReversals />
+    </Suspense>
   );
 }

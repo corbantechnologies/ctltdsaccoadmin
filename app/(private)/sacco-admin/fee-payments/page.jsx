@@ -25,6 +25,7 @@ import {
     ChevronRight,
     History,
     Wallet,
+  Undo2,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -237,6 +238,7 @@ export default function FeePaymentsManagementPage() {
                         { label: "Record Fee Payment", description: "One payment for one member", icon: Wallet, onClick: () => openPayment(null) },
                         { label: "Manual Batch", description: "Several payments by filling in a form", icon: Plus, href: "/sacco-admin/fee-payments/batch" },
                         { label: "CSV Import", description: "Payments in bulk from a CSV file", icon: FileUp, href: "/sacco-admin/fee-payments/upload" },
+                        { label: "Bulk Reversal", description: "Reverse many fee payments at once", icon: Undo2, href: "/sacco-admin/reversals?type=fee_payment" },
                         null,
                         { label: "Fee Types", description: "Set up the fees members pay", icon: BadgePercent, href: "/sacco-admin/setup/feetypes" },
                     ]}
