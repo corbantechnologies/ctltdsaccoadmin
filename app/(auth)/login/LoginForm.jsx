@@ -15,10 +15,17 @@ import { getSession, signIn, signOut } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { SACCO_CONFIG } from "@/lib/sacco-config";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 function LoginForm() {
+  // Sent here by the inactivity sign-out (components/general/IdleSignOut).
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("reason") === "idle") {
+      toast("You were signed out because there was no activity for a while.", { id: "idle-signout" });
+    }
+  }, []);
+
   const [loading, setLoading] = useState(false);
   const [member_no, setMemberNo] = useState("");
   const [password, setPassword] = useState("");
