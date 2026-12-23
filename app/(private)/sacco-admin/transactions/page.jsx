@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/popover";
 import { useFetchAccountsList } from "@/hooks/transactions/actions";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
-import { downloadAccountsListCSV } from "@/services/transactions";
+import Link from "next/link";
 import BulkAccountsUpload from "@/forms/transactions/BulkAccountsUpload";
-import { Users, Wallet, CreditCard, ChevronDown, FileDown, FileUp } from "lucide-react";
+import { Users, Wallet, CreditCard, ChevronDown, FileDown, FileUp, Undo2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 const TableSkeleton = ({ rows = 5, cols = 5 }) => {
@@ -101,21 +101,16 @@ function TransactionsPage() {
                   >
                     <FileUp className="mr-2 h-4 w-4" /> Bulk CSV Upload
                   </Button>
-                  <Button
-                    variant="ghost"
-                    className="justify-start font-normal w-full"
-                    onClick={async () => {
-                      try {
-                        await downloadAccountsListCSV(token);
-                        setPopoverOpen(false);
-                        toast.success("Accounts list download started");
-                      } catch (error) {
-                        toast.error("Download failed");
-                      }
-                    }}
-                  >
-                    <FileDown className="mr-2 h-4 w-4" /> Download Accounts List
-                  </Button>
+                  <Link href="/sacco-admin/transactions/download" className="w-full">
+                    <Button variant="ghost" className="justify-start font-normal w-full">
+                      <FileDown className="mr-2 h-4 w-4" /> Download Accounts List
+                    </Button>
+                  </Link>
+                  <Link href="/sacco-admin/reversals" className="w-full">
+                    <Button variant="ghost" className="justify-start font-normal w-full">
+                      <Undo2 className="mr-2 h-4 w-4" /> Bulk Reversals
+                    </Button>
+                  </Link>
                 </div>
               </PopoverContent>
             </Popover>
