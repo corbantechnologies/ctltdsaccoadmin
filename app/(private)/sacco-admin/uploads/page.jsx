@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Download, FileText, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ const TYPES = [
 
 export default function UploadHistoryPage() {
   const token = useAxiosAuth();
+  const router = useRouter();
   const [page, setPage] = useState(1);
   const [type, setType] = useState("");
   const [searchText, setSearchText] = useState("");
@@ -47,7 +49,7 @@ export default function UploadHistoryPage() {
   };
 
   return (
-    <div className="p-4 md:p-8 space-y-6">
+    <div className="w-full space-y-6">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Upload history</h1>
         <p className="text-sm text-stone-500 max-w-2xl">
@@ -112,7 +114,11 @@ export default function UploadHistoryPage() {
             </thead>
             <tbody>
               {uploads.map((u) => (
-                <tr key={u.reference} className="border-t align-top">
+                <tr
+                  key={u.reference}
+                  className="border-t align-top cursor-pointer hover:bg-stone-50"
+                  onClick={() => router.push(`/sacco-admin/uploads/${u.reference}`)}
+                >
                   <td className="px-3 py-2 whitespace-nowrap">
                     {formatDateTime(u.created_at)}
                     <div className="text-xs text-stone-500">{u.uploaded_by}</div>
@@ -128,7 +134,7 @@ export default function UploadHistoryPage() {
                   <td className={`px-3 py-2 text-right ${u.error_count ? "text-red-600 font-semibold" : ""}`}>{u.error_count}</td>
                   <td className="px-3 py-2 text-right text-stone-500">{u.skipped_count ?? "-"}</td>
                   <td className="px-3 py-2">
-                    <div className="flex gap-2 justify-end">
+                    <div className="flex gap-2 justify-end" onClick={(e) => e.stopPropagation()}>
                       <Link href={`/sacco-admin/uploads/${u.reference}`}>
                         <Button variant="outline" size="sm" className="h-8">
                           <FileText className="h-4 w-4 mr-1" /> Rows

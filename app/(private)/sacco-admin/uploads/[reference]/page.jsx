@@ -39,7 +39,7 @@ export default function UploadDetailPage() {
   };
 
   return (
-    <div className="p-4 md:p-8 space-y-6">
+    <div className="w-full space-y-6">
       <Link href="/sacco-admin/uploads" className="text-sm text-stone-500 flex items-center gap-1">
         <ArrowLeft className="h-4 w-4" /> Upload history
       </Link>

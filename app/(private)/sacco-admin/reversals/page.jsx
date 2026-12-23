@@ -3,7 +3,8 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
-import { Search, Undo2 } from "lucide-react";
+import { Loader2, Search, Undo2 } from "lucide-react";
+import { confirmToast } from "@/lib/confirm-toast";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -74,34 +75,57 @@ function BulkReversals() {
     }
   };
 
+  const [busyLabel, setBusyLabel] = useState("");
+
+  const send = (dryRun) =>
+    bulkReverse(
+      {
+        items: chosen.map((r) => ({ type: r.type, reference: r.reference })),
+        reason,
+        dry_run: dryRun,
+        use_original_dates: originalDates,
+      },
+      token
+    );
+
+  // Check only (dry run), or Reverse: checks first, asks, then reverses.
   const run = async (dryRun) => {
     if (!chosen.length) return toast.error("Tick the transactions to reverse.");
     if (!reason.trim()) return toast.error("Give a reason.");
     setBusy(true);
     try {
-      const data = await bulkReverse(
-        {
-          items: chosen.map((r) => ({ type: r.type, reference: r.reference })),
-          reason,
-          dry_run: dryRun,
-          use_original_dates: originalDates,
-        },
-        token
+      setBusyLabel(`Checking ${chosen.length}...`);
+      const check = await send(true);
+      setResult(check);
+      if (dryRun || check.problems?.length) {
+        if (check.problems?.length) toast.error("Some transactions can't be reversed. See the list below.");
+        return;
+      }
+      setBusy(false);
+      const ok = await confirmToast(
+        `Reverse ${check.count} transaction(s) totalling ${money(check.total_amount)}? Each gets a reversal entry in the GL.`,
+        { title: "Reverse now?", confirmLabel: "Yes, reverse", danger: true }
       );
+      if (!ok) return;
+      setBusy(true);
+      setBusyLabel(`Reversing ${check.count}...`);
+      const data = await send(false);
       setResult(data);
       if (data.applied) {
         toast.success(data.detail);
         await find();
         setResult(data);
+      } else {
+        toast.error(data.detail || "Nothing was reversed.");
       }
     } catch (e) {
       toast.error(apiErrorMessage(e, "Could not reverse."));
     } finally {
       setBusy(false);
+      setBusyLabel("");
     }
   };
 
-  const checked = result && !result.applied && !result.problems?.length && result.count === chosen.length;
   const setFilter = (k) => (e) => setFilters((f) => ({ ...f, [k]: e.target.value }));
   const typeMeta = TYPES.find((t) => t.value === type);
 
@@ -211,7 +235,7 @@ function BulkReversals() {
           )}
 
           {rows.length > 0 && (
-            <div className="space-y-3 border-t border-stone-200 pt-4 max-w-3xl">
+            <div className="space-y-3 border-t border-stone-200 pt-4">
               <div className="space-y-1">
                 <Label htmlFor="reason">Reason</Label>
                 <Textarea id="reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)}
@@ -228,17 +252,19 @@ function BulkReversals() {
                 </span>
               </label>
               <ReversalResult result={result} />
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" onClick={() => run(true)} disabled={busy || !chosen.length}>
-                  {busy ? "Checking..." : `Check ${chosen.length} ticked`}
+              <div className="flex flex-wrap items-center gap-2">
+                <Button size="sm" variant="destructive" onClick={() => run(false)} disabled={busy || !chosen.length}>
+                  {busy ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Undo2 className="h-4 w-4 mr-2" />}
+                  {busy ? busyLabel : `Reverse ${chosen.length} transaction(s)`}
                 </Button>
-                <Button size="sm" variant="destructive" onClick={() => run(false)} disabled={busy || !checked}>
-                  <Undo2 className="h-4 w-4 mr-2" /> Reverse {chosen.length} transaction(s)
+                <Button size="sm" variant="outline" onClick={() => run(true)} disabled={busy || !chosen.length}>
+                  Check only
                 </Button>
               </div>
-              {!checked && chosen.length > 0 && (
-                <p className="text-xs text-stone-500">Click Check first. Reverse turns on once the check passes.</p>
-              )}
+              <p className="text-xs text-stone-500">
+                Reverse checks every ticked transaction first and asks before changing anything. If any one can&apos;t be
+                reversed, nothing is.
+              </p>
             </div>
           )}
         </>
