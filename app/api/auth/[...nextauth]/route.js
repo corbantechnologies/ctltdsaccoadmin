@@ -19,27 +19,34 @@ export const authOptions = {
         },
       },
       async authorize(credentials, req) {
-        const { member_no, password } = credentials;
+        const { member_no, password, challenge, code } = credentials;
+        // Step 2 of an admin sign-in: the code emailed after the password.
+        const step2 = Boolean(challenge);
+        let response;
         try {
-          const response = await fetch(
-            `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/auth/token/`,
+          response = await fetch(
+            `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/auth/${step2 ? "token/verify/" : "token/"}`,
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ member_no, password }),
+              body: JSON.stringify(step2 ? { challenge, code } : { member_no, password }),
             }
           );
-          if (!response.ok) {
-            return null;
-          }
-          const user = await response.json();
-          if (user) {
-            return user;
-          }
-          return null;
         } catch (error) {
           return null;
         }
+        const data = await response.json().catch(() => null);
+        if (!response.ok) {
+          if (step2) throw new Error(data?.detail || "That code is not right.");
+          // e.g. the sign-in code could not be emailed
+          if (response.status >= 500 && data?.detail) throw new Error(data.detail);
+          return null;
+        }
+        if (data?.two_step) {
+          // The login page shows the code box (see LoginForm).
+          throw new Error(`TWO_STEP|${data.challenge}|${data.email_hint || ""}`);
+        }
+        return data?.token ? data : null;
       },
     }),
   ],

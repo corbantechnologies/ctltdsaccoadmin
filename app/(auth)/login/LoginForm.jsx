@@ -30,6 +30,10 @@ function LoginForm() {
   const [member_no, setMemberNo] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  // Admins, staff and superusers also type a code emailed to them.
+  const [challenge, setChallenge] = useState("");
+  const [emailHint, setEmailHint] = useState("");
+  const [code, setCode] = useState("");
   const router = useRouter();
 
   // Portal addresses come from SACCO Settings (the env var is only a
@@ -54,13 +58,29 @@ function LoginForm() {
     try {
       const response = await signIn("credentials", {
         redirect: false,
-        member_no,
-        password,
+        ...(challenge ? { challenge, code } : { member_no, password }),
       });
+      if (response?.error?.startsWith("TWO_STEP|")) {
+        const [, id, hint] = response.error.split("|");
+        setChallenge(id);
+        setEmailHint(hint);
+        setCode("");
+        setLoading(false);
+        toast.success(`We emailed a sign-in code to ${hint || "your email address"}.`);
+        return;
+      }
+      if (response?.error && challenge) {
+        toast.error(response.error);
+        if (/expired|again/i.test(response.error)) setChallenge("");
+        setLoading(false);
+        return;
+      }
 
       const session = await getSession();
       if (response?.error) {
-        toast?.error("Invalid member number or password");
+        toast?.error(
+          response.error === "CredentialsSignin" ? "Invalid member number or password" : response.error
+        );
         setLoading(false);
       } else {
         if (session?.user?.is_superuser === true || session?.user?.is_staff === true) {
@@ -105,6 +125,30 @@ function LoginForm() {
       </CardHeader>
       <CardContent className="space-y-6">
         <form onSubmit={handleSubmit} className="space-y-5">
+          {challenge ? (
+            <div className="space-y-2">
+              <Label htmlFor="code" className="text-sm font-medium text-stone-700">Sign-in code</Label>
+              <Input
+                id="code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoFocus
+                maxLength={6}
+                placeholder="6-digit code"
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                className="tracking-[0.3em] text-center"
+                required
+              />
+              <p className="text-xs text-stone-500">
+                Sent to {emailHint || "your email address"}. It works once, for 10 minutes.{" "}
+                <button type="button" className="font-medium text-primary hover:underline" onClick={() => { setChallenge(""); setCode(""); }}>
+                  Start again
+                </button>
+              </p>
+            </div>
+          ) : (
+          <>
           <div className="space-y-2">
             <Label
               htmlFor="member_no"
@@ -166,6 +210,8 @@ function LoginForm() {
             </div>
           </div>
 
+          </>
+          )}
           <Button
             type="submit"
             className="w-full bg-gradient-to-r from-primary to-[var(--primary)] hover:bg-gradient-to-l hover:from-primary hover:to-[var(--primary)] active:scale-[0.98]"
