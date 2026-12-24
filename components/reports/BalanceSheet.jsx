@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import MemberLoadingSpinner from "@/components/general/MemberLoadingSpinner";
 import { formatCurrency } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -7,9 +7,11 @@ import { useFetchBalanceSheet } from "@/hooks/financials/actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import ExportExcelButton from "@/components/reports/ExportExcelButton";
 
 export default function BalanceSheet() {
     const [asOfDate, setAsOfDate] = useState("");
+    const reportRef = useRef(null);
     const [appliedDate, setAppliedDate] = useState("");
     const { data, isLoading, error } = useFetchBalanceSheet(appliedDate);
 
@@ -39,9 +41,10 @@ export default function BalanceSheet() {
                         className="w-auto"
                     />
                     <Button onClick={handleApply} size="sm">Apply</Button>
+                    <ExportExcelButton targetRef={reportRef} title="Balance Sheet" subtitle={`As of ${new Date(as_of).toLocaleDateString()}`} fileName={`balance-sheet-${as_of}`} />
                 </div>
             </CardHeader>
-            <CardContent className="space-y-8">
+            <CardContent className="space-y-8" ref={reportRef}>
                 {/* Assets */}
                 <div>
                     <h3 className="text-lg font-semibold mb-3 text-primary">Assets</h3>
@@ -112,7 +115,7 @@ export default function BalanceSheet() {
                     </Table>
                 </div>
 
-                <div className="pt-6 border-t flex justify-between text-lg font-semibold">
+                <div data-export-row className="pt-6 border-t flex justify-between text-lg font-semibold">
                     <span>Total Liabilities + Equity</span>
                     <span>{formatCurrency(totals.total_liabilities_and_equity)}</span>
                 </div>
