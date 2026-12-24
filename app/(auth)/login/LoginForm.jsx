@@ -34,22 +34,42 @@ function LoginForm() {
   const [challenge, setChallenge] = useState("");
   const [emailHint, setEmailHint] = useState("");
   const [code, setCode] = useState("");
+  const [elsewhere, setElsewhere] = useState(null);
   const router = useRouter();
 
   // Portal addresses come from SACCO Settings (the env var is only a
   // fallback). If none is set, sign out here and say so instead of leaving
   // the button on "Logging in..." forever.
   const redirectExternal = async (baseUrl, defaultPath = "/login", portalName = "another portal") => {
-    if (baseUrl && baseUrl !== "undefined") {
-      window.location.href = `${baseUrl.replace(/\/+$/, "")}${defaultPath}`;
-      return;
-    }
+    // Sign out here first: this portal must not keep a session for an account
+    // that belongs elsewhere, and a stale session can bounce the user back.
     await signOut({ redirect: false });
     setLoading(false);
-    toast?.error(
-      `This account signs in on ${portalName}, but its address isn't set yet. Ask your system administrator to add it in SACCO Settings.`,
-      { duration: 8000 }
-    );
+    setChallenge("");
+    if (!baseUrl || baseUrl === "undefined") {
+      toast?.error(
+        `This account signs in on ${portalName}, but its address isn't set yet. Ask your system administrator to add it in SACCO Settings.`,
+        { duration: 8000 }
+      );
+      return;
+    }
+    const target = `${baseUrl.replace(/\/+$/, "")}${defaultPath}`;
+    let sameSite = false;
+    try {
+      sameSite = new URL(target).origin === window.location.origin;
+    } catch {
+      sameSite = false;
+    }
+    if (sameSite) {
+      toast?.error(
+        `The ${portalName} address in SACCO Settings points to this portal. Ask your system administrator to correct it.`,
+        { duration: 8000 }
+      );
+      return;
+    }
+    // Show a link too, in case the other portal is slow to open.
+    setElsewhere({ url: target, name: portalName });
+    window.location.assign(target);
   };
 
   const handleSubmit = async (e) => {
@@ -124,6 +144,14 @@ function LoginForm() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        {elsewhere && (
+          <div className="mb-4 rounded-md border border-stone-200 bg-stone-50 p-3 text-sm text-stone-700">
+            This account signs in on {elsewhere.name}. Opening it now...{" "}
+            <a href={elsewhere.url} className="font-medium underline underline-offset-2">
+              Open {elsewhere.name}
+            </a>
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="space-y-5">
           {challenge ? (
             <div className="space-y-2">

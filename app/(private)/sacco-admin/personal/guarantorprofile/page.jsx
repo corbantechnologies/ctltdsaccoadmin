@@ -165,7 +165,7 @@ const GuarantorProfileSkeleton = () => (
   };
 
   return (
-    <div className="space-y-6 mx-auto px-4 py-4">
+    <div className="space-y-6 w-full">
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-stone-900">
           Guarantor Profile

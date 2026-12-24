@@ -37,7 +37,7 @@ import { useFetchSavingsDeposits } from "@/hooks/savingsdeposits/actions";
 
 const TableSkeleton = ({ rows = 5, cols = 5 }) => {
     return (
-        <div className="space-y-4 w-full animate-pulse p-4">
+        <div className="space-y-4 w-full animate-pulse">
             {[...Array(rows)].map((_, i) => (
                 <div key={i} className="flex gap-4 items-center py-2 border-b border-stone-100 last:border-0">
                     {[...Array(cols)].map((_, j) => (
