@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { Undo2 } from "lucide-react";
+import { Loader2, Undo2 } from "lucide-react";
+import { confirmToast } from "@/lib/confirm-toast";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -31,15 +32,29 @@ export default function UndoUploadButton({ upload, onDone }) {
     ) : null;
   }
 
+  const send = (dryRun) =>
+    undoUpload(upload.reference, { reason, dry_run: dryRun, use_original_dates: originalDates }, token);
+
+  // Check only, or Undo: checks first, asks, then undoes.
   const run = async (dryRun) => {
     if (!reason.trim()) return toast.error("Give a reason.");
     setBusy(true);
     try {
-      const data = await undoUpload(
-        upload.reference,
-        { reason, dry_run: dryRun, use_original_dates: originalDates },
-        token
-      );
+      const check = await send(true);
+      setResult(check);
+      if (dryRun || check.problems?.length) {
+        if (check.problems?.length) toast.error("Some transactions can't be reversed. See the list.");
+        return;
+      }
+      setBusy(false);
+      const ok = await confirmToast(`Undo ${check.count} transaction(s) from this upload?`, {
+        title: "Undo upload?",
+        confirmLabel: "Yes, undo",
+        danger: true,
+      });
+      if (!ok) return;
+      setBusy(true);
+      const data = await send(false);
       setResult(data);
       if (data.applied) {
         toast.success(data.detail);
@@ -52,8 +67,6 @@ export default function UndoUploadButton({ upload, onDone }) {
       setBusy(false);
     }
   };
-
-  const checked = result && !result.applied && !result.problems?.length;
 
   return (
     <>
@@ -88,10 +101,11 @@ export default function UndoUploadButton({ upload, onDone }) {
             <ReversalResult result={result} />
             <div className="flex flex-wrap justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => run(true)} disabled={busy}>
-                {busy ? "Checking..." : "Check"}
+                Check only
               </Button>
-              <Button size="sm" variant="destructive" onClick={() => run(false)} disabled={busy || !checked}>
-                Undo {result?.count || canUndo} transaction(s)
+              <Button size="sm" variant="destructive" onClick={() => run(false)} disabled={busy}>
+                {busy ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Undo2 className="h-4 w-4 mr-2" />}
+                {busy ? "Working..." : `Undo ${canUndo} transaction(s)`}
               </Button>
             </div>
           </div>
