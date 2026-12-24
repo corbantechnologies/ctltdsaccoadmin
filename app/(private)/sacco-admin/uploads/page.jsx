@@ -52,7 +52,7 @@ export default function UploadHistoryPage() {
     <div className="w-full space-y-6">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Upload history</h1>
-        <p className="text-sm text-stone-500 max-w-2xl">
+        <p className="text-sm text-stone-500">
           Every bulk CSV upload, with the original file and what happened to each row. Files are kept in
           the SACCO&apos;s own database, with a fingerprint (SHA-256) showing they have not been changed.
         </p>
@@ -109,7 +109,7 @@ export default function UploadHistoryPage() {
                 <th className="px-3 py-2 text-right">Saved</th>
                 <th className="px-3 py-2 text-right">Failed</th>
                 <th className="px-3 py-2 text-right">Skipped</th>
-                <th className="px-3 py-2"></th>
+                <th className="px-3 py-2 w-48"></th>
               </tr>
             </thead>
             <tbody>
@@ -125,7 +125,13 @@ export default function UploadHistoryPage() {
                   </td>
                   <td className="px-3 py-2">{u.transaction_type}</td>
                   <td className="px-3 py-2 max-w-xs break-words">
-                    {u.file_name || <span className="text-stone-400">(no name)</span>}
+                    <Link
+                      href={`/sacco-admin/uploads/${u.reference}`}
+                      className="font-medium text-stone-900 hover:underline"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {u.file_name || "(no name)"}
+                    </Link>
                     <div className="text-xs text-stone-500">
                       {u.has_file ? formatSize(u.file_size) : u.cloudinary_url ? "Older upload: copy on Cloudinary" : "No copy kept"}
                     </div>
@@ -133,7 +139,7 @@ export default function UploadHistoryPage() {
                   <td className="px-3 py-2 text-right text-emerald-700">{u.success_count}</td>
                   <td className={`px-3 py-2 text-right ${u.error_count ? "text-red-600 font-semibold" : ""}`}>{u.error_count}</td>
                   <td className="px-3 py-2 text-right text-stone-500">{u.skipped_count ?? "-"}</td>
-                  <td className="px-3 py-2">
+                  <td className="px-3 py-2 whitespace-nowrap">
                     <div className="flex gap-2 justify-end" onClick={(e) => e.stopPropagation()}>
                       <Link href={`/sacco-admin/uploads/${u.reference}`}>
                         <Button variant="outline" size="sm" className="h-8">
@@ -150,7 +156,11 @@ export default function UploadHistoryPage() {
                             <Download className="h-4 w-4 mr-1" /> File
                           </Button>
                         </a>
-                      ) : null}
+                      ) : (
+                        <Button variant="outline" size="sm" className="h-8" disabled title="No copy of the file was kept">
+                          <Download className="h-4 w-4 mr-1" /> File
+                        </Button>
+                      )}
                     </div>
                   </td>
                 </tr>
