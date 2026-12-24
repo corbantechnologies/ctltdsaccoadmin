@@ -233,7 +233,7 @@ function Results({ result }) {
   );
 }
 
-function PostToGL({ token, refreshKey }) {
+function PostToGL({ token, refreshKey, onChanged }) {
   const [preview, setPreview] = useState(null);
   const [date, setDate] = useState(today());
   const [expected, setExpected] = useState("");
@@ -264,6 +264,7 @@ function PostToGL({ token, refreshKey }) {
       );
       toast.success(`Posted ${r.loans} loans (${money(r.total)}), batch ${r.batch_reference}.`);
       load();
+      onChanged?.();
     } catch (err) {
       toast.error(apiError(err, "Nothing was posted."));
     } finally {
@@ -277,6 +278,7 @@ function PostToGL({ token, refreshKey }) {
       await removeOnboardedLoan(loan.reference, token);
       toast.success("Removed.");
       load();
+      onChanged?.();
     } catch (err) {
       toast.error(apiError(err));
     }
@@ -577,7 +579,7 @@ export default function OnboardExistingLoans() {
               <CardDescription>For loans onboarded by methods 2 and 3. Run it once all of them are in. Loans you add later can be posted in another run.</CardDescription>
             </CardHeader>
             <CardContent>
-              <PostToGL token={token} refreshKey={refreshKey} />
+              <PostToGL token={token} refreshKey={refreshKey} onChanged={bump} />
             </CardContent>
           </Card>
         </TabsContent>
