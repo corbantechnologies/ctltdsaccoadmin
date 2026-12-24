@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useFetchPnL } from "@/hooks/financials/actions";
 import MemberLoadingSpinner from "@/components/general/MemberLoadingSpinner";
 import { formatCurrency } from "@/lib/utils";
@@ -7,9 +7,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import ExportExcelButton from "@/components/reports/ExportExcelButton";
 
 export default function PnLReport() {
     const [startDate, setStartDate] = useState("");
+    const reportRef = useRef(null);
     const [endDate, setEndDate] = useState("");
     const [appliedStartDate, setAppliedStartDate] = useState("");
     const [appliedEndDate, setAppliedEndDate] = useState("");
@@ -56,9 +58,10 @@ export default function PnLReport() {
                         />
                     </div>
                     <Button onClick={handleApply} size="sm">Apply</Button>
+                    <ExportExcelButton targetRef={reportRef} title="Profit & Loss Statement" subtitle={`${new Date(period.start).toLocaleDateString()} to ${new Date(period.end).toLocaleDateString()}`} fileName={`profit-and-loss-${period.start}-to-${period.end}`} />
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent ref={reportRef}>
                 <Table>
                     <TableHeader>
                         <TableRow><TableHead>Item</TableHead><TableHead className="text-right">Amount</TableHead></TableRow>

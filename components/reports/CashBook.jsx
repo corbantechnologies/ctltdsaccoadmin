@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useFetchCashBook } from "@/hooks/financials/actions";
 import MemberLoadingSpinner from "@/components/general/MemberLoadingSpinner";
 import { formatCurrency } from "@/lib/utils";
@@ -9,9 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import ExportExcelButton from "@/components/reports/ExportExcelButton";
 
 export default function CashBook() {
     const [asOfDate, setAsOfDate] = useState("");
+    const reportRef = useRef(null);
     const [appliedDate, setAppliedDate] = useState("");
     const { data, isLoading, error } = useFetchCashBook(appliedDate);
 
@@ -45,11 +47,12 @@ export default function CashBook() {
                         className="w-auto"
                     />
                     <Button onClick={handleApply} size="sm">Apply</Button>
+                    <ExportExcelButton targetRef={reportRef} title="Cash Book" subtitle={`As of ${new Date(as_of).toLocaleDateString()}`} fileName={`cash-book-${as_of}`} />
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent ref={reportRef}>
                 {cashCodes.length > 0 && (
-                    <div className="mb-5 rounded-lg border border-stone-200 bg-stone-50 p-4">
+                    <div data-export-skip className="mb-5 rounded-lg border border-stone-200 bg-stone-50 p-4">
                         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                             <div>
                                 <h3 className="text-sm font-semibold text-stone-900">Cash and bank GL codes</h3>

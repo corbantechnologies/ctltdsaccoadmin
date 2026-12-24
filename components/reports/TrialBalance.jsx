@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useFetchTrialBalance } from "@/hooks/financials/actions";
 import MemberLoadingSpinner from "@/components/general/MemberLoadingSpinner";
 import { formatCurrency } from "@/lib/utils";
@@ -7,9 +7,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import ExportExcelButton from "@/components/reports/ExportExcelButton";
 
 export default function TrialBalance() {
     const [asOfDate, setAsOfDate] = useState("");
+    const reportRef = useRef(null);
     const [appliedDate, setAppliedDate] = useState("");
     const { data, isLoading, error } = useFetchTrialBalance(appliedDate);
 
@@ -39,9 +41,10 @@ export default function TrialBalance() {
                         className="w-auto"
                     />
                     <Button onClick={handleApply} size="sm">Apply</Button>
+                    <ExportExcelButton targetRef={reportRef} title="Trial Balance" subtitle={`As of ${new Date(as_of).toLocaleDateString()}`} fileName={`trial-balance-${as_of}`} />
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent ref={reportRef}>
                 <Table>
                     <TableHeader>
                         <TableRow>
