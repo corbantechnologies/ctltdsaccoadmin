@@ -598,7 +598,7 @@ export default function SaccoSettingsManager({ mode = "admin" }) {
   const logoEditable = Boolean(byGroup.branding?.some((i) => i.editable));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
+    <div className="w-full space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-stone-900">SACCO settings</h1>
         <p className="text-sm text-stone-500">

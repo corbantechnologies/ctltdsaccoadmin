@@ -36,7 +36,7 @@ import NextOfKinTable from "@/components/nextofkin/NextOfKinTable";
 import NextOfKinFormDialog from "@/forms/nextofkin/NextOfKinFormDialog";
 
 const SettingsSkeleton = () => (
-  <div className="mx-auto p-4 space-y-8 animate-pulse">
+  <div className="w-full space-y-8 animate-pulse">
     <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="h-40 bg-stone-200 rounded-lg" />
     <div className="grid lg:grid-cols-3 gap-8">
@@ -109,7 +109,7 @@ function AccountSettings() {
 
   return (
     <div className="w-full">
-      <div className="mx-auto p-4 space-y-8">
+      <div className="w-full space-y-8">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

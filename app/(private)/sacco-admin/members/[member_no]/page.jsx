@@ -68,7 +68,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatCurrency } from "@/lib/utils";
 
 const MemberDetailSkeleton = () => (
-  <div className="mx-auto space-y-8 animate-pulse p-4 md:p-6">
+  <div className="w-full space-y-8 animate-pulse">
     <div className="h-4 w-48 bg-stone-200 rounded" />
     <div className="h-40 bg-stone-200 rounded-lg" />
     <div className="grid lg:grid-cols-3 gap-8">
@@ -301,7 +301,7 @@ function MemberDetail() {
 
   return (
     <div className="w-full">
-      <div className="mx-auto space-y-8">
+      <div className="w-full space-y-8">
         {/* Breadcrumbs */}
         <Breadcrumb>
           <BreadcrumbList>

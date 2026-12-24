@@ -76,7 +76,7 @@ export default function DownloadAccountsListPage() {
   };
 
   return (
-    <div className="space-y-5 max-w-3xl">
+    <div className="space-y-5 w-full">
       <Link href="/sacco-admin/transactions" className="text-sm text-stone-500 flex items-center gap-1">
         <ArrowLeft className="h-4 w-4" /> Accounts List
       </Link>
