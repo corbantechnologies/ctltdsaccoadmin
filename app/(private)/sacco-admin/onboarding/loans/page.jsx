@@ -116,6 +116,8 @@ function Uploader({ kind, token, onDone }) {
     try {
       const r = await uploadLoans(kind, file, dryRun, token);
       setResult(r);
+      // After a real upload the file is cleared, so the same file can't be sent twice by mistake.
+      if (!dryRun) setFile(null);
       if (dryRun) toast.success(`Checked: ${r.success_count} ready, ${r.error_count} with problems. Nothing saved.`);
       else if (isStaged(r)) toastStaged(r, "loans");
       else {
