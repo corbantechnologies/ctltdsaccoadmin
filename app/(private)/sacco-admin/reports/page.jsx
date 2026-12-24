@@ -55,7 +55,7 @@ export default function SaccoAdminReports() {
   };
 
 const SaccoReportsSkeleton = () => (
-  <div className="flex flex-col space-y-6 p-4 md:p-8 animate-pulse">
+  <div className="flex flex-col space-y-6 animate-pulse">
     <div className="flex justify-between items-center">
       <div className="space-y-2">
         <div className="h-6 w-48 bg-stone-200 rounded" />
@@ -84,7 +84,7 @@ const SaccoReportsSkeleton = () => (
   if (error) return <div className="p-8 text-center text-red-500">Failed to load reports data</div>;
 
   return (
-    <div className="flex flex-col space-y-6 p-4 md:p-8">
+    <div className="flex flex-col space-y-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
