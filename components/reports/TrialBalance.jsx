@@ -13,6 +13,7 @@ export default function TrialBalance() {
     const [asOfDate, setAsOfDate] = useState("");
     const reportRef = useRef(null);
     const [appliedDate, setAppliedDate] = useState("");
+    const [showMovements, setShowMovements] = useState(false);
     const { data, isLoading, error } = useFetchTrialBalance(appliedDate);
 
     const handleApply = () => {
@@ -22,7 +23,17 @@ export default function TrialBalance() {
     if (isLoading) return <MemberLoadingSpinner />;
     if (error || !data) return <div className="p-12 text-center text-muted-foreground">Unable to load Trial Balance</div>;
 
-    const { accounts, totals, as_of } = data;
+    const { as_of } = data;
+    // A trial balance shows each account's net balance in one column. Total
+    // debits and credits (movements) are optional: a reversal adds to both,
+    // which reads like double counting if shown on its own.
+    const accounts = data.accounts.map((acc) => {
+        const net = Number(acc.total_debit || 0) - Number(acc.total_credit || 0);
+        return { ...acc, net_debit: net > 0 ? net : 0, net_credit: net < 0 ? -net : 0 };
+    });
+    const netDr = accounts.reduce((t, a) => t + a.net_debit, 0);
+    const netCr = accounts.reduce((t, a) => t + a.net_credit, 0);
+    const totals = data.totals;
 
     return (
         <Card>
@@ -41,6 +52,10 @@ export default function TrialBalance() {
                         className="w-auto"
                     />
                     <Button onClick={handleApply} size="sm">Apply</Button>
+                    <label className="flex items-center gap-1.5 text-sm text-muted-foreground whitespace-nowrap">
+                        <input type="checkbox" checked={showMovements} onChange={(e) => setShowMovements(e.target.checked)} />
+                        Show total movements
+                    </label>
                     <ExportExcelButton targetRef={reportRef} title="Trial Balance" subtitle={`As of ${new Date(as_of).toLocaleDateString()}`} fileName={`trial-balance-${as_of}`} />
                 </div>
             </CardHeader>
@@ -50,8 +65,10 @@ export default function TrialBalance() {
                         <TableRow>
                             <TableHead>Account</TableHead>
                             <TableHead>Code</TableHead>
-                            <TableHead className="text-right">Total Debit</TableHead>
-                            <TableHead className="text-right">Total Credit</TableHead>
+                            {showMovements && <TableHead className="text-right">Total Debits</TableHead>}
+                            {showMovements && <TableHead className="text-right">Total Credits</TableHead>}
+                            <TableHead className="text-right">Debit</TableHead>
+                            <TableHead className="text-right">Credit</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -59,18 +76,22 @@ export default function TrialBalance() {
                             <TableRow key={acc.code}>
                                 <TableCell>{acc.name}</TableCell>
                                 <TableCell className="font-mono">{acc.code}</TableCell>
-                                <TableCell className="text-right text-emerald-600 font-medium">
-                                    {formatCurrency(acc.total_debit)}
+                                {showMovements && <TableCell className="text-right text-stone-500">{formatCurrency(acc.total_debit)}</TableCell>}
+                                {showMovements && <TableCell className="text-right text-stone-500">{formatCurrency(acc.total_credit)}</TableCell>}
+                                <TableCell className="text-right font-medium">
+                                    {acc.net_debit ? formatCurrency(acc.net_debit) : ""}
                                 </TableCell>
-                                <TableCell className="text-right text-rose-600 font-medium">
-                                    {formatCurrency(acc.total_credit)}
+                                <TableCell className="text-right font-medium">
+                                    {acc.net_credit ? formatCurrency(acc.net_credit) : ""}
                                 </TableCell>
                             </TableRow>
                         ))}
                         <TableRow className="font-semibold bg-muted/70">
                             <TableCell colSpan={2}>Grand Total</TableCell>
-                            <TableCell className="text-right">{formatCurrency(totals.total_debit)}</TableCell>
-                            <TableCell className="text-right">{formatCurrency(totals.total_credit)}</TableCell>
+                            {showMovements && <TableCell className="text-right">{formatCurrency(totals.total_debit)}</TableCell>}
+                            {showMovements && <TableCell className="text-right">{formatCurrency(totals.total_credit)}</TableCell>}
+                            <TableCell className="text-right">{formatCurrency(netDr)}</TableCell>
+                            <TableCell className="text-right">{formatCurrency(netCr)}</TableCell>
                         </TableRow>
                     </TableBody>
                 </Table>
