@@ -76,6 +76,15 @@ export function StagedUploadNotice({ result, label = "rows" }) {
     );
 }
 
+// Nothing saved and nothing failed: the file had no usable rows (often the wrong template).
+const EMPTY_FALLBACK =
+    "Nothing was saved: no row in this file had anything to record. Check that it is the template from this page and that the amount column is filled.";
+export function emptyUploadMessage(data) {
+    if (!data || (data.success_count || 0) !== 0 || (data.error_count || 0) !== 0) return null;
+    if ((data.errors || []).length) return null;
+    return typeof data.error === "string" && data.error ? data.error : EMPTY_FALLBACK;
+}
+
 // Toast for a finished upload. Returns true when the response had counts.
 export function toastBulkResult(data, label) {
     if (isStaged(data)) {
@@ -83,6 +92,11 @@ export function toastBulkResult(data, label) {
         return true;
     }
     if (!hasBulkCounts(data)) return false;
+    const empty = emptyUploadMessage(data);
+    if (empty) {
+        toast.error(empty, { duration: 10000 });
+        return true;
+    }
     const ok = data.success_count || 0;
     const failed = data.error_count || 0;
     if (failed && ok) toast.error(`${ok} ${label} saved, ${failed} failed. See the list below.`);
@@ -118,6 +132,15 @@ export default function BulkUploadResult({ result }) {
         );
     }
     if (!hasBulkCounts(result)) return null;
+    const empty = emptyUploadMessage(result);
+    if (empty) {
+        return (
+            <div className="rounded border border-red-200 bg-red-50 p-4 text-sm space-y-1">
+                <p className="font-semibold text-red-800">Nothing was saved</p>
+                <p className="text-stone-700 break-words">{empty}</p>
+            </div>
+        );
+    }
     const errors = result.errors || [];
     const failed = result.error_count || 0;
     return (

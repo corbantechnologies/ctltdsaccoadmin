@@ -23,6 +23,7 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
     const [loading, setLoading] = useState(false);
     const [file, setFile] = useState(null);
     const [result, setResult] = useState(null);
+    const [txDate, setTxDate] = useState(new Date().toISOString().slice(0, 10));
     const fileInputRef = useRef(null);
     const token = useAxiosAuth();
 
@@ -57,6 +58,7 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
             setResult(null);
             const formData = new FormData();
             formData.append("file", file);
+            if (txDate) formData.append("transaction_date", txDate);
 
             const data = await createBulkCombinedUpdates(formData, token);
             setResult(data);
@@ -90,8 +92,14 @@ function BulkAccountsUpload({ closeModal, openModal, onSuccess }) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-4">
                         <p className="text-sm text-stone-500">
-                            Upload a CSV file containing combined account updates. Make sure it matches the required schema before importing.
+                            Upload the account list (download it from Members or Accounting &gt; Transactions) with amounts filled in the
+                            &quot;Deposit&quot; and &quot;Payment&quot; columns. Every amount is saved on the date below, unless the file has a
+                            &quot;Transaction Date&quot; column.
                         </p>
+                        <div className="space-y-1">
+                            <label htmlFor="tx_date" className="text-sm font-medium text-stone-700">Transaction date</label>
+                            <Input id="tx_date" type="date" value={txDate} onChange={(e) => setTxDate(e.target.value)} className="w-44" />
+                        </div>
 
                         <CsvFilePicker file={file} inputRef={fileInputRef} onFileChange={handleFileChange} onClear={clearFile} />
                     </div>
