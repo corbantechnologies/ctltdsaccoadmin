@@ -4,6 +4,7 @@ import TanstackQueryProvider from "@/providers/TanstackQueryProvider";
 import NextAuthProvider from "@/providers/NextAuthProvider";
 
 import AppToaster from "@/components/general/AppToaster";
+import StaleBuildReloader from "@/components/general/StaleBuildReloader";
 import { Theme } from "@radix-ui/themes";
 import { loadSaccoSettings, getSaccoConfig } from "@/lib/sacco-settings-server";
 import { PORTAL_LABEL, displayShortName, describe } from "@/lib/sacco-config";
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }) {
       <body>
         <SaccoSettingsProvider settings={settings}>
           <AppToaster />
+          <StaleBuildReloader />
           <NextAuthProvider>
             <TanstackQueryProvider>
               <Theme>{children}</Theme>
