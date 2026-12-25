@@ -81,6 +81,7 @@ function BulkSavingDepositEditUpload({ onBatchSuccess }) {
 
     return (
         <CsvUploadCard
+            steps={["Download the template. It lists saved deposits with their current dates.", "Change only the dates that are wrong and save the file.", "Choose the file and import. Amounts are never changed here."]}
             title="Edit deposit dates from a file"
             description="Download a prefilled template of existing deposits, edit the transaction dates, and upload to update them in bulk."
             onTemplate={handleDownloadTemplate}

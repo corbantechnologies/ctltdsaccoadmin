@@ -9,6 +9,7 @@ import { useFetchPaymentAccounts } from "@/hooks/paymentaccounts/actions";
 import { useFetchLoanProducts } from "@/hooks/loanproducts/actions";
 import { downloadBulkRepaymentTemplate, uploadBulkRepayments } from "@/services/loanrepayments";
 import { confirmToast } from "@/lib/confirm-toast";
+import StepsHint from "@/components/general/StepsHint";
 import SubPage from "@/components/general/SubPage";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -97,6 +98,11 @@ export default function BulkLoanRepayments() {
       icon={HandCoins}
       description="Record many loan repayments at once, for any loan product. One row per payment. A file can cover several months: rows are applied oldest date first. If any row is refused, nothing is saved."
     >
+      <StepsHint steps={[
+        "Choose the loan product and date, then download the template. It lists every open loan and what is due.",
+        "Fill in the Amount paid on each loan (leave the rest empty) and save. One row is fine.",
+        "Choose the file, press Check file, fix anything it lists, then Record repayments.",
+      ]} />
       <Card className="shadow-sm">
         <CardContent className="space-y-3 p-4">
           <p className="text-sm font-semibold">1. Download the template</p>

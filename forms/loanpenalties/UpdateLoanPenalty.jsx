@@ -21,6 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Form, Formik } from "formik";
 import { updateLoanPenalty } from "@/services/loanpenalties";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 
 function UpdateLoanPenalty({ isOpen, onClose, refetchLoan, penalty }) {
   const [loading, setLoading] = useState(false);
@@ -75,7 +76,7 @@ function UpdateLoanPenalty({ isOpen, onClose, refetchLoan, penalty }) {
                   `${firstErrorKey.replace(/_/g, " ")}: ${errorMessage}`
                 );
               } else {
-                toast.error("Failed to waive penalty! ❌");
+                toast.error(apiErrorMessage(error, "Failed to waive penalty."));
               }
             } finally {
               setLoading(false);

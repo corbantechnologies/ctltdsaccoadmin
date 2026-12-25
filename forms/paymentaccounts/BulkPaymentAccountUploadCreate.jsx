@@ -7,6 +7,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadPaymentAccounts, downloadPaymentAccountsTemplate } from "@/services/paymentaccounts";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
+import { NEW_ROWS_STEPS } from "@/components/general/StepsHint";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import { apiErrorMessage } from "@/lib/apiError";
@@ -71,6 +72,7 @@ function BulkPaymentAccountUpload({ onBatchSuccess }) {
 
     return (
         <CsvUploadCard
+            steps={NEW_ROWS_STEPS}
             title="Import payment accounts"
             description="Import multiple Bank/Cash accounts linking them to GL categories via CSV."
             onTemplate={handleDownloadTemplate}

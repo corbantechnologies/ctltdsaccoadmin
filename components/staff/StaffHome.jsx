@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useAccess } from "@/lib/access";
 import { AREAS, formatDate } from "./parts";
 import ApprovalsCard from "@/components/approvals/ApprovalsCard";
+import HowDoI from "@/components/general/HowDoI";
 
 export default function StaffHome() {
   const { data } = useSession();
@@ -26,6 +27,10 @@ export default function StaffHome() {
 
       <div className="mb-4">
         <ApprovalsCard />
+      </div>
+
+      <div className="mb-4">
+        <HowDoI />
       </div>
 
       {daysLeft !== null && daysLeft <= 14 && (

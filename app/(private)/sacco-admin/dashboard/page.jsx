@@ -63,6 +63,7 @@ import CreateFeeTypeModal from "@/forms/feetypes/CreateFeeType";
 import StaffHome from "@/components/staff/StaffHome";
 import ApprovalsCard from "@/components/approvals/ApprovalsCard";
 import StatTiles from "@/components/general/StatTiles";
+import HowDoI from "@/components/general/HowDoI";
 import { useAccess } from "@/lib/access";
 
 const TableSkeleton = ({ rows = 5, cols = 4 }) => {
@@ -212,40 +213,8 @@ function SaccoAdminDashboard() {
         ]}
       />
 
-      {/* Quick Action Navigation Bar */}
-      <div className="bg-white p-3 sm:p-4 rounded-lg border border-stone-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
-          Quick Shortcuts:
-        </span>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href="/sacco-admin/loan-applications">
-            <Button variant="outline" size="sm" className="h-8 text-xs">
-              Loan Applications
-            </Button>
-          </Link>
-          <Link href="/sacco-admin/loans">
-            <Button variant="outline" size="sm" className="h-8 text-xs">
-              Loans Portfolio
-            </Button>
-          </Link>
-          <Link href="/sacco-admin/saving-accounts">
-            <Button variant="outline" size="sm" className="h-8 text-xs">
-              Savings Accounts
-            </Button>
-          </Link>
-          <Link href="/sacco-admin/accounting">
-            <Button variant="outline" size="sm" className="h-8 text-xs">
-              General Ledger
-            </Button>
-          </Link>
-          <Link href="/sacco-admin/setup">
-            <Button variant="outline" size="sm" className="h-8 text-xs">
-              <Settings className="h-3.5 w-3.5 mr-1 text-stone-500" />
-              Settings
-            </Button>
-          </Link>
-        </div>
-      </div>
+      {/* Everyday jobs, with the clicks they take */}
+      <HowDoI />
 
       {/* Main Operations Tabs */}
       <Tabs defaultValue="members" className="w-full">

@@ -7,6 +7,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadJournalBatches, downloadJournalBatchesTemplate } from "@/services/journalbatches";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
+import { NEW_ROWS_STEPS } from "@/components/general/StepsHint";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import { apiErrorMessage } from "@/lib/apiError";
@@ -82,6 +83,7 @@ function BulkJournalBatchUpload({ onBatchSuccess }) {
 
     return (
         <CsvUploadCard
+            steps={NEW_ROWS_STEPS}
             title="Import journal batches"
             description="Import multiple transaction batches at once using a CSV manifest."
             onTemplate={handleDownloadTemplate}

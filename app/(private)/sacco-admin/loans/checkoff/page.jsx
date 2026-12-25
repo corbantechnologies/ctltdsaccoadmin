@@ -11,6 +11,7 @@ import { useFetchCheckoff } from "@/hooks/payouts/actions";
 import { useFetchPaymentAccounts } from "@/hooks/paymentaccounts/actions";
 import { downloadCheckoffCsv, uploadCheckoff } from "@/services/loanaccounts";
 import { confirmToast } from "@/lib/confirm-toast";
+import StepsHint from "@/components/general/StepsHint";
 import SubPage from "@/components/general/SubPage";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -82,6 +83,11 @@ export default function Checkoff() {
       icon={FileSpreadsheet}
       description="Send each employer the list of loan deductions for the month, then upload the file they return to record the repayments. Only loan products with a checkoff or salary recovery mode appear here."
     >
+      <StepsHint steps={[
+        "Choose the month and download the list. It shows what each member should have deducted.",
+        "Send it to the employer or payer. When it comes back, fill in the Amount Deducted column.",
+        "Upload the returned file to record the repayments.",
+      ]} />
       {SACCO_CONFIG.enableInsights && <p className="text-xs text-stone-500">
         Want to check what was actually sent against what was expected first?{" "}
         <Link href="/sacco-admin/insights/remittance" className="font-medium text-stone-800 underline underline-offset-2">Run a remittance check</Link>.
