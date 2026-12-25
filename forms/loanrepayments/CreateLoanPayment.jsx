@@ -24,6 +24,7 @@ import { Field, Form, Formik } from "formik";
 import { createLoanRepayment } from "@/services/loanrepayments";
 import { useFetchPaymentAccounts } from "@/hooks/paymentaccounts/actions";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 
 export const getPendingProcessingFee = (loanData) => {
   if (!loanData) return 0;
@@ -144,6 +145,10 @@ function CreateLoanPayment({
                 return;
               }
             }
+            if (!values.payment_method) {
+              toast.error("Choose the account the money was paid into.");
+              return;
+            }
             setLoading(true);
             try {
               await createLoanRepayment(values, token);
@@ -152,8 +157,8 @@ function CreateLoanPayment({
               if (typeof refetchLoan === "function") refetchLoan();
               window.location.reload();
             } catch (error) {
-              console.log(error);
-              toast?.error("Failed to log repayment!");
+              // Show the API's reason (e.g. the exact clearance amount needed).
+              toast?.error(apiErrorMessage(error, "Failed to log repayment."), { duration: 10000 });
             } finally {
               setLoading(false);
             }

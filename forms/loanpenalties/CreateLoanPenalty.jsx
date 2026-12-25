@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Field, Form, Formik } from "formik";
 import { createLoanPenalty } from "@/services/loanpenalties";
 import toast from "react-hot-toast";
+import { apiErrorMessage } from "@/lib/apiError";
 
 function CreateLoanPenalty({ isOpen, onClose, refetchLoan, loan_account }) {
   const [loading, setLoading] = useState(false);
@@ -56,7 +57,7 @@ function CreateLoanPenalty({ isOpen, onClose, refetchLoan, loan_account }) {
                   `${firstErrorKey.replace(/_/g, " ")}: ${errorMessage}`
                 );
               } else {
-                toast.error("Failed to apply penalty! ❌");
+                toast.error(apiErrorMessage(error, "Failed to apply penalty."));
               }
             } finally {
               setLoading(false);
