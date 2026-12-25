@@ -5,6 +5,7 @@ import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import { Button } from "@/components/ui/button";
 import { Download, FileText, Upload, Wand2, X } from "lucide-react";
 import ColumnMapper from "@/components/general/ColumnMapper";
+import StepsHint from "@/components/general/StepsHint";
 import { parseCsv } from "@/lib/csv";
 import { SACCO_CONFIG } from "@/lib/sacco-config";
 
@@ -64,6 +65,7 @@ export default function CsvUploadCard({
     loading,
     submitLabel = "Import",
     loadingLabel = "Importing...",
+    steps,
     children,
 }) {
     const [template, setTemplate] = useState(null);
@@ -101,6 +103,7 @@ export default function CsvUploadCard({
                 <div className="border-b border-stone-200 px-4 py-3">
                     <h2 className="text-sm font-semibold text-stone-900">{title}</h2>
                     {description && <p className="mt-0.5 text-xs text-stone-500">{description}</p>}
+                    {(steps || onTemplate) && steps !== false && <div className="mt-2"><StepsHint steps={steps || undefined} /></div>}
                 </div>
                 <div className="grid gap-4 px-4 py-3 lg:grid-cols-2 lg:divide-x lg:divide-stone-200">
                     {onTemplate && (

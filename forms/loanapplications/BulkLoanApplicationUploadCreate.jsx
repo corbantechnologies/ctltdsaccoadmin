@@ -7,6 +7,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadLoanApplications, downloadLoanApplicationsTemplate } from "@/services/loanapplications";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
+import { NEW_ROWS_STEPS } from "@/components/general/StepsHint";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import { apiErrorMessage } from "@/lib/apiError";
@@ -73,6 +74,7 @@ function BulkLoanApplicationUpload({ onBatchSuccess }) {
 
     return (
         <CsvUploadCard
+            steps={NEW_ROWS_STEPS}
             title="Import loan applications"
             description="Export the template, fill it with member loan application details, and upload here to onboard multiple loans at once."
             onTemplate={handleDownloadTemplate}

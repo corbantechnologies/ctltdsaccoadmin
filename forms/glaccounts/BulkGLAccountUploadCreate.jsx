@@ -7,6 +7,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { bulkUploadGLAccounts, downloadGLAccountsTemplate } from "@/services/glaccounts";
 import { FileUp, X, Download, FileCheck } from "lucide-react";
 import CsvUploadCard, { CsvField, CSV_FIELD } from "@/components/general/CsvUploadCard";
+import { NEW_ROWS_STEPS } from "@/components/general/StepsHint";
 import React, { useState, useRef } from "react";
 import toast from "react-hot-toast";
 import { apiErrorMessage } from "@/lib/apiError";
@@ -71,6 +72,7 @@ function BulkGLAccountUpload({ onBatchSuccess }) {
 
     return (
         <CsvUploadCard
+            steps={NEW_ROWS_STEPS}
             title="Import GL accounts"
             description="Import multiple General Ledger accounts at once using a CSV file."
             onTemplate={handleDownloadTemplate}
