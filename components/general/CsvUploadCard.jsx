@@ -1,8 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import { Button } from "@/components/ui/button";
-import { Download, FileText, Upload, X } from "lucide-react";
+import { Download, FileText, Upload, Wand2, X } from "lucide-react";
+import ColumnMapper from "@/components/general/ColumnMapper";
+import { parseCsv } from "@/lib/csv";
+import { SACCO_CONFIG } from "@/lib/sacco-config";
 
 // Compact CSV import used by every bulk upload page:
 // one card, step 1 gets the template, step 2 picks the file and imports it.
@@ -62,6 +66,35 @@ export default function CsvUploadCard({
     loadingLabel = "Importing...",
     children,
 }) {
+    const [template, setTemplate] = useState(null);
+    const [mapping, setMapping] = useState(false);
+
+    // Remember the template the person downloads, so "Use my own file
+    // layout" can fill it. Every template download goes through a Blob URL.
+    const downloadTemplate = async () => {
+        const original = window.URL.createObjectURL;
+        let captured = null;
+        window.URL.createObjectURL = (obj) => {
+            if (obj instanceof Blob) captured = obj;
+            return original.call(window.URL, obj);
+        };
+        try {
+            await onTemplate();
+        } finally {
+            window.URL.createObjectURL = original;
+        }
+        if (captured && captured.size < 5 * 1024 * 1024) {
+            try {
+                const parsed = parseCsv(await captured.text());
+                if (parsed.headers.length) setTemplate(parsed);
+            } catch {
+                // Not a CSV template (e.g. Excel); the mapper just won't offer to fill it.
+            }
+        }
+    };
+
+    const mapped = (newFile) => onFileChange?.({ target: { files: [newFile], value: "" } });
+
     return (
         <div className="w-full space-y-3">
             <form onSubmit={onSubmit} className="rounded-lg border border-stone-200 bg-white shadow-sm">
@@ -75,7 +108,7 @@ export default function CsvUploadCard({
                             <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">1. Get the template</p>
                             <div className="flex flex-wrap items-end gap-2">
                                 {templateFields}
-                                <Button type="button" variant="outline" size="sm" onClick={onTemplate}>
+                                <Button type="button" variant="outline" size="sm" onClick={downloadTemplate}>
                                     <Download className="size-4" /> {templateLabel}
                                 </Button>
                             </div>
@@ -91,9 +124,18 @@ export default function CsvUploadCard({
                                 <Upload className="size-4" /> {loading ? loadingLabel : submitLabel}
                             </Button>
                         </div>
+                        {file && onTemplate && !mapping && SACCO_CONFIG.enableInsights && (
+                            <button type="button" onClick={() => setMapping(true)}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-stone-600 hover:text-stone-900">
+                                <Wand2 className="size-3.5" /> My file is in a different layout
+                            </button>
+                        )}
                     </div>
                 </div>
             </form>
+            {mapping && file && (
+                <ColumnMapper template={template} file={file} onMapped={mapped} onClose={() => setMapping(false)} />
+            )}
             {children}
         </div>
     );

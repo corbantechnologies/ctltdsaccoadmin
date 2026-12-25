@@ -47,6 +47,7 @@ import {
   FileSpreadsheet,
   X as XIcon,
   Undo2,
+  Sparkles,
 } from "lucide-react";
 import SupportCount from "@/components/support/SupportCount";
 import ApprovalsCount from "@/components/approvals/ApprovalsCount";
@@ -78,6 +79,7 @@ const getSections = () => [
     items: [
       { label: "Dashboard", href: "/sacco-admin/dashboard", icon: LayoutDashboard },
       { label: "Approvals", href: "/sacco-admin/approvals", icon: ClipboardCheck, count: "approvals" },
+      ...(SACCO_CONFIG.enableInsights ? [{ label: "Insights", href: "/sacco-admin/insights", icon: Sparkles }] : []),
       { label: "Support Desk", href: "/sacco-admin/support", icon: LifeBuoy, count: "support" },
       { label: "Members", href: "/sacco-admin/members", icon: Users },
       { label: "Member Exits", href: "/sacco-admin/member-exits", icon: LogOut },
