@@ -55,10 +55,51 @@ function addMemberPortal(config) {
   return config;
 }
 
+
+// Saves over a weak connection (Dec 2026). Every write carries a one-time
+// Idempotency-Key. If the connection drops before the answer arrives, the
+// same request is sent again with the same key; the API recognises the key
+// and replays its first answer instead of saving twice. A 409 means the
+// first attempt is still being saved, so wait and ask again.
+const WRITE_METHODS = new Set(["post", "put", "patch"]);
+const RETRY_DELAYS_MS = [1500, 3000, 6000];
+
+function newKey() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+}
+
+function addIdempotencyKey(config) {
+  const method = String(config.method || "get").toLowerCase();
+  if (WRITE_METHODS.has(method)) {
+    config.headers = config.headers || {};
+    const has = typeof config.headers.get === "function" ? config.headers.get("Idempotency-Key") : config.headers["Idempotency-Key"];
+    if (!has) {
+      if (typeof config.headers.set === "function") config.headers.set("Idempotency-Key", newKey());
+      else config.headers["Idempotency-Key"] = newKey();
+    }
+  }
+  return config;
+}
+
+function retryAfterDrop(instance, error) {
+  const config = error?.config;
+  if (!config || typeof window === "undefined") return null;
+  const method = String(config.method || "get").toLowerCase();
+  if (!WRITE_METHODS.has(method)) return null;
+  const lostConnection = !error.response; // network error or timeout: the answer never arrived
+  const stillSaving = error.response?.status === 409 && /still being saved/i.test(String(error.response?.data?.detail || ""));
+  if (!lostConnection && !stillSaving) return null;
+  const attempt = config.__retryCount || 0;
+  if (attempt >= RETRY_DELAYS_MS.length) return null;
+  config.__retryCount = attempt + 1;
+  return new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt])).then(() => instance.request(config));
+}
+
 function withSessionHandling(instance) {
   instance.interceptors.request.use((config) => {
     if (typeof window !== "undefined") requestStarted();
-    return addMemberPortal(config);
+    return addIdempotencyKey(addMemberPortal(config));
   });
   instance.interceptors.response.use(
     (response) => {
@@ -71,6 +112,8 @@ function withSessionHandling(instance) {
     },
     (error) => {
       if (typeof window !== "undefined") requestEnded();
+      const retry = retryAfterDrop(instance, error);
+      if (retry) return retry;
       return handleExpiredSession(error);
     }
   );
