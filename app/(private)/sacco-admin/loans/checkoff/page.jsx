@@ -2,6 +2,8 @@
 
 import { UPLOAD_ACCEPT } from "@/lib/uploadFiles";
 import React, { useRef, useState } from "react";
+import Link from "next/link";
+import { SACCO_CONFIG } from "@/lib/sacco-config";
 import toast from "react-hot-toast";
 import { Download, FileSpreadsheet, Upload } from "lucide-react";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
@@ -80,6 +82,10 @@ export default function Checkoff() {
       icon={FileSpreadsheet}
       description="Send each employer the list of loan deductions for the month, then upload the file they return to record the repayments. Only loan products with a checkoff or salary recovery mode appear here."
     >
+      {SACCO_CONFIG.enableInsights && <p className="text-xs text-stone-500">
+        Want to check what was actually sent against what was expected first?{" "}
+        <Link href="/sacco-admin/insights/remittance" className="font-medium text-stone-800 underline underline-offset-2">Run a remittance check</Link>.
+      </p>}
       <Card className="shadow-sm">
         <CardContent className="flex flex-wrap items-end gap-3 p-4">
           <div className="w-40">

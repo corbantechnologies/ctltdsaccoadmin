@@ -125,7 +125,7 @@ function FieldInput({ item, value, onChange, disabled }) {
         />
         <span className="text-sm text-stone-700">
           {value === null
-            ? item.key === "accounting_enabled"
+            ? ["accounting_enabled", "insights_enabled", "member_eligibility_enabled"].includes(item.key)
               ? "Not set (counts as on until saved)"
               : "Not set"
             : value

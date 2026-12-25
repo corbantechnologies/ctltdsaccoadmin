@@ -79,6 +79,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import EmptyState from "@/components/general/EmptyState";
+import LoanRiskCard from "@/components/insights/LoanRiskCard";
 
 export default function AdminLoanApplicationDetail({ params }) {
   const { reference } = use(params);
@@ -842,6 +843,8 @@ const LoanApplicationDetailSkeleton = () => (
 
           {/* Sidebar - Right Column */}
           <div className="space-y-6">
+            {!isOwnApplication && <LoanRiskCard reference={application.reference} />}
+
             {/* Guarantee Status */}
             <Card>
               <CardHeader>
