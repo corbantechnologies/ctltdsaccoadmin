@@ -40,6 +40,8 @@ export const authOptions = {
           if (step2) throw new Error(data?.detail || "That code is not right.");
           // e.g. the sign-in code could not be emailed
           if (response.status >= 500 && data?.detail) throw new Error(data.detail);
+          // Too many wrong passwords: the account is locked for a while.
+          if (response.status === 429 && data?.detail) throw new Error(data.detail);
           return null;
         }
         if (data?.two_step) {

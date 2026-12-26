@@ -79,6 +79,8 @@ export default function ResetPassword() {
         } catch (error) {
             console.error(error);
             toast.error(
+                error?.response?.data?.password?.[0] ||
+                error?.response?.data?.non_field_errors?.[0] ||
                 error?.response?.data?.message ||
                 "Failed to reset password. Please check your code."
             );

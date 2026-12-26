@@ -49,8 +49,11 @@ function ChangePassword({ onClose, isOpen }) {
               onClose();
               signOut({ callbackUrl: "/login" });
             } catch (error) {
-              if (error?.response?.data?.old_password[0]) {
-                toast?.error(error?.response?.data?.old_password[0]);
+              const data = error?.response?.data;
+              if (data?.old_password?.[0]) {
+                toast?.error(data.old_password[0]);
+              } else if (data?.password?.[0]) {
+                toast?.error(data.password[0]);
               } else {
                 toast?.error("Failed to change password. Please try again.");
               }

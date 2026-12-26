@@ -5,11 +5,11 @@ const RegistrationSchema = Yup.object().shape({
   last_name: Yup.string().required("Required"),
   email: Yup.string().email("Invalid email").required("Required"),
   password: Yup.string()
-    .min(5, "Password cannot be less than 5 characters")
+    .min(8, "Password must be at least 8 characters")
     .required("This field is required")
     .matches(
       /^.*(?=.{8,})((?=.*[!@#$%^&*()\-_=+{};:,<.>]){1})(?=.*\d)((?=.*[a-z]){1})((?=.*[A-Z]){1}).*$/,
-      "Password must contain at least 5 characters, one uppercase, one number and one special case character"
+      "Password must have at least 8 characters, one capital letter, one small letter, one number and one symbol"
     ),
   confirmPassword: Yup.string()
     .required("Confirm Password is required")
@@ -18,11 +18,11 @@ const RegistrationSchema = Yup.object().shape({
 
 const PasswordSetupSchema = Yup.object().shape({
   password: Yup.string()
-    .min(5, "Password cannot be less than 5 characters")
+    .min(8, "Password must be at least 8 characters")
     .required("This field is required")
     .matches(
       /^.*(?=.{8,})((?=.*[!@#$%^&*()\-_=+{};:,<.>]){1})(?=.*\d)((?=.*[a-z]){1})((?=.*[A-Z]){1}).*$/,
-      "Password must contain at least 5 characters, one uppercase, one number and one special case character"
+      "Password must have at least 8 characters, one capital letter, one small letter, one number and one symbol"
     ),
   confirmPassword: Yup.string()
     .required("Confirm Password is required")
