@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useFetchDebtors } from "@/hooks/financials/actions";
 import MemberLoadingSpinner from "../general/MemberLoadingSpinner";
+import { safeCell } from "@/lib/csv";
 
 const VIEWS = [
     { value: "all", label: "All debtors" },
@@ -50,7 +51,7 @@ function downloadCsv(rows, view) {
         "Days Overdue",
         "Last Payment",
     ];
-    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const esc = (v) => `"${String(safeCell(v ?? "")).replace(/"/g, '""')}"`;
     const lines = rows.map((d) =>
         [
             d.member_name,
