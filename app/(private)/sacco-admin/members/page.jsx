@@ -27,6 +27,7 @@ import { downloadBulkMembersTemplate } from "@/services/members";
 import { downloadAccountsListCSV } from "@/services/transactions";
 import { User, Users, FileUp, FileDown, UsersRound, ChevronDown, UserPlus, Clock } from "lucide-react";
 import React, { useState } from "react";
+import { safeCell } from "@/lib/csv";
 
 const TableSkeleton = ({ rows = 5, cols = 4 }) => {
   return (
@@ -216,7 +217,7 @@ function Members() {
                       ];
 
                       const csvContent = csvRows
-                        .map((row) => row.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(","))
+                        .map((row) => row.map((val) => `"${String(safeCell(val)).replace(/"/g, '""')}"`).join(","))
                         .join("\n");
 
                       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });

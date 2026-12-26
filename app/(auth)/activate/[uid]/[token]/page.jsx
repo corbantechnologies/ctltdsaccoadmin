@@ -130,6 +130,12 @@ function AccountActivation() {
                     router.push("/login");
                   } catch (error) {
                     const detail = error?.response?.data?.detail || "";
+                    const passwordProblem = error?.response?.data?.password?.[0];
+                    if (passwordProblem) {
+                      // The link is fine; the password was refused (too short or too common).
+                      toast?.error(passwordProblem);
+                      return;
+                    }
                     if (detail.toLowerCase().includes("invalid") || detail.toLowerCase().includes("expired")) {
                       setIsExpired(true);
                     } else {
